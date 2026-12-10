@@ -1,0 +1,11 @@
+/node_modules/
+/vendor/
+/vendor-bin/*/vendor/
+/js/
+/css/
+/build/
+/.phpunit.cache/
+/.php-cs-fixer.cache
+*.key
+*.crt
+.env

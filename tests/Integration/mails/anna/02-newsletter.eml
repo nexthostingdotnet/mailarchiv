@@ -1,0 +1,22 @@
+From: Newsletter <news@shop.example.test>
+To: anna@example.test
+Subject: =?UTF-8?B?RGllIGJlc3RlbiBBbmdlYm90ZSDinIU=?=
+Date: Tue, 03 Nov 2026 07:00:00 +0100
+Message-ID: <nl-4711@shop.example.test>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="alt"
+
+--alt
+Content-Type: text/plain; charset=utf-8
+
+Angebote der Woche (Textfassung).
+--alt
+Content-Type: text/html; charset=utf-8
+
+<html><body onload="alert(1)"><h1>Angebote</h1><script>alert('xss')</script>
+<p style="background:url(https://tracker.example.test/bg.png)">Hallo Anna</p>
+<img src="https://tracker.example.test/pixel.gif?id=anna" width="1" height="1">
+<a href="javascript:alert(2)">Klick</a> <a href="https://shop.example.test/angebot">Zum Angebot</a>
+<form action="https://phish.example.test/"><input name="pw"></form>
+</body></html>
+--alt--

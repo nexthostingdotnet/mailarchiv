@@ -1,0 +1,25 @@
+From: Lieferant GmbH <rechnung@lieferant.example.test>
+To: Anna Test <anna@example.test>
+Subject: Rechnung 2026-0815
+Date: Mon, 02 Nov 2026 09:15:00 +0100
+Message-ID: <rechnung-0815@lieferant.example.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="grenze1"
+
+--grenze1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Guten Tag Frau Test,
+
+anbei die Rechnung f=C3=BCr Oktober. Betrag: 1.234,56 EUR.
+
+Gr=C3=BC=C3=9Fe
+--grenze1
+Content-Type: text/plain; name="rechnung-0815.txt"
+Content-Disposition: attachment; filename="rechnung-0815.txt"
+Content-Transfer-Encoding: base64
+
+UmVjaG51bmcgMjAyNi0wODE1ClBvc2l0aW9uIDE6IEJlcmF0dW5nIDEwMDAsMDAgRVVSCk1lZWhy
+d2VydHN0ZXVlcjogMjM0LDU2IEVVUgo=
+--grenze1--

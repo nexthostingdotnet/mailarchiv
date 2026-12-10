@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!--
+  - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
+  - SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<!--
+  Stufe 2 statt 1: Die App verarbeitet viele Fremddaten (MIME, IMAP, JSON aus der Datenbank); jeder Wert wird beim
+  Lesen geprüft (Db\Zeile, is_string/is_int), die Mixed-Meldungen der Stufe 1 bringen darüber hinaus nichts.
+  Konstruktoren werden von Nextclouds Container aufgerufen (Autowiring), daher nicht als „unbenutzt“ melden.
+-->
+<psalm
+	errorLevel="2"
+	resolveFromConfigFile="true"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="https://getpsalm.org/schema/config"
+	xsi:schemaLocation="https://getpsalm.org/schema/config vendor-bin/psalm/vendor/vimeo/psalm/config.xsd"
+	findUnusedBaselineEntry="true"
+	findUnusedCode="true"
+	phpVersion="8.2"
+>
+	<projectFiles>
+		<directory name="lib" />
+		<ignoreFiles>
+			<directory name="vendor" />
+		</ignoreFiles>
+	</projectFiles>
+	<extraFiles>
+		<directory name="vendor" />
+	</extraFiles>
+	<issueHandlers>
+		<UndefinedDocblockClass>
+			<errorLevel type="suppress">
+				<!-- nextcloud/ocp liefert die Doctrine-Klassen der Migrationen nicht mit -->
+				<referencedClass name="Doctrine\DBAL\*" />
+			</errorLevel>
+		</UndefinedDocblockClass>
+		<MissingDependency>
+			<errorLevel type="suppress">
+				<!-- OCP\Files\IRootFolder erbt von OC\Hooks\Emitter (Kern, nicht in nextcloud/ocp) -->
+				<file name="lib/Import/ImportService.php" />
+			</errorLevel>
+		</MissingDependency>
+		<PossiblyUnusedMethod>
+			<errorLevel type="suppress">
+				<referencedMethod name="*::__construct" />
+			</errorLevel>
+		</PossiblyUnusedMethod>
+	</issueHandlers>
+</psalm>

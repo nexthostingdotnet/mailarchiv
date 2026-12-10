@@ -1,0 +1,707 @@
+{
+	"_hinweis": "Erzeugt von node ops/l10n.mjs sammeln – nicht von Hand ändern. Übersetzt wird in <sprache>.json.",
+	"texte": {
+		"_%1$s Plus: our license server has not been reachable for %n day_::_%1$s Plus: our license server has not been reachable for %n days_": {
+			"plural": true,
+			"fundstellen": [
+				"php/Notifier.php:64"
+			]
+		},
+		"_%1$s Plus: your trial ends in %n day_::_%1$s Plus: your trial ends in %n days_": {
+			"plural": true,
+			"fundstellen": [
+				"php/Notifier.php:58"
+			]
+		},
+		"_The trial runs for %n more day (until {datum})._::_The trial runs for %n more days (until {datum})._": {
+			"plural": true,
+			"fundstellen": [
+				"ui/PlusSeite.vue:244"
+			]
+		},
+		"(active)": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:101"
+			]
+		},
+		"(none stored)": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:35"
+			]
+		},
+		"(not active)": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:101"
+			]
+		},
+		"(opens in a new tab)": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:25",
+				"ui/PlusSeite.vue:42",
+				"ui/PlusSeite.vue:65",
+				"ui/PlusSeite.vue:66",
+				"ui/PlusSeite.vue:86",
+				"ui/PlusSeite.vue:105",
+				"ui/PlusSeite.vue:162"
+			]
+		},
+		"{genutzt} of {plaetze}": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:80"
+			]
+		},
+		"%s Plus": {
+			"plural": false,
+			"fundstellen": [
+				"php/Notifier.php:42"
+			]
+		},
+		"%s Plus has ended": {
+			"plural": false,
+			"fundstellen": [
+				"php/Notifier.php:68"
+			]
+		},
+		"%s Plus: this key is already used on another Nextcloud": {
+			"plural": false,
+			"fundstellen": [
+				"php/Notifier.php:72"
+			]
+		},
+		"A hash of the internal instance number and the address. We can read neither the address nor the number from it.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:54"
+			]
+		},
+		"A hash of the internal instance number. We cannot read the number from it.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:47"
+			]
+		},
+		"A license key is already stored. A trial is only possible without a key.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:21"
+			]
+		},
+		"A random number": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:72"
+			]
+		},
+		"All data stays readable and exportable. Only new Plus actions are paused.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:63"
+			]
+		},
+		"An ID of this installation": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:46"
+			]
+		},
+		"An ID of this Nextcloud": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:53"
+			]
+		},
+		"An invoice for this license is open. Please pay it so that Plus is not paused.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:82"
+			]
+		},
+		"App and version": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:60"
+			]
+		},
+		"Buy Plus": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:42"
+			]
+		},
+		"Buy Plus and enter the key on the Plus settings page. Your data and settings stay as they are.": {
+			"plural": false,
+			"fundstellen": [
+				"php/Notifier.php:59"
+			]
+		},
+		"Cancel": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:278"
+			]
+		},
+		"Check now": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:151"
+			]
+		},
+		"Customer area": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:86",
+				"ui/PlusSeite.vue:162"
+			]
+		},
+		"Ends on": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:29"
+			]
+		},
+		"Free trial": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:22"
+			]
+		},
+		"If our server cannot be reached, Plus keeps running for 14 days. If Plus ends, all data stays readable and exportable.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:88"
+			]
+		},
+		"In plain text. A key works on one Nextcloud; the address shows you in the customer area where your key is used.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:40"
+			]
+		},
+		"Included": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:25"
+			]
+		},
+		"Invoices in the customer area": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:66"
+			]
+		},
+		"Last attempt": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:50"
+			]
+		},
+		"Last checked": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:40"
+			]
+		},
+		"License key": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:127",
+				"ui/PlusStand.vue:37"
+			]
+		},
+		"License key, hidden except for the last characters": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:38"
+			]
+		},
+		"Licensed to": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:11"
+			]
+		},
+		"Like every request on the internet, our server sees the IP address. The web server log keeps it shortened for at most 7 days. The license database never stores the IP address, only a checksum of the shortened network (for at most 30 days, for trials 12 months), so that we notice a key used from changing places.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:86"
+			]
+		},
+		"Move to this Nextcloud": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:84"
+			]
+		},
+		"Moving, Plus here until": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:17"
+			]
+		},
+		"never": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:46"
+			]
+		},
+		"Never sent: contents, files, user names, email addresses, numbers of users.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:87"
+			]
+		},
+		"new for every request": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:75"
+			]
+		},
+		"Nextcloud documentation on PHP modules": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:25"
+			]
+		},
+		"Nextcloud version": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:66"
+			]
+		},
+		"No license key is stored.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:19"
+			]
+		},
+		"Only the Plus features are switched off. All data stays readable and exportable.": {
+			"plural": false,
+			"fundstellen": [
+				"php/Notifier.php:69"
+			]
+		},
+		"Only when starting the trial: a hash of the address only": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:79"
+			]
+		},
+		"Open the Plus settings to move the license to this Nextcloud.": {
+			"plural": false,
+			"fundstellen": [
+				"php/Notifier.php:73"
+			]
+		},
+		"Our license server could not be reached for 14 days, so Plus was paused. It starts again with the next successful check.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:266"
+			]
+		},
+		"Our license server could not be reached.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:28"
+			]
+		},
+		"Our license server did not accept this key.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:60"
+			]
+		},
+		"Our license server does not know this key.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:46"
+			]
+		},
+		"Our license server has not been reachable since {zeit}. Plus keeps running unchanged until {frist}.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:247"
+			]
+		},
+		"Our license server reported an internal error.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:30"
+			]
+		},
+		"Paid until": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:33"
+			]
+		},
+		"Plan": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:21"
+			]
+		},
+		"Please update this app soon.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:84"
+			]
+		},
+		"Please wait a minute before trying again.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:24"
+			]
+		},
+		"Plus": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:11"
+			]
+		},
+		"Plus functions": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:95"
+			]
+		},
+		"Plus is active.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:47"
+			]
+		},
+		"Plus is not active. You can test it for 30 days for free, without payment details.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:35"
+			]
+		},
+		"Plus keeps working until %s. Please check that this Nextcloud can reach lizenz.nexthosting.net.": {
+			"plural": false,
+			"fundstellen": [
+				"php/Notifier.php:65"
+			]
+		},
+		"Plus stops on this Nextcloud at once. Your data stays. The key is released and can be used on another Nextcloud.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:185"
+			]
+		},
+		"Prices and plans": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:65",
+				"ui/PlusSeite.vue:105"
+			]
+		},
+		"Purchased license key": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:127"
+			]
+		},
+		"Remove key": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:157",
+				"ui/PlusSeite.vue:279"
+			]
+		},
+		"Remove license key?": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:184"
+			]
+		},
+		"Requests currently go to: {ziel}": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:90"
+			]
+		},
+		"Save": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:140"
+			]
+		},
+		"So that the answer belongs to this request. The random number of the previous answer is sent along, so that we notice if two installations share one key.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:73"
+			]
+		},
+		"So that the trial runs once per address. We do not see the address itself, but we could check whether an address known to us matches.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:80"
+			]
+		},
+		"Test for 30 days for free": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:117"
+			]
+		},
+		"Test server active": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:20"
+			]
+		},
+		"The action failed. Nothing was changed.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:38"
+			]
+		},
+		"The address of this Nextcloud": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:39"
+			]
+		},
+		"The address or installation of this Nextcloud has changed. Plus is paused until the next license check.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:74"
+			]
+		},
+		"The answer of the license server could not be verified. Nothing was changed.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:34"
+			]
+		},
+		"The clock of this server is behind the time of the last license answer. Please check the system time.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:68"
+			]
+		},
+		"The free trial has already been used for this Nextcloud.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:58"
+			]
+		},
+		"The free trial has ended.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:261"
+			]
+		},
+		"The free version keeps working without a license. Plus adds the functions listed below.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:12"
+			]
+		},
+		"The key was removed.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:274"
+			]
+		},
+		"The key was saved.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:270"
+			]
+		},
+		"The license is being checked. Plus starts again as soon as our license server has answered.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:72"
+			]
+		},
+		"The license key": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:33"
+			]
+		},
+		"The license now belongs to this Nextcloud.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:273"
+			]
+		},
+		"The license server did not send a trial key. Nothing was changed.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:36"
+			]
+		},
+		"The license status could not be loaded. Please reload the page.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:16"
+			]
+		},
+		"The license was checked.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:272"
+			]
+		},
+		"The PHP extension sodium is missing on this server, so license answers cannot be verified.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:24",
+				"ui/plusTexte.ts:26"
+			]
+		},
+		"The stored license answer could not be verified. Please check the license again.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:70"
+			]
+		},
+		"The subscription ended on {datum}.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:264"
+			]
+		},
+		"This does not look like a license key. Please copy it again from your customer area.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:13"
+			]
+		},
+		"This key belongs to a different app.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:17",
+				"ui/plusTexte.ts:56"
+			]
+		},
+		"This key contains a typo. Please check it character by character or copy it again.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:15"
+			]
+		},
+		"This key has been moved too often within one year. Please contact our support.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:54"
+			]
+		},
+		"This key is already in use on another Nextcloud. One key works on one Nextcloud.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:52"
+			]
+		},
+		"This key switches back and forth between Nextcloud servers. We informed the buyer of the license.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:78"
+			]
+		},
+		"This license has ended.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:48"
+			]
+		},
+		"This license is blocked, usually because of an unpaid invoice.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:50"
+			]
+		},
+		"This license is moving to another Nextcloud. Plus stays on here only until the end of the transition period.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:76"
+			]
+		},
+		"This Nextcloud asks {ziel} instead of our license server. Only for development.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:21"
+			]
+		},
+		"Trial until": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:33"
+			]
+		},
+		"Two installations seem to share this key (for example a copy or a restored backup). We informed the buyer of the license.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:80"
+			]
+		},
+		"unlimited": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusStand.vue:76"
+			]
+		},
+		"Value of this Nextcloud": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:26"
+			]
+		},
+		"Values this Nextcloud would send": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:18"
+			]
+		},
+		"What": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:23"
+			]
+		},
+		"What this app sends to us": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:12"
+			]
+		},
+		"With a key or a trial it asks {server} (servers in Germany) once a day and sends only:": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:15"
+			]
+		},
+		"Without a key and without a trial this app sends nothing to us.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:14"
+			]
+		},
+		"You can move the license to this Nextcloud. The other Nextcloud keeps Plus for at most 7 more days. A key can be moved 3 times within 12 months; you can also start the move in the customer area.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:73"
+			]
+		},
+		"You find the key in the customer area and in the order email.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:128"
+			]
+		},
+		"Your free trial has started.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:271"
+			]
+		}
+	}
+}

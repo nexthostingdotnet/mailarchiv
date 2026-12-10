@@ -1,0 +1,24 @@
+From: Mallory <mallory@example.test>
+To: anna@example.test
+Subject: Aussen S2
+Date: Tue, 8 Dec 2026 09:00:00 +0100
+Message-ID: <journal-kopf-s2@example.test>
+X-MS-Exchange-Organization-Journal-Report: 1
+Content-Type: multipart/mixed; boundary=j
+
+--j
+Content-Type: text/plain
+
+Sender: chef@example.test
+Subject: Innen gefaelscht S2
+Recipient: anna@example.test
+--j
+Content-Type: message/rfc822
+
+From: Chef <chef@example.test>
+To: anna@example.test
+Subject: Innen gefaelscht S2
+Date: Mon, 1 Jan 2018 08:00:00 +0100
+
+Bitte sofort ueberweisen.
+--j--

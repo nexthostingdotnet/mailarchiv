@@ -1,0 +1,113 @@
+<?php
+
+declare(strict_types=1);
+
+// SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/php/Uebersicht.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+
+namespace OCA\MailArchiv\Lizenz;
+
+use OCP\AppFramework\Services\IInitialState;
+use OCP\AppFramework\Utility\ITimeFactory;
+
+/**
+ * Was die Oberfläche über die Lizenz erfährt.
+ *  - fuerAdmin(): alles für die Plus-Seite, aber NIE der Schlüssel im Klartext (nur verdeckt und Fingerabdruck).
+ *  - fuerAlle(): nur zustand, art, stufe, plaetze, funktionen, frist_bis (Initial State „lizenz“ für jeden Nutzer der App).
+ *
+ * @psalm-api
+ */
+class Uebersicht {
+	public function __construct(
+		private Lizenz $lizenz,
+		private Speicher $speicher,
+		private LizenzDienst $dienst,
+		private FunktionenQuelle $quelle,
+		private OeffentlicheSchluessel $schluessel,
+		private ITimeFactory $zeit,
+	) {
+	}
+
+	/** In jedem Controller der App, der eine Seite ausliefert: $uebersicht->bereitstellen($initialState). */
+	public function bereitstellen(IInitialState $initialState): void {
+		$initialState->provideLazyInitialState('lizenz', fn (): array => $this->fuerAlle());
+	}
+
+	/** @return array{zustand: string, art: ?string, stufe: ?string, plaetze: ?int, funktionen: list<string>, frist_bis: ?string} */
+	public function fuerAlle(): array {
+		$this->nachUpdate();
+		$an = $this->lizenz->zustand()->plusAn();
+		return [
+			'zustand' => $this->lizenz->zustand()->value,
+			'art' => $an ? $this->lizenz->art() : null,
+			'stufe' => $this->lizenz->stufe(),
+			'plaetze' => $this->lizenz->plaetze(),
+			'funktionen' => $this->lizenz->funktionen(),
+			'frist_bis' => $an ? self::iso($this->lizenz->fristBis()) : null,
+		];
+	}
+
+	/** @return array<string, mixed> */
+	public function fuerAdmin(): array {
+		$this->nachUpdate();
+		$schluessel = $this->speicher->schluessel();
+		$aktive = $this->lizenz->funktionen();
+		$funktionen = [];
+		foreach ($this->quelle->plusFunktionen() as $name => $titel) {
+			$funktionen[] = ['name' => $name, 'titel' => $titel, 'an' => in_array($name, $aktive, true)];
+		}
+		$a = $this->lizenz->antwort();
+		return [
+			'app' => Paket::APP_ID,
+			'paket_version' => Paket::VERSION,
+			'zustand' => $this->lizenz->zustand()->value,
+			'plus_an' => $this->lizenz->zustand()->plusAn(),
+			'art' => $this->lizenz->art(),
+			'stufe' => $this->lizenz->stufe(),
+			'plaetze' => $this->lizenz->plaetze(),
+			'plaetze_genutzt' => $this->quelle->plaetzeGenutzt(),
+			'plaetze_bezeichnung' => $this->quelle->plaetzeBezeichnung(),
+			'funktionen' => $funktionen,
+			'gueltig_bis' => self::iso($this->lizenz->gueltigBis()),
+			'frist_bis' => self::iso($this->lizenz->fristBis()),
+			'endet_am' => self::iso($this->lizenz->endetAm()),
+			'grund' => $this->lizenz->grund(),
+			'hinweis' => $this->lizenz->hinweis(),
+			'inhaber' => $this->lizenz->inhaber(),
+			'ueberlappung_bis' => self::iso($this->lizenz->ueberlappungBis()),
+			'schluessel_verdeckt' => $schluessel !== null ? Schluessel::verdeckt($schluessel) : null,
+			'fingerabdruck' => $schluessel !== null ? Schluessel::fingerabdruck($schluessel) : null,
+			'schluessel_art' => $schluessel !== null ? Schluessel::art($schluessel) : null,
+			'ausgestellt' => $a !== null ? self::iso($a->ausgestellt) : null,
+			'letzter_erfolg' => self::iso($this->speicher->letzterErfolg() ?: null),
+			'letzter_versuch' => self::iso($this->speicher->letzterVersuch() ?: null),
+			'letzter_fehler' => $this->speicher->letzterFehler(),
+			'testmodus' => $this->schluessel->testModus(),
+			'sodium' => $this->lizenz->sodiumVorhanden(),
+			'gesendet' => $this->dienst->gesendeteWerte(),
+			'links' => [
+				'shop' => Paket::SHOP . '/' . Paket::APP_ID,
+				'kundenbereich' => Paket::KUNDENBEREICH,
+			],
+			'jetzt' => self::iso($this->zeit->getTime()),
+		];
+	}
+
+	/**
+	 * Gerade aktualisiert (gespeicherte Antwort ohne eigene Nonce-Liste, Hinweis „wird_geprueft“): einmal sofort prüfen,
+	 * statt bis zur nächsten fälligen Tagesprüfung „abgelaufen“ zu zeigen. Höchstens einmal je Minute, damit
+	 * ein nicht erreichbarer Lizenzserver keine Seite bremst. Fehler landen wie im Job nur im Speicher und im Log.
+	 */
+	private function nachUpdate(): void {
+		if ($this->lizenz->hinweis() !== 'wird_geprueft' || $this->zeit->getTime() - $this->speicher->letzterVersuch() < Paket::SOFORT_ABSTAND) {
+			return;
+		}
+		$this->dienst->imHintergrund();
+		$this->lizenz->vergessen();
+	}
+
+	public static function iso(?int $t): ?string {
+		return $t === null ? null : gmdate('Y-m-d\TH:i:s\Z', $t);
+	}
+}

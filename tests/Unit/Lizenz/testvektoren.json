@@ -1,0 +1,957 @@
+{
+	"hinweis": "Erzeugt von pakete/lizenz/werkzeug/testvektoren.mjs (unabhängige JS-Umsetzung). TEST-Paar kid test-2026: gilt in keiner App, privater Teil existiert nicht mehr.",
+	"schluessel": [
+		{
+			"eingabe": "NHM1-8W4A1-GHNVZ-GA9FX-MVVMB-Y1H5C-9C4KY-8BFN",
+			"normal": "NHM1-8W4A1-GHNVZ-GA9FX-MVVMB-Y1H5C-9C4KY-8BFN",
+			"gueltig": true,
+			"hash": "d7531019311de03c1b2091482e5512ecd745a6d3a6256b17657bdf7655e4b1fb",
+			"fingerabdruck": "9fb544e0",
+			"pruefzeichen": "8BFN"
+		},
+		{
+			"eingabe": "NHE1-M6PY0-YF9PT-MGPZ1-YF8DS-QZQK9-2HDJ5-9Y8R",
+			"normal": "NHE1-M6PY0-YF9PT-MGPZ1-YF8DS-QZQK9-2HDJ5-9Y8R",
+			"gueltig": true,
+			"hash": "348495e8d9627c72f643683cae0949a4ac554553cba5bac9b72d15b97c24aa08",
+			"fingerabdruck": "1c14c2f1",
+			"pruefzeichen": "9Y8R"
+		},
+		{
+			"eingabe": "NHA1-2814V-NAZ2E-ECPY3-VV18J-5B5QD-70P9T-WGME",
+			"normal": "NHA1-2814V-NAZ2E-ECPY3-VV18J-5B5QD-70P9T-WGME",
+			"gueltig": true,
+			"hash": "44d90b76a2d886501172c298bbb385a78dca8e14aa1357a01e8fa26f1e7b4daf",
+			"fingerabdruck": "d1f499e2",
+			"pruefzeichen": "WGME"
+		},
+		{
+			"eingabe": "NHT1-B17Q0-0C1GR-5V2HC-N0BEW-C5RAW-N3XYX-C08R",
+			"normal": "NHT1-B17Q0-0C1GR-5V2HC-N0BEW-C5RAW-N3XYX-C08R",
+			"gueltig": true,
+			"hash": "b0b90a239fcd7e7057cee0e1e6650b7d4f71bb069be4a6cbfed8e99facd90cde",
+			"fingerabdruck": "370785cb",
+			"pruefzeichen": "C08R"
+		},
+		{
+			"eingabe": "NHX1-C4F8Z-QXTJ4-7WQWS-XJS0D-SMZ9T-5FFDM-1F6D",
+			"normal": "NHX1-C4F8Z-QXTJ4-7WQWS-XJS0D-SMZ9T-5FFDM-1F6D",
+			"gueltig": true,
+			"hash": "9bf94e09fd4df8db089e2ccb9f32dea482846cfbe114f8591d8f9b58d9c0b7e3",
+			"fingerabdruck": "66f6bc08",
+			"pruefzeichen": "1F6D"
+		},
+		{
+			"eingabe": "nhm18w4a1ghnvzga9fxmvvmby1h5c9c4ky8bfn",
+			"normal": "NHM1-8W4A1-GHNVZ-GA9FX-MVVMB-Y1H5C-9C4KY-8BFN",
+			"gueltig": true,
+			"hash": "d7531019311de03c1b2091482e5512ecd745a6d3a6256b17657bdf7655e4b1fb",
+			"fingerabdruck": "9fb544e0",
+			"notiz": "klein, ohne Bindestriche"
+		},
+		{
+			"eingabe": " NHM1 8W4A1 GHNVZ GA9FX MVVMB Y1H5C 9C4KY 8BFN  ",
+			"normal": "NHM1-8W4A1-GHNVZ-GA9FX-MVVMB-Y1H5C-9C4KY-8BFN",
+			"gueltig": true,
+			"hash": "d7531019311de03c1b2091482e5512ecd745a6d3a6256b17657bdf7655e4b1fb",
+			"fingerabdruck": "9fb544e0",
+			"notiz": "Leerzeichen"
+		},
+		{
+			"eingabe": "NHM1-8W4AI-GHNVZ-GA9FX-MVVMB-YIH5C-9C4KY-8BFN",
+			"normal": "NHM1-8W4A1-GHNVZ-GA9FX-MVVMB-Y1H5C-9C4KY-8BFN",
+			"gueltig": true,
+			"hash": "d7531019311de03c1b2091482e5512ecd745a6d3a6256b17657bdf7655e4b1fb",
+			"fingerabdruck": "9fb544e0",
+			"notiz": "O statt 0, I statt 1 (nur ab Zeichen 5 wirksam)"
+		},
+		{
+			"eingabe": "NHM1-8W4A1-GHNVZ-GA9FX-MVVMB-Y1H5C-9C4KY-8BFA",
+			"normal": "NHM1-8W4A1-GHNVZ-GA9FX-MVVMB-Y1H5C-9C4KY-8BFA",
+			"gueltig": false,
+			"notiz": "Prüfzeichen falsch"
+		},
+		{
+			"eingabe": "NHM1-8W4A1-GHNVZ-GA9FX-MVVMB-Y1H5C-9C4KY-8B",
+			"normal": null,
+			"gueltig": false,
+			"notiz": "zu kurz"
+		},
+		{
+			"eingabe": "NHM1-8U4A1-GHNVZ-GA9FX-MVVMB-Y1H5C-9C4KY-8BFN",
+			"normal": null,
+			"gueltig": false,
+			"notiz": "U ist nicht im Alphabet"
+		},
+		{
+			"eingabe": "NHQ1-8W4A1-GHNVZ-GA9FX-MVVMB-Y1H5C-9C4KY-8BFN",
+			"normal": null,
+			"gueltig": false,
+			"notiz": "unbekannte Art"
+		}
+	],
+	"instanz": [
+		{
+			"instanceid": "oc0kxug4k3y6",
+			"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+			"overwrite_cli_url": "https://cloud.example.com",
+			"trusted_domains": [],
+			"host": "cloud.example.com",
+			"pfad": "",
+			"notiz": "einfach",
+			"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+			"ort": "5BHxhEjAf5YYq1s6KUt2VTEWk4j8K4LXA5AVrXfQ_No",
+			"kennung": "000Z0wFKdGdJpJT_KyYOJhQBBaJOrLl5UzQNsM3tVUY",
+			"adresse": "cloud.example.com",
+			"ort_senden": true,
+			"kennung_v1": "f2GBWEHz21ePyzAj-XHS-yc3WaesnshUNsyi357jJI4",
+			"instanz_v1": "KJM_nXWambYEFZIIs-cqEUcSuaF8rNo4nwn-xZQU3mY"
+		},
+		{
+			"instanceid": "oc0kxug4k3y6",
+			"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+			"overwrite_cli_url": "https://Cloud.Example.COM:8443/",
+			"trusted_domains": [],
+			"host": "cloud.example.com",
+			"pfad": "",
+			"notiz": "Großschrift, Port, Schrägstrich",
+			"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+			"ort": "5BHxhEjAf5YYq1s6KUt2VTEWk4j8K4LXA5AVrXfQ_No",
+			"kennung": "000Z0wFKdGdJpJT_KyYOJhQBBaJOrLl5UzQNsM3tVUY",
+			"adresse": "cloud.example.com",
+			"ort_senden": true,
+			"kennung_v1": "f2GBWEHz21ePyzAj-XHS-yc3WaesnshUNsyi357jJI4",
+			"instanz_v1": "KJM_nXWambYEFZIIs-cqEUcSuaF8rNo4nwn-xZQU3mY"
+		},
+		{
+			"instanceid": "oc0kxug4k3y6",
+			"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+			"overwrite_cli_url": "https://cloud.example.com./",
+			"trusted_domains": [],
+			"host": "cloud.example.com",
+			"pfad": "",
+			"notiz": "Punkt am Ende",
+			"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+			"ort": "5BHxhEjAf5YYq1s6KUt2VTEWk4j8K4LXA5AVrXfQ_No",
+			"kennung": "000Z0wFKdGdJpJT_KyYOJhQBBaJOrLl5UzQNsM3tVUY",
+			"adresse": "cloud.example.com",
+			"ort_senden": true,
+			"kennung_v1": "f2GBWEHz21ePyzAj-XHS-yc3WaesnshUNsyi357jJI4",
+			"instanz_v1": "KJM_nXWambYEFZIIs-cqEUcSuaF8rNo4nwn-xZQU3mY"
+		},
+		{
+			"instanceid": "oc0kxug4k3y6",
+			"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+			"overwrite_cli_url": "https://example.com/nextcloud/",
+			"trusted_domains": [],
+			"host": "example.com",
+			"pfad": "/nextcloud",
+			"notiz": "Pfad",
+			"instanz": "ZXmPASF5AVSrLy5L8uWJTtn6vmVW06zt9J5CGPAYjro",
+			"ort": "5shIhA-kGDd8QtfcxMHllnst1J3PLPG1fHHW5yknauw",
+			"kennung": "000Z0wFKdGdJpJT_KyYOJhQBBaJOrLl5UzQNsM3tVUY",
+			"adresse": "example.com/nextcloud",
+			"ort_senden": true,
+			"kennung_v1": "f2GBWEHz21ePyzAj-XHS-yc3WaesnshUNsyi357jJI4",
+			"instanz_v1": "hURJmXCjg8rS_DaSAnFpDYsZkQApgIsti7j0as-ZnhE"
+		},
+		{
+			"instanceid": "oc0kxug4k3y6",
+			"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+			"overwrite_cli_url": "https://bücher.example",
+			"trusted_domains": [],
+			"host": "xn--bcher-kva.example",
+			"pfad": "",
+			"notiz": "IDN als Punycode",
+			"instanz": "hB3mmL542TngBbARn7ji3ymkSqmy0eK6QTz3nRoDT9w",
+			"ort": "mdgfWnAGTSQmBwUhFGyjsqkcn6Hpl4s3HXxVuQsW5lo",
+			"kennung": "000Z0wFKdGdJpJT_KyYOJhQBBaJOrLl5UzQNsM3tVUY",
+			"adresse": "xn--bcher-kva.example",
+			"ort_senden": true,
+			"kennung_v1": "f2GBWEHz21ePyzAj-XHS-yc3WaesnshUNsyi357jJI4",
+			"instanz_v1": "SGQRMhwqFVL1Hz_g_6a258bPKRR_Zl_-d3Vq4PWk6CE"
+		},
+		{
+			"instanceid": "oc0kxug4k3y6",
+			"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+			"overwrite_cli_url": "",
+			"trusted_domains": [
+				"localhost:8090",
+				"cloud.example.com"
+			],
+			"host": "localhost",
+			"pfad": "",
+			"notiz": "ohne overwrite.cli.url: erster trusted_domains-Eintrag",
+			"instanz": "AL2MRdV4Az_1mKHnbgJvm2LFQizw0jqos7fSxz4WpBI",
+			"ort": "ytJ26VZbwj9f6Kv1xhBGM8N6TssFyYNh63oQyLqe-jI",
+			"kennung": "000Z0wFKdGdJpJT_KyYOJhQBBaJOrLl5UzQNsM3tVUY",
+			"adresse": "localhost",
+			"ort_senden": false,
+			"kennung_v1": "f2GBWEHz21ePyzAj-XHS-yc3WaesnshUNsyi357jJI4",
+			"instanz_v1": "NJxiN2sKKAbwDiOkQJfeA_vK_ES9WEEorB2W26l372w"
+		},
+		{
+			"instanceid": "oc0kxug4k3y6",
+			"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+			"overwrite_cli_url": "http://[::1]:8080",
+			"trusted_domains": [],
+			"host": "::1",
+			"pfad": "",
+			"notiz": "IPv6",
+			"instanz": "rlMULsXcrRG9bw8V3eAakGjkmBxS0D013UjAL6hkSO4",
+			"ort": "mTstaegW-YSKaKhjdjCVrNHfVgC-GqnEQTV-uVQThAU",
+			"kennung": "000Z0wFKdGdJpJT_KyYOJhQBBaJOrLl5UzQNsM3tVUY",
+			"adresse": "::1",
+			"ort_senden": false,
+			"kennung_v1": "f2GBWEHz21ePyzAj-XHS-yc3WaesnshUNsyi357jJI4",
+			"instanz_v1": "bW2sXq8dvNUewoX0ZWITVd7C9N1GvpneVOzAsgLzh0w"
+		},
+		{
+			"instanceid": "oc0kxug4k3y6",
+			"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+			"overwrite_cli_url": "https://andere.example.com",
+			"trusted_domains": [],
+			"host": "andere.example.com",
+			"pfad": "",
+			"notiz": "anderer Host",
+			"instanz": "qErIhOGiIhHlxDtXRY35UaMecON8rTOC2hZCAth2ApU",
+			"ort": "eCRUoMi3tKyLi1427wnIjfNRGhdGrJMDjTLYV8gNnOw",
+			"kennung": "000Z0wFKdGdJpJT_KyYOJhQBBaJOrLl5UzQNsM3tVUY",
+			"adresse": "andere.example.com",
+			"ort_senden": true,
+			"kennung_v1": "f2GBWEHz21ePyzAj-XHS-yc3WaesnshUNsyi357jJI4",
+			"instanz_v1": "DBBixuPTh-YvpeB31UwfKeqepGyGtGzwRVB-H9vW5lE"
+		},
+		{
+			"instanceid": "oc0kxug4k3y6",
+			"secret": "anderes-geheimnis",
+			"overwrite_cli_url": "https://cloud.example.com",
+			"trusted_domains": [],
+			"host": "cloud.example.com",
+			"pfad": "",
+			"notiz": "gleiche instanceid, anderes Geheimnis (Klon ohne config.php)",
+			"instanz": "E4TY8T22xg_jVkf1mo_W99rm9XdZadXa4fw4pLR-XcQ",
+			"ort": "5BHxhEjAf5YYq1s6KUt2VTEWk4j8K4LXA5AVrXfQ_No",
+			"kennung": "peV6EWfZVRsapuSAOCwUXT-Pk2icKDlpd6dO_mjrWug",
+			"adresse": "cloud.example.com",
+			"ort_senden": true,
+			"kennung_v1": "f2GBWEHz21ePyzAj-XHS-yc3WaesnshUNsyi357jJI4",
+			"instanz_v1": "KJM_nXWambYEFZIIs-cqEUcSuaF8rNo4nwn-xZQU3mY"
+		},
+		{
+			"instanceid": "oc0kxug4k3y6",
+			"secret": "",
+			"overwrite_cli_url": "https://cloud.example.com",
+			"trusted_domains": [],
+			"host": "cloud.example.com",
+			"pfad": "",
+			"notiz": "leeres Geheimnis",
+			"instanz": "JRpjKSjv9nAYTVnoZiIiUQeMXz7HYH1-0mC6B3758ts",
+			"ort": "5BHxhEjAf5YYq1s6KUt2VTEWk4j8K4LXA5AVrXfQ_No",
+			"kennung": "zKMUj83yOjFKeAh8KfU38xel4ku1Bgf1GuluviOnNSk",
+			"adresse": "cloud.example.com",
+			"ort_senden": true,
+			"kennung_v1": "f2GBWEHz21ePyzAj-XHS-yc3WaesnshUNsyi357jJI4",
+			"instanz_v1": "KJM_nXWambYEFZIIs-cqEUcSuaF8rNo4nwn-xZQU3mY"
+		}
+	],
+	"antworten": {
+		"test_oeffentlicher_schluessel": {
+			"kid": "test-2026",
+			"base64": "OQ20++eaT7ogCuP0hT/oL30Sc2w0HpeGeepBom2wyV0=",
+			"achtung": "NUR TEST – nie in OeffentlicheSchluessel::EINGEBAUT eintragen"
+		},
+		"faelle": [
+			{
+				"name": "abo_gueltig",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWVsZGVzdGVsbGUiLCJzdHVmZSI6Im0yIiwiZnVua3Rpb25lbiI6WyJmcmlzdGVuIiwicnVlY2trYW5hbCIsInJvbGxlbiIsImUyZSIsImxvZXNjaHVuZyIsImJlcmljaHRlIiwidm9ybGFnZW4iLCJrYW5hZWxlIl0sInBsYWV0emUiOjEwLCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiI5ZmI1NDRlMCIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "8u1NTOYnoCpb3VU903uHYNS50hvetFJ7zAgiLJPBIvl9SDyT6HvNlIRAAkLqAnh0kssNBeC1XeQS4fIxKK60Bw"
+				},
+				"schluessel_fp": "9fb544e0",
+				"erwartet": "angenommen",
+				"stufe": "m2",
+				"inhaber": "Muster & Söhne GmbH"
+			},
+			{
+				"name": "umzug_ueberlappung",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWVsZGVzdGVsbGUiLCJzdHVmZSI6Im0yIiwiZnVua3Rpb25lbiI6WyJmcmlzdGVuIiwicnVlY2trYW5hbCIsInJvbGxlbiIsImUyZSIsImxvZXNjaHVuZyIsImJlcmljaHRlIiwidm9ybGFnZW4iLCJrYW5hZWxlIl0sInBsYWV0emUiOjEwLCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiI5ZmI1NDRlMCIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjoidW16dWdfbGFldWZ0Iiwic2NobHVlc3NlbCI6bnVsbCwiaW5oYWJlciI6Ik11c3RlciAmIFPDtmhuZSBHbWJIIiwidWViZXJsYXBwdW5nX2JpcyI6IjIwMjYtMTItMTZUMTA6MTU6MDBaIn0",
+					"signatur": "vq5hKS56C3hTl90DfwOgKznCK3rS4d0WOfRaGxHoaH9U4OZER7pfdNmQauZ3E2zjvW6m8KJIHWWwTMMLqn6nDQ"
+				},
+				"schluessel_fp": "9fb544e0",
+				"erwartet": "angenommen",
+				"stufe": "m2",
+				"frist_bis": "2026-12-16T10:15:00Z"
+			},
+			{
+				"name": "inhaber_zu_lang",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWVsZGVzdGVsbGUiLCJzdHVmZSI6Im0yIiwiZnVua3Rpb25lbiI6WyJmcmlzdGVuIiwicnVlY2trYW5hbCIsInJvbGxlbiIsImUyZSIsImxvZXNjaHVuZyIsImJlcmljaHRlIiwidm9ybGFnZW4iLCJrYW5hZWxlIl0sInBsYWV0emUiOjEwLCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiI5ZmI1NDRlMCIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoieHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4IiwidWViZXJsYXBwdW5nX2JpcyI6bnVsbH0",
+					"signatur": "jlihZHc9n3v3V_C6CRrK-1lg2q_7bvWCFSheprTbTEZPcWTjJWXw3eMVbSGNQzJLWXJdkUsST8q8f6d9WGqZCA"
+				},
+				"schluessel_fp": "9fb544e0",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "test_mit_schluessel",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoidGVzdCIsImFwcCI6Im1lbGRlc3RlbGxlIiwic3R1ZmUiOiJ0ZXN0IiwiZnVua3Rpb25lbiI6WyJmcmlzdGVuIiwicnVlY2trYW5hbCIsInJvbGxlbiIsImUyZSIsImxvZXNjaHVuZyIsImJlcmljaHRlIiwidm9ybGFnZW4iLCJrYW5hZWxlIl0sInBsYWV0emUiOjMsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOFQxMDoxNTowMFoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6bnVsbCwic2NobHVlc3NlbF9mcCI6IjM3MDc4NWNiIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOiJOSFQxLUIxN1EwLTBDMUdSLTVWMkhDLU4wQkVXLUM1UkFXLU4zWFlYLUMwOFIiLCJpbmhhYmVyIjpudWxsLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "7M1jq559D0NxXkyAFDR17SYV4VzIBDmLpmjgmg7gr00MGhwod0aAZfh9N35adMulGWimhPwLlbL9FYpgCuisBw"
+				},
+				"schluessel_fp": null,
+				"erwartet": "angenommen",
+				"schluessel": "NHT1-B17Q0-0C1GR-5V2HC-N0BEW-C5RAW-N3XYX-C08R"
+			},
+			{
+				"name": "test_verbraucht",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjpmYWxzZSwiZ3J1bmQiOiJ0ZXN0X3ZlcmJyYXVjaHQiLCJhcnQiOm51bGwsImFwcCI6Im1lbGRlc3RlbGxlIiwic3R1ZmUiOm51bGwsImZ1bmt0aW9uZW4iOltdLCJwbGFldHplIjpudWxsLCJndWVsdGlnX2JpcyI6bnVsbCwiZnJpc3RfYmlzIjpudWxsLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOm51bGwsInNjaGx1ZXNzZWxfZnAiOm51bGwsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsfQ",
+					"signatur": "tjcKbgPhlTnu05RkY3i5A_apLrmcMPMhqoNINDl24GRKQLE-UX8SDfmo1ZaH3UE16UP8p0qpGZuC3c8Tot22DA"
+				},
+				"schluessel_fp": null,
+				"erwartet": "angenommen",
+				"grund": "test_verbraucht"
+			},
+			{
+				"name": "daten_geaendert",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWVsZGVzdGVsbGUiLCJzdHVmZSI6Im0yIiwiZnVua3Rpb25lbiI6WyJmcmlzdGVuIiwicnVlY2trYW5hbCIsInJvbGxlbiIsImUyZSIsImxvZXNjaHVuZyIsImJlcmljaHRlIiwidm9ybGFnZW4iLCJrYW5hZWxlIl0sInBsYWV0emUiOjAsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOVQyMzo1OTo1OVoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6ImNsb3VkLmV4YW1wbGUuY29tIiwic2NobHVlc3NlbF9mcCI6IjlmYjU0NGUwIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOm51bGwsImluaGFiZXIiOiJNdXN0ZXIgJiBTw7ZobmUgR21iSCIsInVlYmVybGFwcHVuZ19iaXMiOm51bGx9",
+					"signatur": "8u1NTOYnoCpb3VU903uHYNS50hvetFJ7zAgiLJPBIvl9SDyT6HvNlIRAAkLqAnh0kssNBeC1XeQS4fIxKK60Bw"
+				},
+				"schluessel_fp": "9fb544e0",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "anderer_zweck",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWVsZGVzdGVsbGUiLCJzdHVmZSI6Im0yIiwiZnVua3Rpb25lbiI6WyJmcmlzdGVuIiwicnVlY2trYW5hbCIsInJvbGxlbiIsImUyZSIsImxvZXNjaHVuZyIsImJlcmljaHRlIiwidm9ybGFnZW4iLCJrYW5hZWxlIl0sInBsYWV0emUiOjEwLCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiI5ZmI1NDRlMCIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "rUwaM3CxpVwdB07JicRKn9acsdJ69A0KyuHj0f2AGkDgazwSmOR8AXDcfkTTZDIVp_Idv6f1VR8isf-U1AwZBw"
+				},
+				"schluessel_fp": "9fb544e0",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "fremde_app",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoiZXJlY2hudW5nIiwic3R1ZmUiOiJtMiIsImZ1bmt0aW9uZW4iOlsiZnJpc3RlbiIsInJ1ZWNra2FuYWwiLCJyb2xsZW4iLCJlMmUiLCJsb2VzY2h1bmciLCJiZXJpY2h0ZSIsInZvcmxhZ2VuIiwia2FuYWVsZSJdLCJwbGFldHplIjoxMCwiZ3VlbHRpZ19iaXMiOiIyMDI3LTAxLTA5VDIzOjU5OjU5WiIsImZyaXN0X2JpcyI6IjIwMjYtMTItMjNUMTA6MTU6MDBaIiwiZW5kZXRfYW0iOm51bGwsImluc3RhbnoiOiJ6NnlZVEpUR0FXUjlOYTlqdk45U0ZFbWtITVpjOUk4SDBrcVFVWlRCQlZnIiwia2VubnVuZyI6IjAwMFowd0ZLZEdkSnBKVF9LeVlPSmhRQkJhSk9yTGw1VXpRTnNNM3RWVVkiLCJhZHJlc3NlIjoiY2xvdWQuZXhhbXBsZS5jb20iLCJzY2hsdWVzc2VsX2ZwIjoiOWZiNTQ0ZTAiLCJub25jZSI6ImIzSnlZQk1CdWowdFdXbW5TUVVPR1EiLCJhdXNnZXN0ZWxsdCI6IjIwMjYtMTItMDlUMTA6MTU6MDBaIiwiaGlud2VpcyI6bnVsbCwic2NobHVlc3NlbCI6bnVsbCwiaW5oYWJlciI6Ik11c3RlciAmIFPDtmhuZSBHbWJIIiwidWViZXJsYXBwdW5nX2JpcyI6bnVsbH0",
+					"signatur": "J6xy9PTVd0mcprNizM-uw5ODwP0xiXWVyCbgJYEc4pOAN8LNal_1ZpsVkItplsYgfSIoPtI9nDkmdXw4TIp2Cg"
+				},
+				"schluessel_fp": "9fb544e0",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "fremde_instanz",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWVsZGVzdGVsbGUiLCJzdHVmZSI6Im0yIiwiZnVua3Rpb25lbiI6WyJmcmlzdGVuIiwicnVlY2trYW5hbCIsInJvbGxlbiIsImUyZSIsImxvZXNjaHVuZyIsImJlcmljaHRlIiwidm9ybGFnZW4iLCJrYW5hZWxlIl0sInBsYWV0emUiOjEwLCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6InFFckloT0dpSWhIbHhEdFhSWTM1VWFNZWNPTjhyVE9DMmhaQ0F0aDJBcFUiLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiI5ZmI1NDRlMCIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "LSkyyb6GckPGy_VRrKUxyZjwEGFZlmxUi3K7Hp9_kTxEV-0-QU7i0RmW4cTXofo8FMTz7kqB7RXb2arw8dToCg"
+				},
+				"schluessel_fp": "9fb544e0",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "fremde_kennung",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWVsZGVzdGVsbGUiLCJzdHVmZSI6Im0yIiwiZnVua3Rpb25lbiI6WyJmcmlzdGVuIiwicnVlY2trYW5hbCIsInJvbGxlbiIsImUyZSIsImxvZXNjaHVuZyIsImJlcmljaHRlIiwidm9ybGFnZW4iLCJrYW5hZWxlIl0sInBsYWV0emUiOjEwLCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoia2ZFRUN2SUpoSktnQi1ZT3BWdTlsQUFROXVHQTBvOHZzRl9Rb1A4QkZpTSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiI5ZmI1NDRlMCIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "qnTsJlbH9fecJ3-i2FQcSCVQ3kmxIPUdhTxn4At4hEEaOe2NuOGVJ6YKuSCEI8j4EbJBZGrSaXb-jd74ReIhBw"
+				},
+				"schluessel_fp": "9fb544e0",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "fremde_adresse",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWVsZGVzdGVsbGUiLCJzdHVmZSI6Im0yIiwiZnVua3Rpb25lbiI6WyJmcmlzdGVuIiwicnVlY2trYW5hbCIsInJvbGxlbiIsImUyZSIsImxvZXNjaHVuZyIsImJlcmljaHRlIiwidm9ybGFnZW4iLCJrYW5hZWxlIl0sInBsYWV0emUiOjEwLCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJhbmRlcmUuZXhhbXBsZS5jb20iLCJzY2hsdWVzc2VsX2ZwIjoiOWZiNTQ0ZTAiLCJub25jZSI6ImIzSnlZQk1CdWowdFdXbW5TUVVPR1EiLCJhdXNnZXN0ZWxsdCI6IjIwMjYtMTItMDlUMTA6MTU6MDBaIiwiaGlud2VpcyI6bnVsbCwic2NobHVlc3NlbCI6bnVsbCwiaW5oYWJlciI6Ik11c3RlciAmIFPDtmhuZSBHbWJIIiwidWViZXJsYXBwdW5nX2JpcyI6bnVsbH0",
+					"signatur": "6Z3J_ha37w9muZLG4DdY-Aj_7u8h_veksvRLZ3LElaUFGLjEACQxNAni2bhCIO-6lruTQRrFfeTxzrqcNADgDw"
+				},
+				"schluessel_fp": "9fb544e0",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "abo_ohne_adresse",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWVsZGVzdGVsbGUiLCJzdHVmZSI6Im0yIiwiZnVua3Rpb25lbiI6WyJmcmlzdGVuIiwicnVlY2trYW5hbCIsInJvbGxlbiIsImUyZSIsImxvZXNjaHVuZyIsImJlcmljaHRlIiwidm9ybGFnZW4iLCJrYW5hZWxlIl0sInBsYWV0emUiOjEwLCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOm51bGwsInNjaGx1ZXNzZWxfZnAiOiI5ZmI1NDRlMCIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "KH8H51VU9OkKt34paYT5yGyIVrAcU89bitN3ANJasIix3z_QVlWz5pZJ7K_nGkj44HVc5m-d0OJVAcOy6qZNAw"
+				},
+				"schluessel_fp": "9fb544e0",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "kennung_v1",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWVsZGVzdGVsbGUiLCJzdHVmZSI6Im0yIiwiZnVua3Rpb25lbiI6WyJmcmlzdGVuIiwicnVlY2trYW5hbCIsInJvbGxlbiIsImUyZSIsImxvZXNjaHVuZyIsImJlcmljaHRlIiwidm9ybGFnZW4iLCJrYW5hZWxlIl0sInBsYWV0emUiOjEwLCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6IktKTV9uWFdhbWJZRUZaSUlzLWNxRVVjU3VhRjhyTm80bnduLXhaUVUzbVkiLCJrZW5udW5nIjoiZjJHQldFSHoyMWVQeXpBai1YSFMteWMzV2Flc25zaFVOc3lpMzU3akpJNCIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiI5ZmI1NDRlMCIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "GmO-CJwsGFDzGwBUXr98zVpE0GyBgjp_qy6j7JFmXq1LQSWa2a6KGy6dY9Hknr_2rGIvDFg3UXIIzl1GWqogDQ"
+				},
+				"schluessel_fp": "9fb544e0",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "anderes_geheimnis",
+				"app": "meldestelle",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWVsZGVzdGVsbGUiLCJzdHVmZSI6Im0yIiwiZnVua3Rpb25lbiI6WyJmcmlzdGVuIiwicnVlY2trYW5hbCIsInJvbGxlbiIsImUyZSIsImxvZXNjaHVuZyIsImJlcmljaHRlIiwidm9ybGFnZW4iLCJrYW5hZWxlIl0sInBsYWV0emUiOjEwLCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6IkU0VFk4VDIyeGdfalZrZjFtb19XOTlybTlYZFphZFhhNGZ3NHBMUi1YY1EiLCJrZW5udW5nIjoicGVWNkVXZlpWUnNhcHVTQU9Dd1VYVC1QazJpY0tEbHBkNmRPX21qcld1ZyIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiI5ZmI1NDRlMCIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "oV151xvs0S5mqE25rExurdybpjyl36sxCAqoZa1CGGacwfhnI1E1z1tPXgsj_ypSdlul1m0cYhGCOkNn2DIBBg"
+				},
+				"schluessel_fp": "9fb544e0",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "abo_gueltig",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoiZXJlY2hudW5nIiwic3R1ZmUiOiJlMiIsImZ1bmt0aW9uZW4iOlsicHJ1ZWZkaWVuc3QiLCJlaW5nYW5nIiwiZnJlaWdhYmUiLCJtYWlsIiwiZXhwb3J0Iiwic3BlcnJlIl0sInBsYWV0emUiOjI1LCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiIxYzE0YzJmMSIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "6UiAfkZYZpqfGuQ3FtXwDrm9lEdCzeX1mE0cXB0Nav5t3VUM4uh6vE4o8B7g2_S_KUNULUpHjw6Hix-WAtWcDg"
+				},
+				"schluessel_fp": "1c14c2f1",
+				"erwartet": "angenommen",
+				"stufe": "e2",
+				"inhaber": "Muster & Söhne GmbH"
+			},
+			{
+				"name": "umzug_ueberlappung",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoiZXJlY2hudW5nIiwic3R1ZmUiOiJlMiIsImZ1bmt0aW9uZW4iOlsicHJ1ZWZkaWVuc3QiLCJlaW5nYW5nIiwiZnJlaWdhYmUiLCJtYWlsIiwiZXhwb3J0Iiwic3BlcnJlIl0sInBsYWV0emUiOjI1LCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiIxYzE0YzJmMSIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjoidW16dWdfbGFldWZ0Iiwic2NobHVlc3NlbCI6bnVsbCwiaW5oYWJlciI6Ik11c3RlciAmIFPDtmhuZSBHbWJIIiwidWViZXJsYXBwdW5nX2JpcyI6IjIwMjYtMTItMTZUMTA6MTU6MDBaIn0",
+					"signatur": "BeaEbvIGV4tqNbCH6OThj2y_r_mwUdPCcp4QQNSLpfGyuVCqsKAdtadhPt5HGfBAIFeEa5EyHCJYu8UlghiDAA"
+				},
+				"schluessel_fp": "1c14c2f1",
+				"erwartet": "angenommen",
+				"stufe": "e2",
+				"frist_bis": "2026-12-16T10:15:00Z"
+			},
+			{
+				"name": "inhaber_zu_lang",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoiZXJlY2hudW5nIiwic3R1ZmUiOiJlMiIsImZ1bmt0aW9uZW4iOlsicHJ1ZWZkaWVuc3QiLCJlaW5nYW5nIiwiZnJlaWdhYmUiLCJtYWlsIiwiZXhwb3J0Iiwic3BlcnJlIl0sInBsYWV0emUiOjI1LCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiIxYzE0YzJmMSIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoieHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4IiwidWViZXJsYXBwdW5nX2JpcyI6bnVsbH0",
+					"signatur": "WwkbV8RO-hjX2oiKVEhygWGYETqHO5kAGE5QtPQbAcdU3eb1-KTmUedm7aKIQY8zTV5mZ9DvuNYQDA_9U42GBg"
+				},
+				"schluessel_fp": "1c14c2f1",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "test_mit_schluessel",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoidGVzdCIsImFwcCI6ImVyZWNobnVuZyIsInN0dWZlIjoidGVzdCIsImZ1bmt0aW9uZW4iOlsicHJ1ZWZkaWVuc3QiLCJlaW5nYW5nIiwiZnJlaWdhYmUiLCJtYWlsIiwiZXhwb3J0Iiwic3BlcnJlIl0sInBsYWV0emUiOjMsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOFQxMDoxNTowMFoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6bnVsbCwic2NobHVlc3NlbF9mcCI6IjM3MDc4NWNiIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOiJOSFQxLUIxN1EwLTBDMUdSLTVWMkhDLU4wQkVXLUM1UkFXLU4zWFlYLUMwOFIiLCJpbmhhYmVyIjpudWxsLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "UxD41pD04OEoPIQ2Mf_j2EFkrUfJM_ZIQRKqEZWME2TMRxSkhPjRIS4xto892nscitPNfodUaBRwLfKEglWGCA"
+				},
+				"schluessel_fp": null,
+				"erwartet": "angenommen",
+				"schluessel": "NHT1-B17Q0-0C1GR-5V2HC-N0BEW-C5RAW-N3XYX-C08R"
+			},
+			{
+				"name": "test_verbraucht",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjpmYWxzZSwiZ3J1bmQiOiJ0ZXN0X3ZlcmJyYXVjaHQiLCJhcnQiOm51bGwsImFwcCI6ImVyZWNobnVuZyIsInN0dWZlIjpudWxsLCJmdW5rdGlvbmVuIjpbXSwicGxhZXR6ZSI6bnVsbCwiZ3VlbHRpZ19iaXMiOm51bGwsImZyaXN0X2JpcyI6bnVsbCwiZW5kZXRfYW0iOm51bGwsImluc3RhbnoiOiJ6NnlZVEpUR0FXUjlOYTlqdk45U0ZFbWtITVpjOUk4SDBrcVFVWlRCQlZnIiwia2VubnVuZyI6IjAwMFowd0ZLZEdkSnBKVF9LeVlPSmhRQkJhSk9yTGw1VXpRTnNNM3RWVVkiLCJhZHJlc3NlIjpudWxsLCJzY2hsdWVzc2VsX2ZwIjpudWxsLCJub25jZSI6ImIzSnlZQk1CdWowdFdXbW5TUVVPR1EiLCJhdXNnZXN0ZWxsdCI6IjIwMjYtMTItMDlUMTA6MTU6MDBaIiwiaGlud2VpcyI6bnVsbCwic2NobHVlc3NlbCI6bnVsbH0",
+					"signatur": "YyLbLHCGiHJ3iUYMZOLX7g5uo1D4U3xOiP6HgVpYRzban5ES4aklmgnvy3F-ggyloCV0KNXpCX4CvOqyevYsCQ"
+				},
+				"schluessel_fp": null,
+				"erwartet": "angenommen",
+				"grund": "test_verbraucht"
+			},
+			{
+				"name": "daten_geaendert",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoiZXJlY2hudW5nIiwic3R1ZmUiOiJlMiIsImZ1bmt0aW9uZW4iOlsicHJ1ZWZkaWVuc3QiLCJlaW5nYW5nIiwiZnJlaWdhYmUiLCJtYWlsIiwiZXhwb3J0Iiwic3BlcnJlIl0sInBsYWV0emUiOjAsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOVQyMzo1OTo1OVoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6ImNsb3VkLmV4YW1wbGUuY29tIiwic2NobHVlc3NlbF9mcCI6IjFjMTRjMmYxIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOm51bGwsImluaGFiZXIiOiJNdXN0ZXIgJiBTw7ZobmUgR21iSCIsInVlYmVybGFwcHVuZ19iaXMiOm51bGx9",
+					"signatur": "6UiAfkZYZpqfGuQ3FtXwDrm9lEdCzeX1mE0cXB0Nav5t3VUM4uh6vE4o8B7g2_S_KUNULUpHjw6Hix-WAtWcDg"
+				},
+				"schluessel_fp": "1c14c2f1",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "anderer_zweck",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoiZXJlY2hudW5nIiwic3R1ZmUiOiJlMiIsImZ1bmt0aW9uZW4iOlsicHJ1ZWZkaWVuc3QiLCJlaW5nYW5nIiwiZnJlaWdhYmUiLCJtYWlsIiwiZXhwb3J0Iiwic3BlcnJlIl0sInBsYWV0emUiOjI1LCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiIxYzE0YzJmMSIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "Z5zD9NTGNvft6rtJnJ5dZz_bqZhvPJK4eScryQl_SGPn540kGCbBaRgM7w126PYfrfbGYKauWOv39r2hADduDA"
+				},
+				"schluessel_fp": "1c14c2f1",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "fremde_app",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWFpbGFyY2hpdiIsInN0dWZlIjoiZTIiLCJmdW5rdGlvbmVuIjpbInBydWVmZGllbnN0IiwiZWluZ2FuZyIsImZyZWlnYWJlIiwibWFpbCIsImV4cG9ydCIsInNwZXJyZSJdLCJwbGFldHplIjoyNSwiZ3VlbHRpZ19iaXMiOiIyMDI3LTAxLTA5VDIzOjU5OjU5WiIsImZyaXN0X2JpcyI6IjIwMjYtMTItMjNUMTA6MTU6MDBaIiwiZW5kZXRfYW0iOm51bGwsImluc3RhbnoiOiJ6NnlZVEpUR0FXUjlOYTlqdk45U0ZFbWtITVpjOUk4SDBrcVFVWlRCQlZnIiwia2VubnVuZyI6IjAwMFowd0ZLZEdkSnBKVF9LeVlPSmhRQkJhSk9yTGw1VXpRTnNNM3RWVVkiLCJhZHJlc3NlIjoiY2xvdWQuZXhhbXBsZS5jb20iLCJzY2hsdWVzc2VsX2ZwIjoiMWMxNGMyZjEiLCJub25jZSI6ImIzSnlZQk1CdWowdFdXbW5TUVVPR1EiLCJhdXNnZXN0ZWxsdCI6IjIwMjYtMTItMDlUMTA6MTU6MDBaIiwiaGlud2VpcyI6bnVsbCwic2NobHVlc3NlbCI6bnVsbCwiaW5oYWJlciI6Ik11c3RlciAmIFPDtmhuZSBHbWJIIiwidWViZXJsYXBwdW5nX2JpcyI6bnVsbH0",
+					"signatur": "QbSAzcnpplKl6CYWyJxx3coeQOMoe8nZQjkdrBXFBzaFtiuBYuxwrNCfjoJukFdgijFJ-k1fYPEE4fyc9J0HDw"
+				},
+				"schluessel_fp": "1c14c2f1",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "fremde_instanz",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoiZXJlY2hudW5nIiwic3R1ZmUiOiJlMiIsImZ1bmt0aW9uZW4iOlsicHJ1ZWZkaWVuc3QiLCJlaW5nYW5nIiwiZnJlaWdhYmUiLCJtYWlsIiwiZXhwb3J0Iiwic3BlcnJlIl0sInBsYWV0emUiOjI1LCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6InFFckloT0dpSWhIbHhEdFhSWTM1VWFNZWNPTjhyVE9DMmhaQ0F0aDJBcFUiLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiIxYzE0YzJmMSIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "gOj_rLA2bpsSxHETDF0c4uigSpkPlwfvolGa1clfkNzGTz9x0YftEweeRTCdqiMbxM0qnnCZCQZNFqJAGEOFAg"
+				},
+				"schluessel_fp": "1c14c2f1",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "fremde_kennung",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoiZXJlY2hudW5nIiwic3R1ZmUiOiJlMiIsImZ1bmt0aW9uZW4iOlsicHJ1ZWZkaWVuc3QiLCJlaW5nYW5nIiwiZnJlaWdhYmUiLCJtYWlsIiwiZXhwb3J0Iiwic3BlcnJlIl0sInBsYWV0emUiOjI1LCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoia2ZFRUN2SUpoSktnQi1ZT3BWdTlsQUFROXVHQTBvOHZzRl9Rb1A4QkZpTSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiIxYzE0YzJmMSIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "71EX5_oXAjKxeq8abMAmaUfGbgMMTDL0BfrG6p4YfMtTQyEZjALXr0xLpJOn67tv2kA91dFhlyaJTZuKNCBwCw"
+				},
+				"schluessel_fp": "1c14c2f1",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "fremde_adresse",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoiZXJlY2hudW5nIiwic3R1ZmUiOiJlMiIsImZ1bmt0aW9uZW4iOlsicHJ1ZWZkaWVuc3QiLCJlaW5nYW5nIiwiZnJlaWdhYmUiLCJtYWlsIiwiZXhwb3J0Iiwic3BlcnJlIl0sInBsYWV0emUiOjI1LCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJhbmRlcmUuZXhhbXBsZS5jb20iLCJzY2hsdWVzc2VsX2ZwIjoiMWMxNGMyZjEiLCJub25jZSI6ImIzSnlZQk1CdWowdFdXbW5TUVVPR1EiLCJhdXNnZXN0ZWxsdCI6IjIwMjYtMTItMDlUMTA6MTU6MDBaIiwiaGlud2VpcyI6bnVsbCwic2NobHVlc3NlbCI6bnVsbCwiaW5oYWJlciI6Ik11c3RlciAmIFPDtmhuZSBHbWJIIiwidWViZXJsYXBwdW5nX2JpcyI6bnVsbH0",
+					"signatur": "HoK7CLwJZ3A2FsJglwcuTL87E9vHXGfRq7IJkGGak7cOqVTS4sDkdD48ofhBJKn-zv6929d7lauo3WuGDjiPAQ"
+				},
+				"schluessel_fp": "1c14c2f1",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "abo_ohne_adresse",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoiZXJlY2hudW5nIiwic3R1ZmUiOiJlMiIsImZ1bmt0aW9uZW4iOlsicHJ1ZWZkaWVuc3QiLCJlaW5nYW5nIiwiZnJlaWdhYmUiLCJtYWlsIiwiZXhwb3J0Iiwic3BlcnJlIl0sInBsYWV0emUiOjI1LCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOm51bGwsInNjaGx1ZXNzZWxfZnAiOiIxYzE0YzJmMSIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "vj2Ya1LOvk_NilRy3vi92H6hG9JfvNANi_5ZhOnbcbCSf6xcBcNcH47QqlgLElddDfylixwES6vCWG55Baj-Ag"
+				},
+				"schluessel_fp": "1c14c2f1",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "kennung_v1",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoiZXJlY2hudW5nIiwic3R1ZmUiOiJlMiIsImZ1bmt0aW9uZW4iOlsicHJ1ZWZkaWVuc3QiLCJlaW5nYW5nIiwiZnJlaWdhYmUiLCJtYWlsIiwiZXhwb3J0Iiwic3BlcnJlIl0sInBsYWV0emUiOjI1LCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6IktKTV9uWFdhbWJZRUZaSUlzLWNxRVVjU3VhRjhyTm80bnduLXhaUVUzbVkiLCJrZW5udW5nIjoiZjJHQldFSHoyMWVQeXpBai1YSFMteWMzV2Flc25zaFVOc3lpMzU3akpJNCIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiIxYzE0YzJmMSIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "q78MxBPwLY2HaO9WpXLMiW42axxhPP0SgNNe6Dds7xG-UCYnjcLLrKsHnXfYVSRlEKScBbyJDUmx5IW8E36vCA"
+				},
+				"schluessel_fp": "1c14c2f1",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "anderes_geheimnis",
+				"app": "erechnung",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoiZXJlY2hudW5nIiwic3R1ZmUiOiJlMiIsImZ1bmt0aW9uZW4iOlsicHJ1ZWZkaWVuc3QiLCJlaW5nYW5nIiwiZnJlaWdhYmUiLCJtYWlsIiwiZXhwb3J0Iiwic3BlcnJlIl0sInBsYWV0emUiOjI1LCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6IkU0VFk4VDIyeGdfalZrZjFtb19XOTlybTlYZFphZFhhNGZ3NHBMUi1YY1EiLCJrZW5udW5nIjoicGVWNkVXZlpWUnNhcHVTQU9Dd1VYVC1QazJpY0tEbHBkNmRPX21qcld1ZyIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiIxYzE0YzJmMSIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "ex6uiMh-w0_O7VK1Y1t1BR1tSSpmD9nWQBH9YIGtPwrODSUw-r7PfUGwlk7YwYAtFRjGk1LebPjc9eDxIKi8Bw"
+				},
+				"schluessel_fp": "1c14c2f1",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "abo_gueltig",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWFpbGFyY2hpdiIsInN0dWZlIjoiYSIsImZ1bmt0aW9uZW4iOlsicG9zdGZhZWNoZXIiLCJqb3VybmFsIiwiYW5oYW5nX3ZvbGx0ZXh0IiwiZnJpc3RlbiIsImhhbHQiLCJwcnVlZmVyIiwicHJ1ZWZleHBvcnQiLCJyZXZpc2lvbiIsImFua2VyIiwidm9ybGFnZW4iLCJnb29nbGVfZGllbnN0a29udG8iXSwicGxhZXR6ZSI6NTAsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOVQyMzo1OTo1OVoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6ImNsb3VkLmV4YW1wbGUuY29tIiwic2NobHVlc3NlbF9mcCI6ImQxZjQ5OWUyIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOm51bGwsImluaGFiZXIiOiJNdXN0ZXIgJiBTw7ZobmUgR21iSCIsInVlYmVybGFwcHVuZ19iaXMiOm51bGx9",
+					"signatur": "JAymRgWNppmKGzFxB5JQyZa2yVNAPP3s35Bk7eeTgaf17mPVrHSddAovTMmAo-Bq6rds2HPg3_OSTNckYKKYCg"
+				},
+				"schluessel_fp": "d1f499e2",
+				"erwartet": "angenommen",
+				"stufe": "a",
+				"inhaber": "Muster & Söhne GmbH"
+			},
+			{
+				"name": "umzug_ueberlappung",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWFpbGFyY2hpdiIsInN0dWZlIjoiYSIsImZ1bmt0aW9uZW4iOlsicG9zdGZhZWNoZXIiLCJqb3VybmFsIiwiYW5oYW5nX3ZvbGx0ZXh0IiwiZnJpc3RlbiIsImhhbHQiLCJwcnVlZmVyIiwicHJ1ZWZleHBvcnQiLCJyZXZpc2lvbiIsImFua2VyIiwidm9ybGFnZW4iLCJnb29nbGVfZGllbnN0a29udG8iXSwicGxhZXR6ZSI6NTAsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOVQyMzo1OTo1OVoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6ImNsb3VkLmV4YW1wbGUuY29tIiwic2NobHVlc3NlbF9mcCI6ImQxZjQ5OWUyIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOiJ1bXp1Z19sYWV1ZnQiLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjoiMjAyNi0xMi0xNlQxMDoxNTowMFoifQ",
+					"signatur": "dJZr3XcspW5FXtENesOjzkP8bUb1gF6nLpfaLYNkhhwAKDdpP5tCSgIuoXop81IHcZduzS9OLiOPO-t4lf0pDw"
+				},
+				"schluessel_fp": "d1f499e2",
+				"erwartet": "angenommen",
+				"stufe": "a",
+				"frist_bis": "2026-12-16T10:15:00Z"
+			},
+			{
+				"name": "inhaber_zu_lang",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWFpbGFyY2hpdiIsInN0dWZlIjoiYSIsImZ1bmt0aW9uZW4iOlsicG9zdGZhZWNoZXIiLCJqb3VybmFsIiwiYW5oYW5nX3ZvbGx0ZXh0IiwiZnJpc3RlbiIsImhhbHQiLCJwcnVlZmVyIiwicHJ1ZWZleHBvcnQiLCJyZXZpc2lvbiIsImFua2VyIiwidm9ybGFnZW4iLCJnb29nbGVfZGllbnN0a29udG8iXSwicGxhZXR6ZSI6NTAsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOVQyMzo1OTo1OVoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6ImNsb3VkLmV4YW1wbGUuY29tIiwic2NobHVlc3NlbF9mcCI6ImQxZjQ5OWUyIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOm51bGwsImluaGFiZXIiOiJ4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "UEW_p4rVMOhek24f9aWa0UXvXHDD80MAutswI_lRI8Y0Rab3NO2S0keKkaLrnIQqur5sogpY8YXF-oxrl9o6AA"
+				},
+				"schluessel_fp": "d1f499e2",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "test_mit_schluessel",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoidGVzdCIsImFwcCI6Im1haWxhcmNoaXYiLCJzdHVmZSI6InRlc3QiLCJmdW5rdGlvbmVuIjpbInBvc3RmYWVjaGVyIiwiam91cm5hbCIsImFuaGFuZ192b2xsdGV4dCIsImZyaXN0ZW4iLCJoYWx0IiwicHJ1ZWZlciIsInBydWVmZXhwb3J0IiwicmV2aXNpb24iLCJhbmtlciIsInZvcmxhZ2VuIiwiZ29vZ2xlX2RpZW5zdGtvbnRvIl0sInBsYWV0emUiOjMsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOFQxMDoxNTowMFoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6bnVsbCwic2NobHVlc3NlbF9mcCI6IjM3MDc4NWNiIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOiJOSFQxLUIxN1EwLTBDMUdSLTVWMkhDLU4wQkVXLUM1UkFXLU4zWFlYLUMwOFIiLCJpbmhhYmVyIjpudWxsLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "COl0p1HFG8YzfGBOEiL9tvTJ9XTs8bHOoK_7ysl2GaBAdcxPaeH9xmkuO7dbGjl2BL8mbidZSycvQOd_PsJKAw"
+				},
+				"schluessel_fp": null,
+				"erwartet": "angenommen",
+				"schluessel": "NHT1-B17Q0-0C1GR-5V2HC-N0BEW-C5RAW-N3XYX-C08R"
+			},
+			{
+				"name": "test_verbraucht",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjpmYWxzZSwiZ3J1bmQiOiJ0ZXN0X3ZlcmJyYXVjaHQiLCJhcnQiOm51bGwsImFwcCI6Im1haWxhcmNoaXYiLCJzdHVmZSI6bnVsbCwiZnVua3Rpb25lbiI6W10sInBsYWV0emUiOm51bGwsImd1ZWx0aWdfYmlzIjpudWxsLCJmcmlzdF9iaXMiOm51bGwsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6bnVsbCwic2NobHVlc3NlbF9mcCI6bnVsbCwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOm51bGx9",
+					"signatur": "g43Hhped0noWVNLYMzNUv30zAT-4auVH2mgy0SYIoEAhJnLI4TVHex16KNFBsnEcSskLbcnTwEqDDXlHGbDQDg"
+				},
+				"schluessel_fp": null,
+				"erwartet": "angenommen",
+				"grund": "test_verbraucht"
+			},
+			{
+				"name": "daten_geaendert",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWFpbGFyY2hpdiIsInN0dWZlIjoiYSIsImZ1bmt0aW9uZW4iOlsicG9zdGZhZWNoZXIiLCJqb3VybmFsIiwiYW5oYW5nX3ZvbGx0ZXh0IiwiZnJpc3RlbiIsImhhbHQiLCJwcnVlZmVyIiwicHJ1ZWZleHBvcnQiLCJyZXZpc2lvbiIsImFua2VyIiwidm9ybGFnZW4iLCJnb29nbGVfZGllbnN0a29udG8iXSwicGxhZXR6ZSI6MCwiZ3VlbHRpZ19iaXMiOiIyMDI3LTAxLTA5VDIzOjU5OjU5WiIsImZyaXN0X2JpcyI6IjIwMjYtMTItMjNUMTA6MTU6MDBaIiwiZW5kZXRfYW0iOm51bGwsImluc3RhbnoiOiJ6NnlZVEpUR0FXUjlOYTlqdk45U0ZFbWtITVpjOUk4SDBrcVFVWlRCQlZnIiwia2VubnVuZyI6IjAwMFowd0ZLZEdkSnBKVF9LeVlPSmhRQkJhSk9yTGw1VXpRTnNNM3RWVVkiLCJhZHJlc3NlIjoiY2xvdWQuZXhhbXBsZS5jb20iLCJzY2hsdWVzc2VsX2ZwIjoiZDFmNDk5ZTIiLCJub25jZSI6ImIzSnlZQk1CdWowdFdXbW5TUVVPR1EiLCJhdXNnZXN0ZWxsdCI6IjIwMjYtMTItMDlUMTA6MTU6MDBaIiwiaGlud2VpcyI6bnVsbCwic2NobHVlc3NlbCI6bnVsbCwiaW5oYWJlciI6Ik11c3RlciAmIFPDtmhuZSBHbWJIIiwidWViZXJsYXBwdW5nX2JpcyI6bnVsbH0",
+					"signatur": "JAymRgWNppmKGzFxB5JQyZa2yVNAPP3s35Bk7eeTgaf17mPVrHSddAovTMmAo-Bq6rds2HPg3_OSTNckYKKYCg"
+				},
+				"schluessel_fp": "d1f499e2",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "anderer_zweck",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWFpbGFyY2hpdiIsInN0dWZlIjoiYSIsImZ1bmt0aW9uZW4iOlsicG9zdGZhZWNoZXIiLCJqb3VybmFsIiwiYW5oYW5nX3ZvbGx0ZXh0IiwiZnJpc3RlbiIsImhhbHQiLCJwcnVlZmVyIiwicHJ1ZWZleHBvcnQiLCJyZXZpc2lvbiIsImFua2VyIiwidm9ybGFnZW4iLCJnb29nbGVfZGllbnN0a29udG8iXSwicGxhZXR6ZSI6NTAsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOVQyMzo1OTo1OVoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6ImNsb3VkLmV4YW1wbGUuY29tIiwic2NobHVlc3NlbF9mcCI6ImQxZjQ5OWUyIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOm51bGwsImluaGFiZXIiOiJNdXN0ZXIgJiBTw7ZobmUgR21iSCIsInVlYmVybGFwcHVuZ19iaXMiOm51bGx9",
+					"signatur": "_t3DotAvm7AQu7sH9e-ltinEJALYncypOQsakaomSVYBv56maKyud89TfsYncbqkE0KgZkEfify2kdDt19WsAA"
+				},
+				"schluessel_fp": "d1f499e2",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "fremde_app",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWVsZGVzdGVsbGUiLCJzdHVmZSI6ImEiLCJmdW5rdGlvbmVuIjpbInBvc3RmYWVjaGVyIiwiam91cm5hbCIsImFuaGFuZ192b2xsdGV4dCIsImZyaXN0ZW4iLCJoYWx0IiwicHJ1ZWZlciIsInBydWVmZXhwb3J0IiwicmV2aXNpb24iLCJhbmtlciIsInZvcmxhZ2VuIiwiZ29vZ2xlX2RpZW5zdGtvbnRvIl0sInBsYWV0emUiOjUwLCJndWVsdGlnX2JpcyI6IjIwMjctMDEtMDlUMjM6NTk6NTlaIiwiZnJpc3RfYmlzIjoiMjAyNi0xMi0yM1QxMDoxNTowMFoiLCJlbmRldF9hbSI6bnVsbCwiaW5zdGFueiI6Ino2eVlUSlRHQVdSOU5hOWp2TjlTRkVta0hNWmM5SThIMGtxUVVaVEJCVmciLCJrZW5udW5nIjoiMDAwWjB3RktkR2RKcEpUX0t5WU9KaFFCQmFKT3JMbDVVelFOc00zdFZVWSIsImFkcmVzc2UiOiJjbG91ZC5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiJkMWY0OTllMiIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "DGO2qkEuZTlCUtuW84n7wvMln2FAYxaTsKbQ6FMfHmb1CWyseUNS4NjBMtSseL_D86mOss85fPt5yIyxzOiQBg"
+				},
+				"schluessel_fp": "d1f499e2",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "fremde_instanz",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWFpbGFyY2hpdiIsInN0dWZlIjoiYSIsImZ1bmt0aW9uZW4iOlsicG9zdGZhZWNoZXIiLCJqb3VybmFsIiwiYW5oYW5nX3ZvbGx0ZXh0IiwiZnJpc3RlbiIsImhhbHQiLCJwcnVlZmVyIiwicHJ1ZWZleHBvcnQiLCJyZXZpc2lvbiIsImFua2VyIiwidm9ybGFnZW4iLCJnb29nbGVfZGllbnN0a29udG8iXSwicGxhZXR6ZSI6NTAsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOVQyMzo1OTo1OVoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoicUVySWhPR2lJaEhseER0WFJZMzVVYU1lY09OOHJUT0MyaFpDQXRoMkFwVSIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6ImNsb3VkLmV4YW1wbGUuY29tIiwic2NobHVlc3NlbF9mcCI6ImQxZjQ5OWUyIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOm51bGwsImluaGFiZXIiOiJNdXN0ZXIgJiBTw7ZobmUgR21iSCIsInVlYmVybGFwcHVuZ19iaXMiOm51bGx9",
+					"signatur": "33a4tDh_eSDyde1hE2aSUql8ZinRJ7wb1QBZwRJjioS4MTv7y2X06NFOP8qLRV9wwcY16LPNpMfNmRviITLJDg"
+				},
+				"schluessel_fp": "d1f499e2",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "fremde_kennung",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWFpbGFyY2hpdiIsInN0dWZlIjoiYSIsImZ1bmt0aW9uZW4iOlsicG9zdGZhZWNoZXIiLCJqb3VybmFsIiwiYW5oYW5nX3ZvbGx0ZXh0IiwiZnJpc3RlbiIsImhhbHQiLCJwcnVlZmVyIiwicHJ1ZWZleHBvcnQiLCJyZXZpc2lvbiIsImFua2VyIiwidm9ybGFnZW4iLCJnb29nbGVfZGllbnN0a29udG8iXSwicGxhZXR6ZSI6NTAsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOVQyMzo1OTo1OVoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiJrZkVFQ3ZJSmhKS2dCLVlPcFZ1OWxBQVE5dUdBMG84dnNGX1FvUDhCRmlNIiwiYWRyZXNzZSI6ImNsb3VkLmV4YW1wbGUuY29tIiwic2NobHVlc3NlbF9mcCI6ImQxZjQ5OWUyIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOm51bGwsImluaGFiZXIiOiJNdXN0ZXIgJiBTw7ZobmUgR21iSCIsInVlYmVybGFwcHVuZ19iaXMiOm51bGx9",
+					"signatur": "yql38x8InIz2TDpXP2Tr1_MLjaiaCnIqaBBAobRFrcoF_RFnQc2lyvB__3NVXjY8_iJhqDUb26We7jP-TMM-AQ"
+				},
+				"schluessel_fp": "d1f499e2",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "fremde_adresse",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWFpbGFyY2hpdiIsInN0dWZlIjoiYSIsImZ1bmt0aW9uZW4iOlsicG9zdGZhZWNoZXIiLCJqb3VybmFsIiwiYW5oYW5nX3ZvbGx0ZXh0IiwiZnJpc3RlbiIsImhhbHQiLCJwcnVlZmVyIiwicHJ1ZWZleHBvcnQiLCJyZXZpc2lvbiIsImFua2VyIiwidm9ybGFnZW4iLCJnb29nbGVfZGllbnN0a29udG8iXSwicGxhZXR6ZSI6NTAsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOVQyMzo1OTo1OVoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6ImFuZGVyZS5leGFtcGxlLmNvbSIsInNjaGx1ZXNzZWxfZnAiOiJkMWY0OTllMiIsIm5vbmNlIjoiYjNKeVlCTUJ1ajB0V1dtblNRVU9HUSIsImF1c2dlc3RlbGx0IjoiMjAyNi0xMi0wOVQxMDoxNTowMFoiLCJoaW53ZWlzIjpudWxsLCJzY2hsdWVzc2VsIjpudWxsLCJpbmhhYmVyIjoiTXVzdGVyICYgU8O2aG5lIEdtYkgiLCJ1ZWJlcmxhcHB1bmdfYmlzIjpudWxsfQ",
+					"signatur": "Wt41lCRgCHwS-vSDPfbCKiLjEVyBGSYbfB46y_PB_pww8YInPhmEVifE-JBt_MPDjCira59tjSVXvLlIq595DQ"
+				},
+				"schluessel_fp": "d1f499e2",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "abo_ohne_adresse",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWFpbGFyY2hpdiIsInN0dWZlIjoiYSIsImZ1bmt0aW9uZW4iOlsicG9zdGZhZWNoZXIiLCJqb3VybmFsIiwiYW5oYW5nX3ZvbGx0ZXh0IiwiZnJpc3RlbiIsImhhbHQiLCJwcnVlZmVyIiwicHJ1ZWZleHBvcnQiLCJyZXZpc2lvbiIsImFua2VyIiwidm9ybGFnZW4iLCJnb29nbGVfZGllbnN0a29udG8iXSwicGxhZXR6ZSI6NTAsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOVQyMzo1OTo1OVoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiejZ5WVRKVEdBV1I5TmE5anZOOVNGRW1rSE1aYzlJOEgwa3FRVVpUQkJWZyIsImtlbm51bmciOiIwMDBaMHdGS2RHZEpwSlRfS3lZT0poUUJCYUpPckxsNVV6UU5zTTN0VlVZIiwiYWRyZXNzZSI6bnVsbCwic2NobHVlc3NlbF9mcCI6ImQxZjQ5OWUyIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOm51bGwsImluaGFiZXIiOiJNdXN0ZXIgJiBTw7ZobmUgR21iSCIsInVlYmVybGFwcHVuZ19iaXMiOm51bGx9",
+					"signatur": "I24Zka16oAtolS8akEKlXqNZz8f1HfswkVuuo9ArKN_JUIAsT-0pAFul13DE2Ui40-z4mJLIekyisUo9rQJYCw"
+				},
+				"schluessel_fp": "d1f499e2",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "kennung_v1",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWFpbGFyY2hpdiIsInN0dWZlIjoiYSIsImZ1bmt0aW9uZW4iOlsicG9zdGZhZWNoZXIiLCJqb3VybmFsIiwiYW5oYW5nX3ZvbGx0ZXh0IiwiZnJpc3RlbiIsImhhbHQiLCJwcnVlZmVyIiwicHJ1ZWZleHBvcnQiLCJyZXZpc2lvbiIsImFua2VyIiwidm9ybGFnZW4iLCJnb29nbGVfZGllbnN0a29udG8iXSwicGxhZXR6ZSI6NTAsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOVQyMzo1OTo1OVoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiS0pNX25YV2FtYllFRlpJSXMtY3FFVWNTdWFGOHJObzRud24teFpRVTNtWSIsImtlbm51bmciOiJmMkdCV0VIejIxZVB5ekFqLVhIUy15YzNXYWVzbnNoVU5zeWkzNTdqSkk0IiwiYWRyZXNzZSI6ImNsb3VkLmV4YW1wbGUuY29tIiwic2NobHVlc3NlbF9mcCI6ImQxZjQ5OWUyIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOm51bGwsImluaGFiZXIiOiJNdXN0ZXIgJiBTw7ZobmUgR21iSCIsInVlYmVybGFwcHVuZ19iaXMiOm51bGx9",
+					"signatur": "czqQubkoCU8cDfN839l0SPnGE1B_B-Kb0Zfr8qAFZvsqggd8yu8wC7AET-Lq5EsG97_JfKaeTawSuuTWslWRAw"
+				},
+				"schluessel_fp": "d1f499e2",
+				"erwartet": "abgelehnt"
+			},
+			{
+				"name": "anderes_geheimnis",
+				"app": "mailarchiv",
+				"instanceid": "oc0kxug4k3y6",
+				"secret": "testgeheimnis-nur-fuer-vektoren-0123456789abcdefABCDEF",
+				"overwrite_cli_url": "https://cloud.example.com",
+				"instanz": "z6yYTJTGAWR9Na9jvN9SFEmkHMZc9I8H0kqQUZTBBVg",
+				"nonce": "b3JyYBMBuj0tWWmnSQUOGQ",
+				"umschlag": {
+					"kid": "test-2026",
+					"daten": "eyJ2IjoxLCJndWVsdGlnIjp0cnVlLCJncnVuZCI6bnVsbCwiYXJ0IjoiYWJvIiwiYXBwIjoibWFpbGFyY2hpdiIsInN0dWZlIjoiYSIsImZ1bmt0aW9uZW4iOlsicG9zdGZhZWNoZXIiLCJqb3VybmFsIiwiYW5oYW5nX3ZvbGx0ZXh0IiwiZnJpc3RlbiIsImhhbHQiLCJwcnVlZmVyIiwicHJ1ZWZleHBvcnQiLCJyZXZpc2lvbiIsImFua2VyIiwidm9ybGFnZW4iLCJnb29nbGVfZGllbnN0a29udG8iXSwicGxhZXR6ZSI6NTAsImd1ZWx0aWdfYmlzIjoiMjAyNy0wMS0wOVQyMzo1OTo1OVoiLCJmcmlzdF9iaXMiOiIyMDI2LTEyLTIzVDEwOjE1OjAwWiIsImVuZGV0X2FtIjpudWxsLCJpbnN0YW56IjoiRTRUWThUMjJ4Z19qVmtmMW1vX1c5OXJtOVhkWmFkWGE0Znc0cExSLVhjUSIsImtlbm51bmciOiJwZVY2RVdmWlZSc2FwdVNBT0N3VVhULVBrMmljS0RscGQ2ZE9fbWpyV3VnIiwiYWRyZXNzZSI6ImNsb3VkLmV4YW1wbGUuY29tIiwic2NobHVlc3NlbF9mcCI6ImQxZjQ5OWUyIiwibm9uY2UiOiJiM0p5WUJNQnVqMHRXV21uU1FVT0dRIiwiYXVzZ2VzdGVsbHQiOiIyMDI2LTEyLTA5VDEwOjE1OjAwWiIsImhpbndlaXMiOm51bGwsInNjaGx1ZXNzZWwiOm51bGwsImluaGFiZXIiOiJNdXN0ZXIgJiBTw7ZobmUgR21iSCIsInVlYmVybGFwcHVuZ19iaXMiOm51bGx9",
+					"signatur": "htFrG4sEidNyr02TKTaAiulKw1oax0Tw4TreJORp5keYNI2TZMseTedtSGAxsd7gpyAGqLmfQAwhg7k3DH03DQ"
+				},
+				"schluessel_fp": "d1f499e2",
+				"erwartet": "abgelehnt"
+			}
+		]
+	}
+}
