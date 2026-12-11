@@ -47,6 +47,10 @@ class PrueferService {
 		$jetzt = $this->zeit->getTime();
 		$sauber = HaltService::filterSauber($filter);
 		unset($sauber['suche'], $sauber['adressen']);
+		// Dateiarchiv: nur auf ausdrücklichen Wunsch, Zeitraum gilt dann für den Archivierungszeitpunkt
+		if (($filter['dateien'] ?? false) === true) {
+			$sauber['dateien'] = true;
+		}
 		$qb = $this->db->getQueryBuilder();
 		$qb->insert('ma_pruefer')->values([
 			'name' => $qb->createNamedParameter($name),
@@ -168,5 +172,26 @@ class PrueferService {
 			$this->ausnahmen($id),
 			$id,
 		);
+	}
+
+	/**
+	 * Umfang im Dateiarchiv: null = keine Dateien freigegeben, sonst Zeitraum (Archivierungszeitpunkt) für DateiService.
+	 *
+	 * @param array<string, mixed> $z
+	 * @return array<string, int>|null
+	 */
+	public function dateiUmfang(array $z): ?array {
+		$f = Zeile::json($z, 'filter');
+		if (($f['dateien'] ?? false) !== true) {
+			return null;
+		}
+		$u = [];
+		if (isset($f['von']) && is_int($f['von'])) {
+			$u['ab_ts'] = $f['von'];
+		}
+		if (isset($f['bis']) && is_int($f['bis'])) {
+			$u['bis_ts'] = $f['bis'];
+		}
+		return $u;
 	}
 }

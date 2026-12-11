@@ -1,7 +1,7 @@
 <!--
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
-  - Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/ui/PlusWasGesendetWird.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+  - Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/PlusWasGesendetWird.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
   -
   - Kasten „Was gesendet wird“ (PLAN-0 6.3): immer sichtbar, ohne Lizenz aufgeklappt, zeigt die ECHTEN Werte dieser
   - Nextcloud (LizenzDienst::gesendeteWerte), also genau das, was bei der nächsten Anfrage übertragen würde.
@@ -74,6 +74,20 @@
 					</th>
 					<td>{{ t('mailarchiv', 'new for every request') }}</td>
 				</tr>
+				<tr v-if="inhalte">
+					<th scope="row">
+						{{ t('mailarchiv', 'With Plus, for maintained content: the name and version of each content package') }}
+						<span class="plus-gesendet__erklaerung">{{ t('mailarchiv', 'Together with the values above, once a day, so that only newer signed packages are sent back.') }}</span>
+					</th>
+					<td>{{ t('mailarchiv', 'only with Plus') }}</td>
+				</tr>
+				<tr v-if="anker">
+					<th scope="row">
+						{{ t('mailarchiv', 'With Plus, for timestamps: the day, a running number and a hash value of the log chain') }}
+						<span class="plus-gesendet__erklaerung">{{ t('mailarchiv', 'Never content, names or addresses. Can be switched off in the settings of the app.') }}</span>
+					</th>
+					<td>{{ t('mailarchiv', 'only with Plus') }}</td>
+				</tr>
 				<tr v-if="gesendet.ort_senden">
 					<th scope="row">
 						{{ t('mailarchiv', 'Only when starting the trial: a hash of the address only') }}
@@ -104,6 +118,10 @@ const props = defineProps<{
 	schluessel: string | null
 	/** Vor dem ersten Klick aufgeklappt: ohne Lizenz offen, sonst zu (bleibt aber sichtbar). */
 	anfangsOffen: boolean
+	/** App holt gepflegte Inhaltspakete (SCHNITTSTELLE 3.15) */
+	inhalte?: boolean
+	/** App holt Zeitstempel-Anker (SCHNITTSTELLE 3.13) */
+	anker?: boolean
 }>()
 
 const offen = ref(props.anfangsOffen)

@@ -54,6 +54,28 @@ class Melder {
 		$this->senden('abweichung', gmdate('Y-m-d', $this->zeit->getTime()), ['dateien' => $dateien, 'kette' => $kette, 'siegel' => $siegel, 'abgleich' => $abgleich]);
 	}
 
+	/** Dateiarchiv: Dateien oder Zeilen passen nicht zum Protokoll, oder Datei-Anker passen nicht zur Kette. */
+	public function dateiAbweichung(int $abweichungen, int $anker): void {
+		$this->senden('datei_abweichung', gmdate('Y-m-d', $this->zeit->getTime()), ['abweichungen' => $abweichungen, 'anker' => $anker]);
+	}
+
+	/** Dateiarchiv: Dateien aus Eingangsordnern oder Regeln endgültig nicht archiviert; ersetzt die vorige Meldung. */
+	public function dateiAbgelehnt(int $anzahl): void {
+		$this->zurueckziehen('datei_abgelehnt', 'stand');
+		$this->senden('datei_abgelehnt', 'stand', ['anzahl' => $anzahl]);
+	}
+
+	/** Dateiarchiv: Löschantrag für eine Datei wartet auf die Freigabe einer zweiten Person. */
+	public function dateiLoeschantrag(int $antrag, string $von): void {
+		$this->senden('datei_loeschantrag', (string)$antrag, ['antrag' => $antrag, 'von' => $von]);
+	}
+
+	/** Dateiarchiv: Kontingent des Zusatzbausteins erreicht, Aufträge warten. */
+	public function dateiKontingent(int $wartend): void {
+		$this->zurueckziehen('datei_kontingent', 'stand');
+		$this->senden('datei_kontingent', 'stand', ['wartend' => $wartend]);
+	}
+
 	/** Kette oder Abgleich ist seit $tage Tagen nicht mehr ganz durchgelaufen (eine Meldung je Tag). */
 	public function rueckstand(string $was, int $tage): void {
 		$this->senden('rueckstand', $was . ':' . gmdate('Y-m-d', $this->zeit->getTime()), ['was' => $was, 'tage' => $tage]);

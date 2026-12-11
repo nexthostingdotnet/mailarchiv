@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace OCA\MailArchiv\Listener;
 
 use OCA\MailArchiv\AppInfo\Application;
+use OCA\MailArchiv\Datei\DateiKonfig;
 use OCA\MailArchiv\Service\ProtokollService;
 use OCA\MailArchiv\Service\ZugriffService;
 use OCP\EventDispatcher\Event;
@@ -18,7 +19,8 @@ use OCP\User\Events\UserDeletedEvent;
 
 /**
  * Gelöschte Nutzer und Gruppen verlieren ihre Zuweisungen, Journal-Kennungen und laufenden Einsichten. Ein später
- * angelegtes Konto oder eine Gruppe mit derselben ID erbt so keinen Zugriff auf archivierte Mails.
+ * angelegtes Konto oder eine Gruppe mit derselben ID erbt so keinen Zugriff auf archivierte Mails oder Dateien
+ * (Dateiarchiv-Gruppe, Eingangsordner des Kontos).
  *
  * @template-implements IEventListener<Event>
  */
@@ -27,6 +29,7 @@ class KontoGeloeschtListener implements IEventListener {
 		private ZugriffService $zugriff,
 		private ProtokollService $protokoll,
 		private IAppConfig $appConfig,
+		private DateiKonfig $dateiKonfig,
 	) {
 	}
 
@@ -35,8 +38,9 @@ class KontoGeloeschtListener implements IEventListener {
 		if ($event instanceof UserDeletedEvent) {
 			$uid = $event->getUser()->getUID();
 			$n = $this->zugriff->nutzerEntfernt($uid);
-			if ($n > 0) {
-				$this->protokoll->schreiben('nutzer_entfernt', 'system', null, ['nutzer' => $uid, 'eintraege' => $n]);
+			$ordner = $this->dateiKonfig->nutzerEntfernt($uid);
+			if ($n > 0 || $ordner > 0) {
+				$this->protokoll->schreiben('nutzer_entfernt', 'system', null, ['nutzer' => $uid, 'eintraege' => $n, 'eingangsordner' => $ordner]);
 			}
 		} elseif ($event instanceof GroupDeletedEvent) {
 			$gid = $event->getGroup()->getGID();
@@ -48,8 +52,9 @@ class KontoGeloeschtListener implements IEventListener {
 			if ($warRevisor) {
 				$this->appConfig->setValueString(Application::APP_ID, 'revisor_gruppe', '');
 			}
-			if ($n > 0 || $warRevisor) {
-				$this->protokoll->schreiben('gruppe_entfernt', 'system', null, ['gruppe' => $gid, 'eintraege' => $n, 'revisor_gruppe' => $warRevisor]);
+			$warDatei = $this->dateiKonfig->gruppeEntfernt($gid);
+			if ($n > 0 || $warRevisor || $warDatei) {
+				$this->protokoll->schreiben('gruppe_entfernt', 'system', null, ['gruppe' => $gid, 'eintraege' => $n, 'revisor_gruppe' => $warRevisor, 'datei_gruppe' => $warDatei]);
 			}
 		}
 	}

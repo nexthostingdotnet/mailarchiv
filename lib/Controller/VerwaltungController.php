@@ -10,6 +10,7 @@ namespace OCA\MailArchiv\Controller;
 use OCA\MailArchiv\Abholung\Abholer;
 use OCA\MailArchiv\Abholung\ImapFabrik;
 use OCA\MailArchiv\Abholung\Zeitbudget;
+use OCA\MailArchiv\Anker\AnkerService;
 use OCA\MailArchiv\AppInfo\Application;
 use OCA\MailArchiv\Db\Zeile;
 use OCA\MailArchiv\Import\ImportService;
@@ -85,6 +86,7 @@ class VerwaltungController extends OCSController {
 		private IGroupManager $gruppen,
 		private Melder $melder,
 		private IUserManager $nutzer,
+		private ?AnkerService $anker = null,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -486,6 +488,7 @@ class VerwaltungController extends OCSController {
 	public function fristen(): DataResponse {
 		return new DataResponse([
 			'klassen' => $this->regeln->klassen(),
+			'saetze' => $this->regeln->vorschlagSaetze(),
 			'regeln' => $this->regeln->regeln(),
 			'loeschliste' => $this->loeschen->loeschliste(),
 			'antraege' => $this->loeschen->antraege(),
@@ -496,11 +499,11 @@ class VerwaltungController extends OCSController {
 	#[Plus('fristen')]
 	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	#[ApiRoute(verb: 'POST', url: '/api/v1/verwaltung/klassen/vorschlag')]
-	public function klassenVorschlag(): DataResponse {
+	public function klassenVorschlag(string $land = 'de'): DataResponse {
 		if ($r = $this->ohnePlus('fristen')) {
 			return $r;
 		}
-		return $this->ausfuehren(fn () => ['angelegt' => $this->regeln->vorschlagAnlegen()]);
+		return $this->ausfuehren(fn () => ['angelegt' => $this->regeln->vorschlagAnlegen($land)]);
 	}
 
 	#[Plus('fristen')]
@@ -755,6 +758,8 @@ class VerwaltungController extends OCSController {
 			'letzte_pruefung' => $this->appConfig->getValueInt(Application::APP_ID, 'letzte_pruefung', 0) ?: null,
 			'letzte_pruefung_ergebnis' => $this->appConfig->getValueString(Application::APP_ID, 'letzte_pruefung_ergebnis', ''),
 			'anker_plus' => $this->lizenz->hat('anker'),
+			// letzter Grund, warum kein Zeitstempel kam (nur ob, nicht die Technik: die Seite sagt „wird nachgeholt“)
+			'anker_fehler' => $this->anker?->letzterFehler() !== null,
 		]);
 	}
 

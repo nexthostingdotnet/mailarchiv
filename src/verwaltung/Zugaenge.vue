@@ -16,6 +16,7 @@
 				<strong>{{ p.name }}</strong>
 				<span>{{ p.aktiv ? t('mailarchiv', 'valid until {datum}', { datum: datum(p.gueltig_bis) }) : (p.gesperrt ? t('mailarchiv', 'blocked') : t('mailarchiv', 'expired')) }}</span>
 				<span v-if="p.darf_export" class="zugaenge__klein">{{ t('mailarchiv', 'may export') }}</span>
+				<span v-if="p.filter?.dateien" class="zugaenge__klein">{{ t('mailarchiv', 'incl. file archive') }}</span>
 				<span class="zugaenge__klein">{{ t('mailarchiv', 'last access: {zeit}', { zeit: datumZeit(p.letzter_zugriff) }) }}</span>
 				<NcButton v-if="p.aktiv" variant="tertiary" @click="sperren(p.id)">
 					{{ t('mailarchiv', 'Block') }}
@@ -47,6 +48,9 @@
 					<span>{{ t('mailarchiv', 'Mails until') }}</span>
 					<input v-model="form.bis" type="date">
 				</label>
+				<NcCheckboxRadioSwitch v-model="form.dateien">
+					{{ t('mailarchiv', 'Include the file archive (period applies to the archiving date)') }}
+				</NcCheckboxRadioSwitch>
 				<NcCheckboxRadioSwitch v-model="form.darfExport" :disabled="!plus.pruefexport">
 					{{ t('mailarchiv', 'May export (audit export, Plus)') }}
 				</NcCheckboxRadioSwitch>
@@ -106,11 +110,12 @@ interface Pruefer {
 	gesperrt: boolean
 	aktiv: boolean
 	letzter_zugriff: number | null
+	filter?: { dateien?: boolean }
 }
 
 const pruefer = ref<Pruefer[]>([])
 const einsichten = ref<Einsicht[]>([])
-const form = reactive({ name: '', tage: '30', adressen: '', von: '', bis: '', darfExport: false })
+const form = reactive({ name: '', tage: '30', adressen: '', von: '', bis: '', darfExport: false, dateien: false })
 const neuerZugang = ref<{ link: string, passwort: string } | null>(null)
 
 function zustandText(z: string): string {
@@ -138,11 +143,14 @@ async function anlegen(): Promise<void> {
 	if (adressen.length) {
 		filter.adressen = adressen
 	}
+	if (form.dateien) {
+		filter.dateien = true
+	}
 	try {
 		neuerZugang.value = await api<{ link: string, passwort: string }>('post', 'verwaltung/pruefer', {
 			name: form.name, tage: Number(form.tage) || 30, filter, darfExport: form.darfExport,
 		}, true)
-		Object.assign(form, { name: '', adressen: '', von: '', bis: '', darfExport: false })
+		Object.assign(form, { name: '', adressen: '', von: '', bis: '', darfExport: false, dateien: false })
 		await laden()
 	} catch (e) {
 		showError(fehlerText(e))

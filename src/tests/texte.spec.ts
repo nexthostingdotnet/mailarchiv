@@ -3,7 +3,7 @@
 //
 // Daten in der Sprache des Nutzers (Nextcloud-Gebietsschema), nie fest eingebaut.
 import { afterEach, describe, expect, it } from 'vitest'
-import { datum, tagDatum } from '../texte.ts'
+import { datum, groesseDezimal, tagDatum } from '../texte.ts'
 
 function sprache(locale: string, lang: string): void {
 	// @nextcloud/l10n liest Sprache und Gebietsschema aus diesen globalen Werten (im Browser setzt Nextcloud sie)
@@ -32,5 +32,16 @@ describe('tagDatum', () => {
 	it('Unix-Sekunden: gleiche Sprache wie der Tag', () => {
 		sprache('de_DE', 'de')
 		expect(datum(1796774400)).toMatch(/^\d{2}\.\d{2}\.\d{4}$/)
+	})
+})
+
+describe('groesseDezimal', () => {
+	afterEach(() => sprache('en', 'en'))
+	it('zeigt Kontingente so, wie sie verkauft werden (1 GB = 10⁹ Bytes)', () => {
+		sprache('en', 'en')
+		expect(groesseDezimal(250_000_000_000)).toBe('250 GB')
+		expect(groesseDezimal(1_000_000_000_000)).toBe('1 TB')
+		expect(groesseDezimal(9_804)).toBe('9.8 KB')
+		expect(groesseDezimal(512)).toBe('512 B')
 	})
 })

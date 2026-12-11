@@ -16,7 +16,7 @@
 		"_The trial runs for %n more day (until {datum})._::_The trial runs for %n more days (until {datum})._": {
 			"plural": true,
 			"fundstellen": [
-				"ui/PlusSeite.vue:246"
+				"ui/PlusSeite.vue:267"
 			]
 		},
 		"(active)": {
@@ -160,13 +160,19 @@
 		"Cancel": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:280"
+				"ui/PlusSeite.vue:302"
 			]
 		},
 		"Check now": {
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusSeite.vue:151"
+			]
+		},
+		"Code lists": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:94"
 			]
 		},
 		"Copied to the clipboard.": {
@@ -179,6 +185,12 @@
 			"plural": false,
 			"fundstellen": [
 				"ui/DiagnoseSeite.vue:37"
+			]
+		},
+		"Country profiles": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:93"
 			]
 		},
 		"Create new identifier": {
@@ -239,13 +251,19 @@
 		"If our server cannot be reached, Plus keeps running for 14 days. If Plus ends, all data stays readable and exportable.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusWasGesendetWird.vue:88"
+				"ui/PlusWasGesendetWird.vue:102"
 			]
 		},
 		"In plain text. A key works on one Nextcloud; the address shows you in the customer area where your key is used.": {
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusWasGesendetWird.vue:40"
+			]
+		},
+		"in use (version {version} of {stand}), a newer check is due": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:105"
 			]
 		},
 		"Included": {
@@ -300,7 +318,13 @@
 		"Like every request on the internet, our server sees the IP address. The web server log keeps it shortened for at most 7 days. The license database never stores the IP address, only a checksum of the shortened network (for at most 30 days, for trials 12 months), so that we notice a key used from changing places.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusWasGesendetWird.vue:86"
+				"ui/PlusWasGesendetWird.vue:100"
+			]
+		},
+		"Maintained content": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:167"
 			]
 		},
 		"Move to this Nextcloud": {
@@ -321,10 +345,16 @@
 				"ui/PlusStand.vue:46"
 			]
 		},
-		"Never sent: contents, files, user names, email addresses, numbers of users.": {
+		"Never content, names or addresses. Can be switched off in the settings of the app.": {
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusWasGesendetWird.vue:87"
+			]
+		},
+		"Never sent: contents, files, user names, email addresses, numbers of users.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:101"
 			]
 		},
 		"Never sent: names, email addresses, the address of this Nextcloud, contents, files or exact numbers. Our server does not store the IP address of the request. Data is deleted after 13 months. Switching off stops the sending at once and deletes the identifier.": {
@@ -357,6 +387,24 @@
 				"ui/plusTexte.ts:19"
 			]
 		},
+		"not fetched yet, the built-in content is used": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:109"
+			]
+		},
+		"not included, the built-in content is used": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:107"
+			]
+		},
+		"not renewed for too long, the built-in content is used": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:106"
+			]
+		},
 		"Not sent yet. The first sending happens with one of the next background jobs.": {
 			"plural": false,
 			"fundstellen": [
@@ -372,7 +420,14 @@
 		"Only when starting the trial: a hash of the address only": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusWasGesendetWird.vue:79"
+				"ui/PlusWasGesendetWird.vue:93"
+			]
+		},
+		"only with Plus": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:82",
+				"ui/PlusWasGesendetWird.vue:89"
 			]
 		},
 		"Open the Plus settings to move the license to this Nextcloud.": {
@@ -384,7 +439,7 @@
 		"Our license server could not be reached for 14 days, so Plus was paused. It starts again with the next successful check.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:268"
+				"ui/PlusSeite.vue:289"
 			]
 		},
 		"Our license server could not be reached.": {
@@ -408,7 +463,7 @@
 		"Our license server has not been reachable since {zeit}. Plus keeps running unchanged until {frist}.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:249"
+				"ui/PlusSeite.vue:270"
 			]
 		},
 		"Our license server reported an internal error.": {
@@ -474,7 +529,7 @@
 		"Plus stops on this Nextcloud at once. Your data stays. The key is released and can be used on another Nextcloud.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:185"
+				"ui/PlusSeite.vue:206"
 			]
 		},
 		"Prices and plans": {
@@ -494,13 +549,13 @@
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusSeite.vue:157",
-				"ui/PlusSeite.vue:281"
+				"ui/PlusSeite.vue:303"
 			]
 		},
 		"Remove license key?": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:184"
+				"ui/PlusSeite.vue:205"
 			]
 		},
 		"Report": {
@@ -512,7 +567,13 @@
 		"Requests currently go to: {ziel}": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusWasGesendetWird.vue:90"
+				"ui/PlusWasGesendetWird.vue:104"
+			]
+		},
+		"Retention suggestions": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:95"
 			]
 		},
 		"Save": {
@@ -542,7 +603,13 @@
 		"So that the trial runs once per address. We do not see the address itself, but we could check whether an address known to us matches.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusWasGesendetWird.vue:80"
+				"ui/PlusWasGesendetWird.vue:94"
+			]
+		},
+		"stored copy failed the check, it will be fetched again": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:108"
 			]
 		},
 		"Test for 30 days for free": {
@@ -596,7 +663,7 @@
 		"The free trial has ended.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:263"
+				"ui/PlusSeite.vue:284"
 			]
 		},
 		"The free version keeps working without a license. Plus adds the functions listed below.": {
@@ -608,13 +675,13 @@
 		"The key was removed.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:276"
+				"ui/PlusSeite.vue:297"
 			]
 		},
 		"The key was saved.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:272"
+				"ui/PlusSeite.vue:293"
 			]
 		},
 		"The last attempt failed and will be repeated later.": {
@@ -638,7 +705,7 @@
 		"The license now belongs to this Nextcloud.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:275"
+				"ui/PlusSeite.vue:296"
 			]
 		},
 		"The license server did not send a trial key. Nothing was changed.": {
@@ -656,7 +723,13 @@
 		"The license was checked.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:274"
+				"ui/PlusSeite.vue:295"
+			]
+		},
+		"The maintained content was updated.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:298"
 			]
 		},
 		"the number of users and of objects of this app only as a rough range, for example 11-50": {
@@ -693,7 +766,7 @@
 		"The subscription ended on {datum}.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:266"
+				"ui/PlusSeite.vue:287"
 			]
 		},
 		"this app and its version, the main versions of Nextcloud and PHP, the database type and the default language": {
@@ -763,6 +836,12 @@
 				"ui/PlusSeite.vue:21"
 			]
 		},
+		"Together with the values above, once a day, so that only newer signed packages are sent back.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:80"
+			]
+		},
 		"Trial until": {
 			"plural": false,
 			"fundstellen": [
@@ -779,6 +858,18 @@
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusStand.vue:76"
+			]
+		},
+		"up to date (version {version} of {stand})": {
+			"plural": false,
+			"fundstellen": [
+				"ui/plusTexte.ts:104"
+			]
+		},
+		"Update now": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:180"
 			]
 		},
 		"Value of this Nextcloud": {
@@ -829,6 +920,18 @@
 				"ui/PlusWasGesendetWird.vue:15"
 			]
 		},
+		"With Plus, for maintained content: the name and version of each content package": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:79"
+			]
+		},
+		"With Plus, for timestamps: the day, a running number and a hash value of the log chain": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusWasGesendetWird.vue:86"
+			]
+		},
 		"Without a key and without a trial this app sends nothing to us.": {
 			"plural": false,
 			"fundstellen": [
@@ -850,7 +953,7 @@
 		"Your free trial has started.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:273"
+				"ui/PlusSeite.vue:294"
 			]
 		}
 	}

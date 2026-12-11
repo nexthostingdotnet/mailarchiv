@@ -1,7 +1,7 @@
 <!--
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
-  - Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/ui/DiagnoseSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+  - Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/DiagnoseSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
   -
   - Zwei Abschnitte nur für Nextcloud-Admins (PlusSeite zeigt sie nur mit echter_admin):
   -  - Diagnosebericht: auf Klick erstellt, nur angezeigt, zum Kopieren oder Herunterladen. Gesendet wird nichts.

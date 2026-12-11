@@ -7,9 +7,15 @@ declare(strict_types=1);
 
 namespace OCA\MailArchiv\Command;
 
+use OCA\MailArchiv\AppInfo\Application;
+use OCA\MailArchiv\Datei\DateiAnker;
+use OCA\MailArchiv\Datei\DateiPruefung;
 use OCA\MailArchiv\Db\Zeile;
 use OCA\MailArchiv\Service\SiegelService;
+use OCA\MailArchiv\Speicher\DateiSpeicher;
 use OCA\MailArchiv\Speicher\SpeicherVerwaltung;
+use OCP\DB\QueryBuilder\IQueryBuilder;
+use OCP\IAppConfig;
 use OCP\IDBConnection;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -26,12 +32,14 @@ use Symfony\Component\Console\Output\OutputInterface;
 class AllesLoeschen extends Command {
 	private const TABELLEN = ['ma_treffer', 'ma_wort', 'ma_adresse', 'ma_vorkommen', 'ma_mail', 'ma_ordner', 'ma_zugriff', 'ma_kennung', 'ma_postfach',
 		'ma_oauth', 'ma_halt_mail', 'ma_halt', 'ma_pruefer_aus', 'ma_pruefer', 'ma_einsicht', 'ma_suche', 'ma_auftrag', 'ma_regel', 'ma_klasse',
-		'ma_siegel', 'ma_protokoll'];
+		'ma_datei_auftrag', 'ma_datei_anker', 'ma_datei', 'ma_siegel', 'ma_protokoll'];
 
 	public function __construct(
 		private IDBConnection $db,
 		private SpeicherVerwaltung $speicher,
 		private SiegelService $siegel,
+		private DateiSpeicher $dateiSpeicher,
+		private IAppConfig $appConfig,
 	) {
 		parent::__construct();
 	}
@@ -70,12 +78,32 @@ class AllesLoeschen extends Command {
 				$n++;
 			}
 		}
+		// Dateiarchiv: gespeicherte Dateien (die Zeilen gehen unten mit den Tabellen)
+		$dateien = 0;
+		$ab = 0;
+		while (true) {
+			$qb = $this->db->getQueryBuilder();
+			$qb->select('id', 'speicher_schluessel')->from('ma_datei')->where($qb->expr()->gt('id', $qb->createNamedParameter($ab, IQueryBuilder::PARAM_INT)))
+				->orderBy('id')->setMaxResults(500);
+			$zeilen = Zeile::alle($qb->executeQuery());
+			if ($zeilen === []) {
+				break;
+			}
+			foreach ($zeilen as $z) {
+				$this->dateiSpeicher->loeschen(Zeile::str($z, 'speicher_schluessel'));
+				$ab = Zeile::int($z, 'id');
+				$dateien++;
+			}
+		}
+		foreach ([DateiAnker::HINWEIS, DateiPruefung::ERGEBNIS] as $k) {
+			$this->appConfig->deleteKey(Application::APP_ID, $k);
+		}
 		foreach (self::TABELLEN as $t) {
 			$this->db->getQueryBuilder()->delete($t)->executeStatement();
 		}
 		// Neue, leere Kette: das Hochwasser beginnt neu (sonst meldete die Prüfung eine gekürzte Kette)
 		$this->siegel->hochwasserNeu('occ');
-		$output->writeln($n . ' Mails und alle Tabellen gelöscht.');
+		$output->writeln($n . ' Mails, ' . $dateien . ' Dateien und alle Tabellen gelöscht.');
 		return 0;
 	}
 }

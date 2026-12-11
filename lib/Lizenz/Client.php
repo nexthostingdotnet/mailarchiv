@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/php/Client.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/Client.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -12,15 +12,16 @@ use OCP\Http\Client\IClientService;
 use OCP\IConfig;
 
 /**
- * HTTP zum Lizenzserver. Kennt nur fünf Endpunkte, nur POST mit JSON, Zeitlimit 10 s, keine Weiterleitungen,
- * TLS-Prüfung und Proxy wie in der Nextcloud eingestellt, Antwort höchstens 8 KB.
- * Wird ausschließlich von LizenzDienst und (nur mit Opt-in) Statistik aufgerufen – nie beim normalen Seitenaufruf.
+ * HTTP zum Lizenzserver. Kennt nur die Endpunkte unten, nur POST mit JSON, Zeitlimit 10 s, keine Weiterleitungen,
+ * TLS-Prüfung und Proxy wie in der Nextcloud eingestellt, Antwort höchstens 8 KB (inhalt: 1 MiB).
+ * Wird ausschließlich von LizenzDienst, Inhalte, Anker und (nur mit Opt-in) Statistik aufgerufen – nie beim normalen
+ * Seitenaufruf.
  *
  * @psalm-api
  */
 class Client {
 	/** statistik: nur mit Opt-in des Admins (Statistik.php), sonst nie */
-	public const ENDPUNKTE = ['pruefen', 'test', 'umzug', 'freigeben', 'statistik'];
+	public const ENDPUNKTE = ['pruefen', 'test', 'umzug', 'freigeben', 'statistik', 'anker', 'inhalt'];
 
 	public function __construct(
 		private IClientService $clientService,
@@ -80,7 +81,7 @@ class Client {
 		try {
 			$antwort = $this->clientService->newClient()->post($this->basis() . $endpunkt, $optionen);
 			$status = $antwort->getStatusCode();
-			$koerper = self::lesen($antwort->getBody());
+			$koerper = self::lesen($antwort->getBody(), $endpunkt === 'inhalt' ? Paket::MAX_INHALT_BYTES : Paket::MAX_ANTWORT_BYTES);
 		} catch (LizenzFehler $e) {
 			throw $e;
 		} catch (\Throwable $e) {
@@ -96,7 +97,7 @@ class Client {
 			throw new LizenzFehler('server_antwort', 'HTTP ' . $status);
 		}
 		try {
-			$json = json_decode($koerper, true, 8, JSON_THROW_ON_ERROR);
+			$json = json_decode($koerper, true, $endpunkt === 'inhalt' ? 4 : 8, JSON_THROW_ON_ERROR);
 		} catch (\JsonException) {
 			throw new LizenzFehler('server_antwort', 'kein JSON');
 		}
@@ -107,13 +108,13 @@ class Client {
 	}
 
 	/** @param mixed $koerper string oder Stream-Ressource */
-	private static function lesen(mixed $koerper): string {
+	private static function lesen(mixed $koerper, int $max): string {
 		if (is_string($koerper)) {
 			$text = $koerper;
 		} elseif (is_resource($koerper)) {
 			$text = '';
-			while (!feof($koerper) && strlen($text) <= Paket::MAX_ANTWORT_BYTES) {
-				$teil = fread($koerper, 4096);
+			while (!feof($koerper) && strlen($text) <= $max) {
+				$teil = fread($koerper, 65536);
 				if ($teil === false) {
 					break;
 				}
@@ -123,7 +124,7 @@ class Client {
 		} else {
 			throw new LizenzFehler('server_antwort', 'kein Körper');
 		}
-		if (strlen($text) > Paket::MAX_ANTWORT_BYTES) {
+		if (strlen($text) > $max) {
 			throw new LizenzFehler('server_antwort', 'zu groß');
 		}
 		return $text;

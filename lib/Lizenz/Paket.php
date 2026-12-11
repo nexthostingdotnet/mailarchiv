@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/php/Paket.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/Paket.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -18,11 +18,14 @@ namespace OCA\MailArchiv\Lizenz;
  */
 final class Paket {
 	public const APP_ID = 'mailarchiv';
-	public const VERSION = '1.0.0';
+	public const VERSION = '1.1.0';
 	public const SERVER = 'https://lizenz.nexthosting.net/api/v1/';
 	public const SHOP = 'https://nexthosting.net/apps';
 	public const KUNDENBEREICH = 'https://nexthosting.net/account';
 	public const ZWECK_ANTWORT = 'nh-lizenz-antwort-v1';
+	/** Server-Leistungen (SCHNITTSTELLE 3.13, 3.15): eigene Zweckzeilen */
+	public const ZWECK_INHALT = 'nh-lizenz-inhalt-v1';
+	public const ZWECK_ANKER = 'nh-lizenz-anker-v1';
 	/** Test-Überschreibung aus config.php zulassen? Nur Entwicklungs-Kopien (siehe oben). */
 	public const TESTMODUS = false;
 	/** nur für PHPUnit (setzt kein Nextcloud-Code); Produktivcode fragt testmodus() */
@@ -50,6 +53,21 @@ final class Paket {
 	public const JOB_ABSTAND = 6 * 3600;
 	/** Antworten über dieser Größe werden verworfen */
 	public const MAX_ANTWORT_BYTES = 8192;
+	/** Antwort auf „inhalt“ (Paket bis 512 KiB als base64url plus Umschlag) */
+	public const MAX_INHALT_BYTES = 1048576;
+	public const MAX_PAKET_BYTES = 524288;
+	/** Inhaltspakete: Abruf höchstens einmal am Tag (+ Versatz), nach Fehlschlag frühestens nach 6 h erneut */
+	public const INHALT_ABSTAND = 24 * 3600;
+	public const INHALT_FEHLER_ABSTAND = 6 * 3600;
+	/** Anker-Quittung: Serverzeit höchstens so weit neben der eigenen Uhr */
+	public const ANKER_ZEIT_TOLERANZ = 600;
+	/**
+	 * Eine Quittung belegt einen Tag nur, wenn sie zwischen dessen Beginn (00:00 UTC, ein Tag Spielraum davor für lokale
+	 * Tage) und höchstens so vielen Tagen
+	 * danach ausgestellt wurde (Nachholen bis 7 Tage plus Puffer). Ein später ausgestellter Anker für einen alten Tag
+	 * beweist nichts über dessen damaligen Stand (Prüfung Plus-Server, Befund 1); der Server stellt ihn auch nicht aus.
+	 */
+	public const ANKER_TAG_SPAETESTENS = 9;
 	public const ZEITLIMIT = 10;
 
 	public static function testmodus(): bool {

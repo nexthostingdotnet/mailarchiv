@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/ui/diagnoseApi.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/diagnoseApi.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Aufrufe der Diagnose-Routen (lib/Controller/DiagnoseController.php). Nur für Nextcloud-Admins; @nextcloud/axios
 // schickt das CSRF-Token selbst mit. Einschalten der Statistik fragt vorher nach dem Passwort (der Server verlangt es).

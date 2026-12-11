@@ -11,7 +11,7 @@
 			<template #list>
 				<NcAppNavigationCaption :name="einsichtAktiv ? t('mailarchiv', 'Revision access') : t('mailarchiv', 'Mailboxes')" />
 				<NcAppNavigationItem :name="t('mailarchiv', 'All mails')"
-					:active="filter.postfach === '' && !einsichtAktiv"
+					:active="filter.postfach === '' && !einsichtAktiv && ansicht === 'mails'"
 					@click="umfangWaehlen(null, '')">
 					<template #icon>
 						<IconInbox :size="20" />
@@ -20,12 +20,26 @@
 				<NcAppNavigationItem v-for="p in start?.postfaecher ?? []"
 					:key="p.id"
 					:name="p.name"
-					:active="filter.postfach === p.id && !einsichtAktiv"
+					:active="filter.postfach === p.id && !einsichtAktiv && ansicht === 'mails'"
 					@click="umfangWaehlen(null, p.id)">
 					<template #icon>
 						<IconMail :size="20" />
 					</template>
 				</NcAppNavigationItem>
+
+				<template v-if="dateiStart?.zugriff">
+					<NcAppNavigationCaption :name="t('mailarchiv', 'File archive')" />
+					<NcAppNavigationItem :name="t('mailarchiv', 'Documents')"
+						:active="ansicht === 'dateien'"
+						@click="dateienZeigen">
+						<template #icon>
+							<IconFileCabinet :size="20" />
+						</template>
+						<template v-if="dateiStart.dateien" #counter>
+							<NcCounterBubble :count="dateiStart.dateien" />
+						</template>
+					</NcAppNavigationItem>
+				</template>
 
 				<template v-if="(start?.suchen ?? []).length">
 					<NcAppNavigationCaption :name="t('mailarchiv', 'Saved searches')" />
@@ -80,7 +94,9 @@
 			</template>
 		</NcAppNavigation>
 
-		<NcAppContent :show-details="mail !== null || laedtMail"
+		<DateiArchiv v-if="ansicht === 'dateien' && dateiStart?.zugriff" :start="dateiStart" @neu="dateiStartLaden" />
+		<NcAppContent v-else
+			:show-details="mail !== null || laedtMail"
 			:list-min-width="30"
 			:list-max-width="45"
 			@update:show-details="zurueckZurListe">
@@ -248,6 +264,7 @@
 
 <script setup lang="ts">
 import type { Einsicht, Filter, MailVoll, Start, TrefferSeite } from './api.ts'
+import type { DateiStart } from './dateien/dateiApi.ts'
 
 import { showError, showSuccess } from '@nextcloud/dialogs'
 import { n, t } from '@nextcloud/l10n'
@@ -261,6 +278,7 @@ import NcAppNavigationItem from '@nextcloud/vue/components/NcAppNavigationItem'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
 import NcContent from '@nextcloud/vue/components/NcContent'
+import NcCounterBubble from '@nextcloud/vue/components/NcCounterBubble'
 import NcDialog from '@nextcloud/vue/components/NcDialog'
 import NcEmptyContent from '@nextcloud/vue/components/NcEmptyContent'
 import NcListItem from '@nextcloud/vue/components/NcListItem'
@@ -271,6 +289,7 @@ import NcTextField from '@nextcloud/vue/components/NcTextField'
 import IconCheckDecagram from 'vue-material-design-icons/CheckDecagram.vue'
 import IconDelete from 'vue-material-design-icons/Delete.vue'
 import IconDownload from 'vue-material-design-icons/Download.vue'
+import IconFileCabinet from 'vue-material-design-icons/FileCabinet.vue'
 import IconInbox from 'vue-material-design-icons/Inbox.vue'
 import IconMagnify from 'vue-material-design-icons/Magnify.vue'
 import IconMail from 'vue-material-design-icons/Email.vue'
@@ -278,7 +297,9 @@ import IconPaperclip from 'vue-material-design-icons/Paperclip.vue'
 import IconPlus from 'vue-material-design-icons/Plus.vue'
 import IconShieldSearch from 'vue-material-design-icons/ShieldSearch.vue'
 import MailAnsicht from './components/MailAnsicht.vue'
+import DateiArchiv from './dateien/DateiArchiv.vue'
 import { api, appUrl, filterFuerApi, formularSenden } from './api.ts'
+import { seitenApi } from './dateien/dateiApi.ts'
 import { datum, fehlerText, listenDatum } from './texte.ts'
 
 const LEER: Filter = { q: '', postfach: '', ordner: '', richtung: '', von: '', bis: '', anhang: false, absender: '', empfaenger: '' }
@@ -296,6 +317,9 @@ const loeschDialog = ref(false)
 const loeschGrund = ref('')
 const einsichtDialog = ref(false)
 const einsichtForm = reactive({ grund: '', tage: '7', adressen: '', von: '', bis: '' })
+
+const ansicht = ref<'mails' | 'dateien'>(/^#\/(dateien|datei\/\d+)$/.test(window.location.hash) ? 'dateien' : 'mails')
+const dateiStart = ref<DateiStart | null>(null)
 
 const einsichtAktiv = computed(() => einsicht.value !== null)
 const verwaltungUrl = generateUrl('/settings/admin/mailarchiv')
@@ -320,6 +344,20 @@ async function startLaden(): Promise<void> {
 	}
 }
 
+async function dateiStartLaden(): Promise<void> {
+	try {
+		dateiStart.value = await seitenApi<DateiStart>('get', '/dateien/start')
+	} catch {
+		dateiStart.value = { zugriff: false }
+	}
+}
+
+function dateienZeigen(): void {
+	ansicht.value = 'dateien'
+	mail.value = null
+	history.replaceState(null, '', '#/dateien')
+}
+
 async function suchen(offset = 0): Promise<void> {
 	laedt.value = true
 	fehler.value = ''
@@ -342,6 +380,10 @@ function mehrLaden(): void {
 }
 
 function umfangWaehlen(e: number | null, postfach: number | ''): void {
+	if (ansicht.value === 'dateien') {
+		history.replaceState(null, '', '#')
+	}
+	ansicht.value = 'mails'
 	einsicht.value = e
 	filter.postfach = postfach
 	filter.ordner = ''
@@ -355,6 +397,7 @@ function filterLeeren(): void {
 }
 
 function sucheAnwenden(abfrage: Filter): void {
+	ansicht.value = 'mails'
 	Object.assign(filter, { ...LEER, ...abfrage })
 	einsicht.value = null
 	suchen()
@@ -505,7 +548,15 @@ async function einsichtBeenden(id: number): Promise<void> {
 }
 
 onMounted(async () => {
-	await startLaden()
+	await Promise.all([startLaden(), dateiStartLaden()])
+	// Nur Zugriff aufs Dateiarchiv (kein Postfach, keine Revision): gleich die Dateien zeigen
+	if (dateiStart.value?.zugriff && start.value && start.value.postfaecher.length === 0 && !start.value.revisor && !start.value.journal) {
+		ansicht.value = 'dateien'
+	}
+	if (ansicht.value === 'dateien' && dateiStart.value?.zugriff) {
+		return
+	}
+	ansicht.value = 'mails'
 	await suchen()
 	const m = /^#\/mail\/(\d+)$/.exec(window.location.hash)
 	if (m) {

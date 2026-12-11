@@ -19,6 +19,9 @@ use OCP\Files\SimpleFS\ISimpleFolder;
 class AppDataSpeicher implements Speicher {
 	/** Erst nach so vielen Sekunden gilt eine unvollständige Datei als Rest eines abgebrochenen Laufs. */
 	public const REST_NACH = 3600;
+	/** Ordner und Endung in den App-Daten (DateiSpeicher: dat/…/<sha>.bin für das Dateiarchiv) */
+	protected const ORDNER = 'eml';
+	protected const ENDUNG = '.eml';
 
 	public function __construct(
 		private IAppData $appData,
@@ -34,15 +37,15 @@ class AppDataSpeicher implements Speicher {
 		if (preg_match('/^[0-9a-f]{64}$/', $sha256) !== 1) {
 			throw new \InvalidArgumentException('sha256');
 		}
-		return 'eml/' . substr($sha256, 0, 3) . '/' . $sha256 . '.eml';
+		return static::ORDNER . '/' . substr($sha256, 0, 3) . '/' . $sha256 . static::ENDUNG;
 	}
 
 	/** @return array{0: string, 1: string} */
 	private function teile(string $schluessel): array {
-		if (preg_match('#^eml/([0-9a-f]{3})/([0-9a-f]{64})\.eml$#', $schluessel, $m) !== 1) {
+		if (preg_match('#^' . static::ORDNER . '/([0-9a-f]{3})/([0-9a-f]{64})' . preg_quote(static::ENDUNG, '#') . '$#', $schluessel, $m) !== 1) {
 			throw new \InvalidArgumentException('schluessel');
 		}
-		return ['eml/' . $m[1], $m[2] . '.eml'];
+		return [static::ORDNER . '/' . $m[1], $m[2] . static::ENDUNG];
 	}
 
 	private function ordner(string $pfad, bool $anlegen): ISimpleFolder {

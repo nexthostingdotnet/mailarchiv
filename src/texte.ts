@@ -52,6 +52,18 @@ export function datumZeit(s: number | null | undefined): string {
 	return new Intl.DateTimeFormat(getCanonicalLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(s * 1000))
 }
 
+/** Speicherkontingente so, wie sie verkauft werden: dezimal (1 GB = 1 000 000 000 Bytes). */
+export function groesseDezimal(bytes: number): string {
+	const e = ['B', 'KB', 'MB', 'GB', 'TB']
+	let w = bytes
+	let i = 0
+	while (w >= 1000 && i < e.length - 1) {
+		w /= 1000
+		i++
+	}
+	return new Intl.NumberFormat(getCanonicalLocale(), { maximumFractionDigits: i === 0 ? 0 : 1 }).format(w) + ' ' + e[i]
+}
+
 /** Kurz für Listen: heute nur Uhrzeit, sonst Datum. */
 export function listenDatum(s: number): string {
 	const d = new Date(s * 1000)
@@ -74,6 +86,7 @@ const PLUS_NAMEN: Record<string, () => string> = {
 	revision: () => t('mailarchiv', 'revision access'),
 	anker: () => t('mailarchiv', 'timestamp anchor'),
 	vorlagen: () => t('mailarchiv', 'document templates'),
+	dateiarchiv: () => t('mailarchiv', 'file archive add-on'),
 }
 
 export function plusName(funktion: string | null): string {
@@ -129,6 +142,7 @@ export function fehlerText(e: unknown): string {
 		kein_revisor: () => t('mailarchiv', 'Only members of the revision group can request access.'),
 		anmeldung_noetig: () => t('mailarchiv', 'Sign in with the provider again for this mailbox.'),
 		halt_aktiv: () => t('mailarchiv', 'A legal hold is active.'),
+		antrag_offen: () => t('mailarchiv', 'A deletion request for this file is already open.'),
 		unbekannt: () => t('mailarchiv', 'Not found.'),
 		filter_leer: () => t('mailarchiv', 'Please limit the scope (addresses, mailboxes or period).'),
 		name_grund: () => t('mailarchiv', 'Please enter a name and a reason.'),

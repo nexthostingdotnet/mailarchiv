@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/ui/usePlus.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/usePlus.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Plus-Stand für den Rest der App (Plus-Markierungen, ausgegraute Knöpfe). Liest den Kurzstand „lizenz“, den jeder
 // Seiten-Controller der App mit Uebersicht::bereitstellen() mitgibt. NUR Anzeige: Ob eine Plus-Aktion erlaubt ist,

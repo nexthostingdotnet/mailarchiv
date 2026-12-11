@@ -62,7 +62,8 @@ final class Wortbildner {
 				$aus[$f] = true;
 			}
 		}
-		return array_slice(array_keys($aus), 0, $max);
+		// PHP macht aus Zahlwörtern („2026“) int-Schlüssel – als Zeichenketten zurückgeben
+		return array_slice(array_map('strval', array_keys($aus)), 0, $max);
 	}
 
 	/**

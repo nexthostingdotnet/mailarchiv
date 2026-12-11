@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0 – 2026-12-11
+
+- New: file archive for receipts, contracts, e-invoices (XRechnung, ZUGFeRD), business letters and annual accounts, as a Plus add-on (50, 250 or 1,000 GB). Files are copied into the app's own storage and protected against unnoticed changes: every file gets an entry in the signed log chain, and the daily check reports changed, missing or added files. Files are not deleted automatically; a deletion needs a reason and the approval of a second person, and is blocked while a legal hold is active. It supports you with retention duties (for example GoBD); it does not replace your own procedure documentation.
+- Files arrive by upload on the new page "Documents", from input folders that the administrator sets per user, from a Nextcloud Flow rule ("Store in file archive", e.g. for a tag) or with `occ mailarchiv:datei-ablegen`. The type (receipt, e-invoice, …) is detected or chosen; the retention period follows the type and can be set per type.
+- Timestamp anchor for the file archive: at most once per hour the head of the log chain, the number of archived files and their total size are confirmed and signed by lizenz.nexthosting.net (no names, no contents). After restoring an older backup the server keeps the earlier confirmation; the app shows this as "entries after the backup are missing", not as a broken chain.
+- Search by text, type, source and date, download of the original, checksum check per file and for all files, ZIP export with checksums and anchor receipts (`occ mailarchiv:datei-export` works without Plus).
+- Auditor access can include the file archive (read, download, export, each access logged).
+- Files from input folders or rules that cannot be archived (too large, empty, unreadable) are listed in the administration, and administrators get a notification.
+- The timestamp of a file anchor is always read from the signed receipt. The timestamp service only anchors the current day and each position of the log once, so a rewritten log cannot be backdated. A receipt with an unknown key or a test key counts as a deviation.
+- Reading, checking and exporting archived files never needs Plus. Database migration Version1006.
+- The external timestamp anchor for the daily seal (Plus) now uses the shared license package and works with the license server; until now no anchor could be fetched. Seals of the last seven days without an anchor (server unreachable, Plus added later) are anchored afterwards; this is logged. Receipts are only accepted from the built-in anchor keys, the configuration setting `mailarchiv.test_anker` is gone. A receipt with an unknown key, or one issued long after its day, counts as a deviation. The page "Integrity" says when the last timestamp could not be fetched.
+- Plus: retention class suggestions for several countries (Germany, Austria, Switzerland) with legal basis, kept up to date by Nexthosting. Without Plus the built-in German suggestion stays; existing classes never change.
+- The Plus page lists the maintained content packages with their state and has an "Update now" button; the box "What this app sends to us" names the extra values sent for content packages and timestamps.
+
 ## 0.5.0 – 2026-12-11
 
 - New: diagnostic report under Administration settings → Mail Archive → Plus. It collects versions, settings and counts for support, never mail contents, addresses or keys, and is only shown to you. Nothing is sent automatically.

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/ui/tests/DiagnoseSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/tests/DiagnoseSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Diagnose und Statistik: Bericht nur auf Klick, Schalter Standard aus, Einschalten mit Passwort, Beispiel zeigt die Daten.
 import { flushPromises, mount } from '@vue/test-utils'

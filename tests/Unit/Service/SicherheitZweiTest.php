@@ -10,9 +10,11 @@ namespace OCA\MailArchiv\Tests\Unit\Service;
 use OCA\MailArchiv\Abholung\ImapFabrik;
 use OCA\MailArchiv\Abholung\ImapFehler;
 use OCA\MailArchiv\Abholung\Serveradresse;
-use OCA\MailArchiv\Anker\Beleg;
+use OCA\MailArchiv\Anker\AnkerService;
 use OCA\MailArchiv\Command\Export;
 use OCA\MailArchiv\Export\ExportService;
+use OCA\MailArchiv\Lizenz\Anker;
+use OCA\MailArchiv\Lizenz\AnkerSchluessel;
 use OCA\MailArchiv\Lizenz\Lizenz;
 use OCA\MailArchiv\OAuth\OAuthService;
 use OCA\MailArchiv\Service\Abgleich;
@@ -21,7 +23,6 @@ use OCA\MailArchiv\Service\Konfig;
 use OCA\MailArchiv\Service\PlusNoetig;
 use OCA\MailArchiv\Service\PostfachService;
 use OCA\MailArchiv\Service\ProtokollService;
-use OCA\MailArchiv\Service\SiegelService;
 use OCA\MailArchiv\Service\Verboten;
 use OCA\MailArchiv\Service\ZugriffService;
 use OCA\MailArchiv\Speicher\AppDataSpeicher;
@@ -349,32 +350,41 @@ class SicherheitZweiTest extends TestCase {
 		$this->assertTrue($a->ergebnis()['ok']);
 	}
 
-	// ----- Nr. 9: Zeitanker-Beleg gegen die Kette -----
+	// ----- Nr. 9: Zeitanker-Beleg gegen die Kette (Signatur selbst: Lizenzpaket, Testvektoren) -----
 
-	/** @return array{string, array<string, string>} Beleg und Schlüssel */
-	private static function beleg(string $tag, int $seq, string $kopf): array {
-		$paar = sodium_crypto_sign_keypair();
-		$b64 = fn (string $s): string => rtrim(strtr(base64_encode($s), '+/', '-_'), '=');
-		$d = $b64((string)json_encode(['tag' => $tag, 'seq' => $seq, 'kopf_hash' => $kopf, 'zeit' => self::JETZT]));
-		$sig = sodium_crypto_sign_detached(Beleg::ZWECK . 'test-1' . "\n" . $d, sodium_crypto_sign_secretkey($paar));
-		return [(string)json_encode(['kid' => 'test-1', 'daten' => $d, 'signatur' => $b64($sig)]), ['test-1' => base64_encode(sodium_crypto_sign_publickey($paar))]];
+	private function ankerDienst(?array $pruefung, bool $kidBekannt = true): AnkerService {
+		$anker = $this->createMock(Anker::class);
+		$anker->method('pruefen')->willReturnCallback(function (array $u, string $kette, string $tag, int $seq, string $kopf) use ($pruefung): ?array {
+			$this->assertSame('', $kette, 'Mail-Archiv nutzt die Standardkette');
+			return $kopf === str_repeat('1', 64) ? $pruefung : null;
+		});
+		$schluessel = $this->createMock(AnkerSchluessel::class);
+		$schluessel->method('fuer')->willReturn($kidBekannt ? 'schluessel' : null);
+		return new AnkerService($anker, $schluessel, $this->createMock(Konfig::class), $this->createMock(\OCP\IAppConfig::class), $this->createMock(ITimeFactory::class));
 	}
 
+	private const BELEG = '{"kid":"a1","daten":"x","signatur":"y"}';
+
 	public function testNr9BelegPasstZurUnveraendertenKette(): void {
-		[$b, $k] = self::beleg('2026-12-10', 42, str_repeat('1', 64));
-		$this->assertTrue(SiegelService::belegPasst('nexthosting', $b, '2026-12-10', 42, str_repeat('1', 64), $k));
+		$this->assertTrue($this->ankerDienst(['tag' => '2026-12-10'])->belegPasst('nexthosting', self::BELEG, '2026-12-10', 42, str_repeat('1', 64)));
 	}
 
 	/** Nr. 9 (Angriff): Kette neu gerechnet und Siegel-Zeile angepasst – der extern signierte Beleg passt nicht mehr. */
 	public function testNr9NeuGerechneteKetteFaelltAmBelegAuf(): void {
-		[$b, $k] = self::beleg('2026-12-10', 42, str_repeat('1', 64));
-		$this->assertFalse(SiegelService::belegPasst('nexthosting', $b, '2026-12-10', 42, str_repeat('2', 64), $k));
+		$this->assertFalse($this->ankerDienst(['tag' => '2026-12-10'])->belegPasst('nexthosting', self::BELEG, '2026-12-10', 42, str_repeat('2', 64)));
+		$this->assertFalse($this->ankerDienst(['tag' => '2026-12-10'])->belegPasst('nexthosting', 'kein json', '2026-12-10', 42, str_repeat('1', 64)));
 	}
 
 	/** Nr. 9 (Angriff): Beleg entfernt, damit nichts zu prüfen ist. */
 	public function testNr9EntfernterBelegFaelltAuf(): void {
-		$this->assertFalse(SiegelService::belegPasst('nexthosting', null, '2026-12-10', 42, str_repeat('1', 64), []));
-		$this->assertTrue(SiegelService::belegPasst(null, null, '2026-12-10', 42, str_repeat('1', 64), []), 'ohne Anker gibt es nichts zu prüfen');
+		$d = $this->ankerDienst(null);
+		$this->assertFalse($d->belegPasst('nexthosting', null, '2026-12-10', 42, str_repeat('1', 64)));
+		$this->assertTrue($d->belegPasst(null, null, '2026-12-10', 42, str_repeat('1', 64)), 'ohne Anker gibt es nichts zu prüfen');
+	}
+
+	/** Prüfung Plus-Server, Befund 2: Beleg zu unbekanntem Schlüssel (oder erfundener kid) ist eine Abweichung. */
+	public function testNr9UnbekannterSchluesselIstAbweichung(): void {
+		$this->assertFalse($this->ankerDienst(null, false)->belegPasst('nexthosting', self::BELEG, '2026-12-10', 42, str_repeat('2', 64)));
 	}
 
 	public function testKonfigOauthHostIstFest(): void {

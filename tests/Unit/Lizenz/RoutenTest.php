@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/tests/RoutenTest.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/tests/RoutenTest.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Tests\Unit\Lizenz;
 
@@ -72,7 +72,7 @@ class RoutenTest extends TestCase {
 		$routen = array_keys($this->routen());
 		sort($routen);
 		$this->assertSame(
-			['DELETE /lizenz/schluessel', 'GET /lizenz', 'POST /lizenz/pruefen', 'POST /lizenz/schluessel', 'POST /lizenz/test', 'POST /lizenz/umzug'],
+			['DELETE /lizenz/schluessel', 'GET /lizenz', 'POST /lizenz/inhalte', 'POST /lizenz/pruefen', 'POST /lizenz/schluessel', 'POST /lizenz/test', 'POST /lizenz/umzug'],
 			$routen,
 		);
 	}
@@ -103,6 +103,8 @@ class RoutenTest extends TestCase {
 				'GET /lizenz' => $this->assertFalse($passwort, $route),
 				// Jetzt prüfen ändert nur den Stand vom Server, kein Schlüssel – ohne Passwort, aber 1/Minute
 				'POST /lizenz/pruefen' => $this->assertTrue(!$passwort && $drossel, $route),
+				// Inhalte holen ebenso: nur Pakete vom Server, kein Schlüssel – ohne Passwort, 2/Minute
+				'POST /lizenz/inhalte' => $this->assertTrue(!$passwort && $drossel, $route),
 				'DELETE /lizenz/schluessel' => $this->assertTrue($passwort, $route),
 				default => $this->assertTrue($passwort && $drossel, $route),
 			};

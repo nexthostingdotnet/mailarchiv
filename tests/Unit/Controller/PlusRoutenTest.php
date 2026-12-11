@@ -8,6 +8,8 @@ declare(strict_types=1);
 namespace OCA\MailArchiv\Tests\Unit\Controller;
 
 use OCA\MailArchiv\Controller\ArchivApiController;
+use OCA\MailArchiv\Controller\DateiController;
+use OCA\MailArchiv\Controller\DateiVerwaltungController;
 use OCA\MailArchiv\Controller\DownloadController;
 use OCA\MailArchiv\Controller\VerwaltungController;
 use OCA\MailArchiv\Controller\VerwaltungDownloadController;
@@ -156,7 +158,8 @@ class PlusRoutenTest extends TestCase {
 	 */
 	public function testMiddlewareSperrtJedePlusRoute(): void {
 		$geprueft = 0;
-		foreach ([VerwaltungController::class, ArchivApiController::class, DownloadController::class, VerwaltungDownloadController::class] as $klasse) {
+		foreach ([VerwaltungController::class, ArchivApiController::class, DownloadController::class, VerwaltungDownloadController::class,
+			DateiController::class, DateiVerwaltungController::class] as $klasse) {
 			$c = $this->controller($klasse, $this->lizenz());
 			$mw = new PlusMiddleware($this->lizenz(), $this->createMock(IRequest::class));
 			foreach ((new \ReflectionClass($klasse))->getMethods(\ReflectionMethod::IS_PUBLIC) as $m) {
@@ -183,7 +186,16 @@ class PlusRoutenTest extends TestCase {
 				$geprueft++;
 			}
 		}
-		$this->assertSame(12, $geprueft);
+		$this->assertSame(15, $geprueft);
+	}
+
+	/** Dateiarchiv: Hochladen, Verankern und Einlesen ohne Zusatzbaustein → 403, bevor ein Dienst etwas tut */
+	public function testDateiarchivOhnePlus(): void {
+		$c = $this->controller(DateiController::class, $this->lizenz());
+		$this->assertPlusNoetig($c->hochladen(), 'dateiarchiv', 'hochladen');
+		$v = $this->controller(DateiVerwaltungController::class, $this->lizenz());
+		$this->assertPlusNoetig($v->verankern(), 'dateiarchiv', 'verankern');
+		$this->assertPlusNoetig($v->einlesen(0), 'dateiarchiv', 'einlesen');
 	}
 
 	/** Zeitanker ausschalten und andere Einstellungen gehen ohne Plus (Plus aus sperrt nur Neues). */

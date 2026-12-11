@@ -8,10 +8,10 @@ declare(strict_types=1);
 namespace OCA\MailArchiv\Service;
 
 use OCA\MailArchiv\Anker\AnkerService;
-use OCA\MailArchiv\Anker\Beleg;
 use OCA\MailArchiv\Db\Zeile;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\DB\QueryBuilder\IQueryBuilder;
+use OCP\IAppConfig;
 use OCP\IDBConnection;
 use OCP\IL10N;
 use OCP\Mail\IMailer;
@@ -33,6 +33,7 @@ class SiegelService {
 		private ITimeFactory $zeit,
 		private LoggerInterface $log,
 		private Hochwasser $hochwasser,
+		private ?IAppConfig $appConfig = null,
 	) {
 	}
 
@@ -129,7 +130,6 @@ class SiegelService {
 	 */
 	public function siegelPruefen(): array {
 		$abw = [];
-		$schluessel = $this->anker->schluessel();
 		// Neuester signierter Siegel-Eintrag je Tag
 		$eintraege = [];
 		foreach ($this->protokoll->letzteEchte('siegel', 4000) as $e) {
@@ -149,7 +149,7 @@ class SiegelService {
 			$qb->select('hash')->from('ma_protokoll')->where($qb->expr()->eq('seq', $qb->createNamedParameter($seq, IQueryBuilder::PARAM_INT)));
 			$z = Zeile::eine($qb->executeQuery());
 			$ok = $z !== null && hash_equals(Zeile::str($s, 'kopf_hash'), Zeile::str($z, 'hash'));
-			if ($ok && !self::belegPasst(Zeile::strOderNull($s, 'anker_art'), Zeile::strOderNull($s, 'anker_beleg'), Zeile::str($s, 'tag'), $seq, Zeile::str($z, 'hash'), $schluessel)) {
+			if ($ok && !$this->anker->belegPasst(Zeile::strOderNull($s, 'anker_art'), Zeile::strOderNull($s, 'anker_beleg'), Zeile::str($s, 'tag'), $seq, Zeile::str($z, 'hash'))) {
 				$ok = false;
 			}
 			$e = $eintraege[Zeile::str($s, 'tag')] ?? null;
@@ -178,26 +178,50 @@ class SiegelService {
 	}
 
 	/**
-	 * Zeitanker-Beleg gegen die Kette prüfen: Die extern signierten Werte (Tag, seq, Kopf-Hash) müssen zum heutigen
-	 * Stand der Kette passen. So fällt auch eine komplett neu gerechnete Kette samt neu geschriebener Siegel-Zeile auf.
-	 * Ein Beleg zu einem (noch) unbekannten Schlüssel lässt sich nicht prüfen und zählt nicht als Abweichung.
+	 * Siegel der letzten 7 Tage ohne Anker nachträglich verankern (Server war nicht erreichbar, Plus kam später). Die
+	 * Quittung trägt die Zeit des Nachholens; sie belegt, dass der Kopf spätestens dann so aussah. Der signierte
+	 * Protokolleintrag „siegel_anker“ hält fest, welche Zeile wann nachgeholt wurde.
 	 *
-	 * @param array<string, string> $schluessel
+	 * @return int Zahl nachgeholter Anker (für Tests und Diagnose; der Hintergrundjob braucht sie nicht)
+	 * @psalm-suppress PossiblyUnusedReturnValue
 	 */
-	public static function belegPasst(?string $ankerArt, ?string $beleg, string $tag, int $seq, string $kettenHash, array $schluessel): bool {
-		if ($beleg === null || $beleg === '') {
-			// Als verankert markiert, aber der Beleg fehlt: entfernt
-			return $ankerArt === null;
+	public function nachverankern(): int {
+		if (!$this->anker->moeglich()) {
+			return 0;
 		}
-		$u = json_decode($beleg, true);
-		if (!is_array($u) || !is_string($u['kid'] ?? null)) {
-			return false;
+		// höchstens alle 6 Stunden, damit ein ausgefallener Server nicht die Tagesgrenze für das neue Siegel aufbraucht
+		$jetzt = $this->zeit->getTime();
+		$zuletzt = $this->appConfig?->getValueInt('mailarchiv', 'anker_nachgeholt', 0, true) ?? 0;
+		if ($jetzt - $zuletzt < 6 * 3600 && $jetzt >= $zuletzt) {
+			return 0;
 		}
-		if (!isset($schluessel[$u['kid']])) {
-			return true;
+		$this->appConfig?->setValueInt('mailarchiv', 'anker_nachgeholt', $jetzt, true);
+		$ab = gmdate('Y-m-d', $this->zeit->getTime() - 7 * 86400);
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id', 'tag', 'seq_bis', 'kopf_hash')->from('ma_siegel')
+			->where($qb->expr()->isNull('anker_beleg'))
+			->andWhere($qb->expr()->gte('tag', $qb->createNamedParameter($ab)))
+			->andWhere($qb->expr()->gt('seq_bis', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)))
+			->orderBy('tag', 'ASC')->setMaxResults(7);
+		$n = 0;
+		foreach (Zeile::alle($qb->executeQuery()) as $s) {
+			$tag = Zeile::str($s, 'tag');
+			$seq = Zeile::int($s, 'seq_bis');
+			$kopf = Zeile::str($s, 'kopf_hash');
+			$beleg = $this->anker->verankern($tag, $seq, $kopf);
+			if ($beleg === null) {
+				break; // Server weg oder Grenze erreicht: morgen wieder
+			}
+			$u = $this->db->getQueryBuilder();
+			$u->update('ma_siegel')
+				->set('anker_art', $u->createNamedParameter('nexthosting'))
+				->set('anker_beleg', $u->createNamedParameter($beleg))
+				->where($u->expr()->eq('id', $u->createNamedParameter(Zeile::int($s, 'id'), IQueryBuilder::PARAM_INT)))
+				->andWhere($u->expr()->isNull('anker_beleg'))
+				->executeStatement();
+			$this->protokoll->schreiben('siegel_anker', 'system', null, ['tag' => $tag, 'seq_bis' => $seq, 'kopf_hash' => $kopf]);
+			$n++;
 		}
-		$d = Beleg::pruefen($u, $schluessel);
-		return $d !== null && ($d['tag'] ?? null) === $tag && ($d['seq'] ?? null) === $seq && is_string($d['kopf_hash'] ?? null)
-			&& hash_equals($d['kopf_hash'], $kettenHash);
+		return $n;
 	}
 }

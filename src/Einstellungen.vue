@@ -53,6 +53,7 @@
 					:plus="verwaltung.plus"
 					@neu="laden" />
 				<Zugaenge v-else-if="aktiv === 'zugaenge'" :plus="verwaltung.plus" />
+				<Dateiarchiv v-else-if="aktiv === 'dateiarchiv'" />
 				<Integritaet v-else-if="aktiv === 'integritaet'" :stand="stand" @neu="laden" />
 				<Allgemein v-else-if="aktiv === 'allgemein'"
 					:stand="stand"
@@ -79,6 +80,7 @@ import NcSettingsSection from '@nextcloud/vue/components/NcSettingsSection'
 import PlusSeite from './lizenz/PlusSeite.vue'
 import Allgemein from './verwaltung/Allgemein.vue'
 import Aufbewahrung from './verwaltung/Aufbewahrung.vue'
+import Dateiarchiv from './verwaltung/Dateiarchiv.vue'
 import Integritaet from './verwaltung/Integritaet.vue'
 import Postfaecher from './verwaltung/Postfaecher.vue'
 import Uebersicht from './verwaltung/Uebersicht.vue'
@@ -91,6 +93,7 @@ const REITER = [
 	{ id: 'postfaecher', name: () => t('mailarchiv', 'Mailboxes') },
 	{ id: 'aufbewahrung', name: () => t('mailarchiv', 'Retention') },
 	{ id: 'zugaenge', name: () => t('mailarchiv', 'Auditors and revision') },
+	{ id: 'dateiarchiv', name: () => t('mailarchiv', 'File archive') },
 	{ id: 'integritaet', name: () => t('mailarchiv', 'Integrity and log') },
 	{ id: 'allgemein', name: () => t('mailarchiv', 'Settings') },
 ] as const

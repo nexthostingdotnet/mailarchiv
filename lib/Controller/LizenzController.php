@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/php/Controller/LizenzController.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/Controller/LizenzController.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Controller;
 
 use OCA\MailArchiv\Lizenz\Antwort;
 use OCA\MailArchiv\Lizenz\Gratis;
+use OCA\MailArchiv\Lizenz\Inhalte;
 use OCA\MailArchiv\Lizenz\LizenzDienst;
 use OCA\MailArchiv\Lizenz\LizenzFehler;
 use OCA\MailArchiv\Lizenz\Meldungen;
@@ -43,6 +44,7 @@ class LizenzController extends Controller {
 		private LizenzDienst $dienst,
 		private Uebersicht $uebersicht,
 		private Meldungen $meldungen,
+		private ?Inhalte $inhalte = null,
 	) {
 		parent::__construct(Paket::APP_ID, $request);
 	}
@@ -82,6 +84,31 @@ class LizenzController extends Controller {
 	#[UserRateLimit(limit: 1, period: 60)]
 	public function pruefen(): JSONResponse {
 		return $this->ausfuehren(fn () => $this->dienst->pruefen(true));
+	}
+
+	/**
+	 * Gepflegte Inhaltspakete jetzt beim Lizenzserver holen („Jetzt aktualisieren“, höchstens 1 je Minute).
+	 *
+	 * @psalm-suppress InvalidArgument AdminSettings darf auch nur ISettings sein (dann ohne Delegation, siehe oben)
+	 */
+	#[Gratis]
+	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
+	#[FrontpageRoute(verb: 'POST', url: '/lizenz/inhalte')]
+	#[UserRateLimit(limit: 2, period: 60)]
+	public function inhalteHolen(): JSONResponse {
+		return $this->ausfuehren(function (): void {
+			$fehler = null;
+			foreach (array_keys($this->inhalte?->pakete() ?? []) as $paket) {
+				try {
+					$this->inhalte?->holen($paket, true);
+				} catch (LizenzFehler $e) {
+					$fehler ??= $e;
+				}
+			}
+			if ($fehler !== null) {
+				throw $fehler;
+			}
+		});
 	}
 
 	/** @psalm-suppress InvalidArgument AdminSettings darf auch nur ISettings sein (dann ohne Delegation, siehe oben) */
@@ -127,7 +154,7 @@ class LizenzController extends Controller {
 	public static function status(string $grund): int {
 		return match ($grund) {
 			'format', 'pruefzeichen', 'falsche_app' => Http::STATUS_BAD_REQUEST,
-			'kein_schluessel', 'schluessel_vorhanden' => Http::STATUS_CONFLICT,
+			'kein_schluessel', 'schluessel_vorhanden', 'ohne_plus', 'paket_unbekannt' => Http::STATUS_CONFLICT,
 			'gedrosselt', 'server_429' => Http::STATUS_TOO_MANY_REQUESTS,
 			'sodium_fehlt' => Http::STATUS_SERVICE_UNAVAILABLE,
 			default => Http::STATUS_BAD_GATEWAY,

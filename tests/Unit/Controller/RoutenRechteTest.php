@@ -8,6 +8,8 @@ declare(strict_types=1);
 namespace OCA\MailArchiv\Tests\Unit\Controller;
 
 use OCA\MailArchiv\Controller\ArchivApiController;
+use OCA\MailArchiv\Controller\DateiController;
+use OCA\MailArchiv\Controller\DateiVerwaltungController;
 use OCA\MailArchiv\Controller\DownloadController;
 use OCA\MailArchiv\Controller\OAuthController;
 use OCA\MailArchiv\Controller\PrueferController;
@@ -32,6 +34,8 @@ class RoutenRechteTest extends TestCase {
 	private const ROLLEN = [
 		VerwaltungController::class => 'verwaltung',
 		VerwaltungDownloadController::class => 'verwaltung',
+		DateiVerwaltungController::class => 'verwaltung',
+		DateiController::class => 'nutzer',
 		OAuthController::class => 'verwaltung',
 		ArchivApiController::class => 'nutzer',
 		DownloadController::class => 'nutzer',
@@ -44,6 +48,8 @@ class RoutenRechteTest extends TestCase {
 		'VerwaltungController::oauthSpeichern', 'VerwaltungController::oauthLoeschen', 'VerwaltungController::loeschen',
 		'VerwaltungController::loeschantragEntscheiden', 'VerwaltungController::haltAufheben', 'VerwaltungController::haltAufhebungEntscheiden',
 		'VerwaltungController::prueferAnlegen', 'VerwaltungController::einsichtEntscheiden',
+		'DateiVerwaltungController::loeschentscheid',
+		'DateiVerwaltungController::speichern',
 	];
 
 	/**
@@ -55,6 +61,7 @@ class RoutenRechteTest extends TestCase {
 		'OAuthController::rueckkehr',
 		'PrueferController::seite', 'PrueferController::liste', 'PrueferController::mail',
 		'PrueferController::original', 'PrueferController::anhang',
+		'DateiController::original', 'PrueferController::dateien', 'PrueferController::datei', 'PrueferController::dateiOriginal',
 	];
 
 	/** @return list<array{string, \ReflectionMethod, string}> Name, Methode, Verb */
@@ -158,6 +165,8 @@ class RoutenRechteTest extends TestCase {
 			'VerwaltungDownloadController::vorlage', 'VerwaltungDownloadController::protokollCsv',
 			'ArchivApiController::pruefsumme', 'ArchivApiController::loeschantrag', 'ArchivApiController::einsichtBeantragen',
 			'DownloadController::export', 'OAuthController::start', 'OAuthController::rueckkehr',
+			'DateiController::hochladen', 'DateiController::export', 'DateiController::pruefsumme',
+			'DateiVerwaltungController::verankern', 'DateiVerwaltungController::pruefen', 'DateiVerwaltungController::einlesen',
 		];
 		$routen = [];
 		foreach ($this->routen() as [$name, $m]) {

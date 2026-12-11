@@ -23,6 +23,32 @@ database stores only a checksum of the shortened network (at most 30 days, for t
 address only. The licence check never sends: content, files, user names, email addresses, user counts. If our server cannot be reached,
 Plus keeps working for 14 days. If Plus ends, all data stays readable and exportable.
 
+### File archive add-on
+
+An optional add-on to Plus (50, 250 or 1,000 GB) for receipts, contracts, e-invoices and business letters. Files are
+stored in the app's own storage, protected against unnoticed changes: each file gets an entry in the signed log chain,
+a daily check compares checksums and the log in both directions. Files arrive by upload, from input folders, through a
+Flow rule ("Store in file archive", by tag, type or folder) or with `occ mailarchiv:datei-ablegen`. Search, export
+(ZIP with checksums, log and anchor receipts) and auditor access work like for mail. Retention periods per type are
+shown with each file; files are not deleted automatically. A file can be deleted on request with a reason and the
+approval of a second archive administrator (not while a legal hold is active); the log keeps the checksum. It supports you with retention obligations (for example
+under GoBD) but does not replace your own procedure documentation.
+
+**What the timestamp anchor sends:** once an hour when new files were added, and when an administrator chooses
+"Anchor now": the hash of the log chain head, its sequence number, the number of files and their total size, together
+with the fields of the licence check. No file names, no contents. It can be switched off in the settings.
+
+**Backup and restore:** back up the database and the data directory together (database first, then data, with
+maintenance mode on). After restoring an older backup, read the input folders in again ("Read in now"). The timestamp
+service may then refuse a position of the log that was already anchored before the restore; the app shows
+this as a note, the chain is not broken, and the next anchor is accepted again.
+
+### Maintained content and timestamps (Plus)
+
+With Plus the app fetches **retention class suggestions** for several countries (today Germany, Austria, Switzerland, each with its legal basis) from lizenz.nexthosting.net once a day. The requests use the same fields as the licence check plus the package name and the version the app already has. Each package is signed by Nexthosting; the app checks the signature, that the package is meant for this app, this Nextcloud and this key, and its form before it uses it, and keeps the last good package. If our server cannot be reached the stored package keeps working; if Plus ends the app goes back to its built-in content. Nothing you created (channels, classes, findings) is changed or removed. `occ mailarchiv:lizenz:inhalte` shows the state.
+
+With Plus the daily seal of the archive log gets a **signed timestamp** from Nexthosting (can be switched off in the general settings of the app). For timestamps the app sends only the day, a running number and a hash value (SHA-256) of the log chain — never content, names or addresses — and stores the signed receipt next to the chain. If the server cannot be reached, the app retries for up to seven days.
+
 ### Diagnostic report and anonymous usage statistics
 
 Both are in the administration settings of the app (Nextcloud administrators only).

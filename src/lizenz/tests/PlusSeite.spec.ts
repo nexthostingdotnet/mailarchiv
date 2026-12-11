@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/ui/tests/PlusSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/tests/PlusSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Plus-Seite: jeder Zustand aus PLAN-0 6.3 einmal, dazu die Aktionen (Passwortabfrage, Fehler, Ablehnung).
 import type { PlusStand } from '../lizenzApi.ts'
@@ -155,7 +155,7 @@ describe('Zustände', () => {
 
 	it('nie ein Klartext-Schlüssel im Stand der Seite', () => {
 		const w = seite(standFuer('aktiv'))
-		expect(w.html()).not.toMatch(/NH[MEATX]1-[0-9A-Z]{5}-[0-9A-Z]{5}/)
+		expect(w.html()).not.toMatch(/NH[MEANUTX]1-[0-9A-Z]{5}-[0-9A-Z]{5}/)
 	})
 })
 
@@ -271,5 +271,30 @@ describe('Ohne Initial State (z. B. delegierte Admins)', () => {
 		await flushPromises()
 		expect(w.find('[data-test="ladefehler"]').text()).toContain('could not be loaded')
 		expect(w.find('[data-test="zustand"]').exists()).toBe(false)
+	})
+})
+
+describe('Gepflegte Inhalte', () => {
+	const inhalt = (zustand: string) => ({ paket: 'codelisten', funktion: 'f1', zustand, version: 3, stand: '2026-12-11', pruefen_bis: null, nutzbar_bis: null, letzter_abruf: null, letzter_fehler: null })
+
+	it('ohne Pakete kein Abschnitt', () => {
+		const w = seite(standFuer('aktiv'))
+		expect(knopf(w, 'inhalte').exists()).toBe(false)
+	})
+
+	it('Zustand je Paket, Knopf nur mit Plus, ohne Passwortabfrage', async () => {
+		axiosMock.request.mockResolvedValue({ data: { fehler: null, abgelehnt: null, stand: standFuer('aktiv', { inhalte: [inhalt('aktuell')] }) } })
+		const w = seite(standFuer('aktiv', { inhalte: [inhalt('aktuell')] }))
+		expect(knopf(w, 'inhalte').text()).toContain('Code lists')
+		expect(knopf(w, 'inhalte').text()).toContain('version 3')
+		await knopf(w, 'inhalte-holen').trigger('click')
+		await flushPromises()
+		expect(passwortMock.confirmPassword).not.toHaveBeenCalled()
+		expect(axiosMock.request.mock.calls[0][0]).toMatchObject({ method: 'POST', url: '/index.php/apps/mailarchiv/lizenz/inhalte' })
+		expect(w.text()).toContain('The maintained content was updated.')
+
+		const ohne = seite(standFuer('keine', { inhalte: [inhalt('ohne_plus')] }))
+		expect(knopf(ohne, 'inhalte').text()).toContain('built-in content')
+		expect(knopf(ohne, 'inhalte-holen').exists()).toBe(false)
 	})
 })

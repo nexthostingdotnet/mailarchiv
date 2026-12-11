@@ -127,4 +127,13 @@ class WortbildnerTest extends TestCase {
 		$a = Wortbildner::anfrage(str_repeat('wort ', 50) . str_repeat('x', 1000) . ' ende');
 		$this->assertNotContains('ende', $a['woerter']);
 	}
+
+	public function testZahlwoerterSindZeichenketten(): void {
+		// Zahlen wurden zu int-Schlüsseln und brachen strlen() beim Suchtext des Dateiarchivs (Echttest 11.12.2026)
+		$w = Wortbildner::woerter('Quittung 2026 Taxi 23,50 EUR');
+		$this->assertContains('2026', $w);
+		foreach ($w as $x) {
+			$this->assertIsString($x);
+		}
+	}
 }

@@ -75,6 +75,9 @@
 					</tr>
 				</tbody>
 			</table>
+			<p v-if="daten.anker_plus && daten.anker_fehler" data-test="anker-fehler">
+				{{ t('mailarchiv', 'The last timestamp could not be fetched from Nexthosting. The seal itself is complete; the app tries again for up to seven days.') }}
+			</p>
 		</template>
 
 		<h3>{{ t('mailarchiv', 'Log') }}</h3>
@@ -156,6 +159,7 @@ interface Daten {
 	letzte_pruefung: number | null
 	letzte_pruefung_ergebnis: string
 	anker_plus: boolean
+	anker_fehler?: boolean
 }
 
 interface Eintrag {

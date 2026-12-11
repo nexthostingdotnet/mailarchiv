@@ -44,10 +44,26 @@
 				</tbody>
 			</table>
 			<div class="aufbewahrung__zeile">
+				<label v-if="saetze.length > 1" class="aufbewahrung__feld">
+					<span>{{ t('mailarchiv', 'Suggested classes for') }}</span>
+					<select v-model="satzLand" :disabled="!plus.fristen">
+						<option v-for="s in saetze" :key="s.land" :value="s.land">{{ s.name }}</option>
+					</select>
+				</label>
 				<NcButton :disabled="!plus.fristen" @click="vorschlag">
-					{{ t('mailarchiv', 'Add the German default classes') }}
+					{{ saetze.length > 1 ? t('mailarchiv', 'Add suggested classes') : t('mailarchiv', 'Add the German default classes') }}
 				</NcButton>
 				<PlusHinweis v-if="!plus.fristen" funktion="fristen" />
+			</div>
+			<div v-if="plus.fristen && gewaehlterSatz" class="aufbewahrung__satz">
+				<ul>
+					<li v-for="k in gewaehlterSatz.klassen" :key="k.system">
+						{{ k.name }} – {{ frist(k.monate) }} <span class="aufbewahrung__grundlage">({{ k.grundlage }})</span>
+					</li>
+				</ul>
+				<p v-if="daten.saetze.hinweis" class="aufbewahrung__grundlage">
+					{{ daten.saetze.hinweis }}
+				</p>
 			</div>
 			<details v-if="plus.fristen" class="aufbewahrung__aufklapp">
 				<summary>{{ t('mailarchiv', 'Own class') }}</summary>
@@ -229,8 +245,15 @@ defineProps<{
 
 const emit = defineEmits<{ neu: [] }>()
 
+interface Satz {
+	land: string
+	name: string
+	klassen: { system: string, monate: number, beginn: string, grundlage: string, name: string }[]
+}
+
 interface Fristen {
 	klassen: Klasse[]
+	saetze: { saetze: Satz[], hinweis: string | null, quelle: string }
 	regeln: { id: number, feld: string, wert: string, aktion: string, klasse_id: number | null }[]
 	loeschliste: { gesamt: number, bytes: number }
 	antraege: { id: number, mail: number, grund: string, zustand: string, von: string }[]
@@ -253,6 +276,9 @@ const halte = ref<Halt[]>([])
 const halt = reactive({ name: '', grund: '', adressen: '', suche: '', von: '', bis: '' })
 const vorschau = ref<number | null>(null)
 
+const satzLand = ref('de')
+const saetze = computed(() => daten.value?.saetze?.saetze ?? [])
+const gewaehlterSatz = computed(() => saetze.value.find(s => s.land === satzLand.value) ?? null)
 const offeneAntraege = computed(() => (daten.value?.antraege ?? []).filter(a => a.zustand === 'beantragt'))
 
 function frist(monate: number): string {
@@ -271,7 +297,7 @@ async function laden(): Promise<void> {
 
 async function vorschlag(): Promise<void> {
 	try {
-		const r = await api<{ angelegt: number }>('post', 'verwaltung/klassen/vorschlag')
+		const r = await api<{ angelegt: number }>('post', 'verwaltung/klassen/vorschlag', { land: satzLand.value })
 		showSuccess(n('mailarchiv', '%n class added.', '%n classes added.', r.angelegt))
 		await laden()
 		emit('neu')
@@ -407,6 +433,15 @@ onMounted(laden)
 
 .aufbewahrung__tabelle .zahl {
 	text-align: end;
+}
+
+.aufbewahrung__satz ul {
+	margin: 4px 0 4px 20px;
+	list-style: disc;
+}
+
+.aufbewahrung__grundlage {
+	color: var(--color-text-maxcontrast);
 }
 
 .aufbewahrung__zeile {

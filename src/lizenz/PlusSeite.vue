@@ -1,7 +1,7 @@
 <!--
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
-  - Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/ui/PlusSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+  - Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/PlusSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
   -
   - Einstellungsabschnitt „Plus“ (PLAN-0 6.3) mit allen Zuständen. Bekommt den Admin-Stand als Initial State „plus“
   - (AdminSettings::getForm → Uebersicht::fuerAdmin). Der Klartext-Schlüssel steht nur im Eingabefeld und wird nach
@@ -162,6 +162,25 @@
 					rel="noreferrer noopener">{{ t('mailarchiv', 'Customer area') }}<span aria-hidden="true"> ↗</span><span class="hidden-visually"> {{ t('mailarchiv', '(opens in a new tab)') }}</span></a>
 			</div>
 
+			<!-- Gepflegte Inhalte vom Lizenzserver (SCHNITTSTELLE 3.15) -->
+			<div v-if="stand.inhalte && stand.inhalte.length > 0" class="plus-seite__inhalte" data-test="inhalte">
+				<h4>{{ t('mailarchiv', 'Maintained content') }}</h4>
+				<ul>
+					<li v-for="i in stand.inhalte" :key="i.paket">
+						<strong>{{ inhaltName(i.paket) }}</strong>: {{ inhaltZustand(i) }}
+					</li>
+				</ul>
+				<NcButton v-if="stand.plus_an"
+					:disabled="gesperrt"
+					data-test="inhalte-holen"
+					@click="ausfuehrenUnd('inhalte')">
+					<template v-if="laeuft === 'inhalte'" #icon>
+						<NcLoadingIcon :size="20" />
+					</template>
+					{{ t('mailarchiv', 'Update now') }}
+				</NcButton>
+			</div>
+
 			<!-- Ergebnis der letzten Aktion -->
 			<div ref="meldungRef"
 				class="plus-seite__meldung"
@@ -175,6 +194,8 @@
 			</div>
 
 			<PlusWasGesendetWird :gesendet="stand.gesendet"
+				:inhalte="(stand.inhalte?.length ?? 0) > 0"
+				:anker="stand.funktionen.some(f => f.name === 'anker')"
 				:schluessel="stand.schluessel_verdeckt"
 				:anfangs-offen="stand.zustand === 'keine'" />
 		</div>
@@ -205,7 +226,7 @@ import DiagnoseSeite from './DiagnoseSeite.vue'
 import PlusStand from './PlusStand.vue'
 import PlusWasGesendetWird from './PlusWasGesendetWird.vue'
 import { ausfuehren, standLaden } from './lizenzApi.ts'
-import { ablehnungText, datum, datumZeit, fehlerText, hinweisText, tageBis } from './plusTexte.ts'
+import { ablehnungText, datum, datumZeit, fehlerText, hinweisText, inhaltName, inhaltZustand, tageBis } from './plusTexte.ts'
 import { plusAktualisieren } from './usePlus.ts'
 
 const SODIUM_DOKU = 'https://docs.nextcloud.com/server/latest/admin_manual/installation/php_configuration.html'
@@ -274,6 +295,7 @@ const ERFOLG: Record<Aktion, () => string> = {
 	pruefen: () => t('mailarchiv', 'The license was checked.'),
 	umzug: () => t('mailarchiv', 'The license now belongs to this Nextcloud.'),
 	entfernen: () => t('mailarchiv', 'The key was removed.'),
+	inhalte: () => t('mailarchiv', 'The maintained content was updated.'),
 }
 
 const dialogKnoepfe = computed(() => [
@@ -325,6 +347,11 @@ async function ausfuehrenUnd(aktion: Aktion): Promise<void> {
 <style scoped>
 .plus-seite {
 	max-width: 900px;
+}
+
+.plus-seite__inhalte ul {
+	margin: 4px 0 8px 20px;
+	list-style: disc;
 }
 
 .plus-seite__lead {

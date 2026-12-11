@@ -8,11 +8,15 @@ declare(strict_types=1);
 namespace OCA\MailArchiv\Controller;
 
 use OCA\MailArchiv\AppInfo\Application;
+use OCA\MailArchiv\Datei\DateiAnker;
+use OCA\MailArchiv\Datei\DateiExport;
+use OCA\MailArchiv\Datei\DateiService;
 use OCA\MailArchiv\Db\Zeile;
 use OCA\MailArchiv\Export\ExportService;
 use OCA\MailArchiv\Http\StromAntwort;
 use OCA\MailArchiv\Lizenz\Gratis;
 use OCA\MailArchiv\Service\MailService;
+use OCA\MailArchiv\Service\ProtokollService;
 use OCA\MailArchiv\Service\PrueferService;
 use OCA\MailArchiv\Service\SucheService;
 use OCA\MailArchiv\Service\Umfang;
@@ -50,6 +54,10 @@ class PrueferController extends Controller {
 		private ExportService $export,
 		private ISession $sitzung,
 		private IInitialState $initialState,
+		private DateiService $dateien,
+		private DateiExport $dateiExport,
+		private DateiAnker $dateiAnker,
+		private ProtokollService $protokoll,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -91,6 +99,7 @@ class PrueferController extends Controller {
 			'gueltig_bis' => Zeile::int($z, 'gueltig_bis'),
 			'darf_export' => Zeile::int($z, 'darf_export') === 1,
 			'angemeldet' => $this->angemeldet($token) !== null,
+			'dateien' => $this->pruefer->dateiUmfang($z) !== null,
 		]);
 		Util::addScript(Application::APP_ID, Application::APP_ID . '-pruefer');
 		Util::addStyle(Application::APP_ID, Application::APP_ID . '-pruefer');
@@ -201,5 +210,93 @@ class PrueferController extends Controller {
 		$u = $a[1];
 		return new StromAntwort(fn (callable $senke) => $this->export->export($u, $f, true, $senke, ExportService::MAX_WEB),
 			'pruefexport-' . gmdate('Ymd-His') . '.zip', 'application/zip');
+	}
+
+	// ----- Dateiarchiv (nur wenn der Zugang Dateien umfasst) -----
+
+	/**
+	 * Angemeldet und Dateien freigegeben: [Zeile, Umfang für DateiService], sonst Fehlerantwort.
+	 *
+	 * @return array{0: array<string, mixed>, 1: array<string, int>}|JSONResponse
+	 */
+	private function dateiZugang(string $token): array|JSONResponse {
+		$a = $this->angemeldet($token);
+		if ($a === null) {
+			return new JSONResponse(['fehler' => 'nicht_angemeldet'], Http::STATUS_UNAUTHORIZED);
+		}
+		$u = $this->pruefer->dateiUmfang($a[0]);
+		return $u === null ? new JSONResponse(['fehler' => 'nicht_gefunden'], Http::STATUS_NOT_FOUND) : [$a[0], $u];
+	}
+
+	#[Gratis]
+	#[PublicPage]
+	#[NoCSRFRequired]
+	#[AnonRateLimit(limit: 600, period: 600)]
+	#[FrontpageRoute(verb: 'GET', url: '/p/{token}/dateien')]
+	public function dateien(string $token, int $offset = 0): JSONResponse {
+		$a = $this->dateiZugang($token);
+		if ($a instanceof JSONResponse) {
+			return $a;
+		}
+		// Umfang des Zugangs zuletzt, damit die Eingabe ihn nicht überschreiben kann
+		$filter = array_merge(array_intersect_key($this->request->getParams(), array_flip(DateiService::FILTER)), $a[1]);
+		return new JSONResponse($this->dateien->suchen($filter, max(0, $offset), 50));
+	}
+
+	#[Gratis]
+	#[PublicPage]
+	#[NoCSRFRequired]
+	#[AnonRateLimit(limit: 600, period: 600)]
+	#[FrontpageRoute(verb: 'GET', url: '/p/{token}/dateien/{id}', requirements: ['id' => '\d+'])]
+	public function datei(string $token, int $id): JSONResponse {
+		$a = $this->dateiZugang($token);
+		if ($a instanceof JSONResponse) {
+			return $a;
+		}
+		$d = $this->dateien->imUmfang($id, $a[1]) ? $this->dateien->details($id) : null;
+		if ($d === null) {
+			return new JSONResponse(['fehler' => 'nicht_gefunden'], Http::STATUS_NOT_FOUND);
+		}
+		$this->protokoll->schreiben('pruefer_zugriff', 'pruefer:' . Zeile::int($a[0], 'id'), is_string($d['sha256'] ?? null) ? $d['sha256'] : null, ['zweck' => 'datei']);
+		// Wer abgelegt hat und aus welchem Ordner, braucht die Prüfung nicht (Nutzernamen, Pfade); die Quelle bleibt
+		unset($d['nutzer'], $d['herkunft']);
+		$d['anker'] = $this->dateiAnker->fuerSeq((int)$d['seq']);
+		return new JSONResponse($d);
+	}
+
+	#[Gratis]
+	#[PublicPage]
+	#[NoCSRFRequired]
+	#[AnonRateLimit(limit: 300, period: 600)]
+	#[FrontpageRoute(verb: 'GET', url: '/p/{token}/dateien/{id}/original', requirements: ['id' => '\d+'])]
+	public function dateiOriginal(string $token, int $id): Response {
+		$a = $this->dateiZugang($token);
+		if ($a instanceof JSONResponse) {
+			return $a;
+		}
+		$o = $this->dateien->imUmfang($id, $a[1]) ? $this->dateien->oeffnen($id) : null;
+		if ($o !== null) {
+			$this->protokoll->schreiben('pruefer_zugriff', 'pruefer:' . Zeile::int($a[0], 'id'), $o['sha256'], ['zweck' => 'datei_original']);
+		}
+		return $o === null ? new JSONResponse(['fehler' => 'nicht_gefunden'], Http::STATUS_NOT_FOUND) : DateiController::download($o);
+	}
+
+	#[Gratis]
+	#[PublicPage]
+	#[AnonRateLimit(limit: 10, period: 600)]
+	#[FrontpageRoute(verb: 'POST', url: '/p/{token}/dateien/export')]
+	public function dateiExport(string $token, string $filter = '{}'): Response {
+		$a = $this->dateiZugang($token);
+		if ($a instanceof JSONResponse) {
+			return $a;
+		}
+		if (Zeile::int($a[0], 'darf_export') !== 1) {
+			return new JSONResponse(['fehler' => 'kein_export'], Http::STATUS_FORBIDDEN);
+		}
+		$f = json_decode($filter, true);
+		$f = array_merge(is_array($f) ? array_intersect_key($f, array_flip([...DateiService::FILTER, 'ids'])) : [], $a[1]);
+		$wer = 'pruefer:' . Zeile::int($a[0], 'id');
+		return new StromAntwort(fn (callable $senke) => $this->dateiExport->export($f, $wer, $senke, DateiExport::MAX_WEB, ['pruefer' => Zeile::int($a[0], 'id')]),
+			'pruefexport-dateien-' . gmdate('Ymd-His') . '.zip', 'application/zip');
 	}
 }

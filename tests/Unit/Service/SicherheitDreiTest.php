@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace OCA\MailArchiv\Tests\Unit\Service;
 
 use OCA\MailArchiv\Controller\VerwaltungController;
+use OCA\MailArchiv\Datei\DateiKonfig;
 use OCA\MailArchiv\Listener\KontoGeloeschtListener;
 use OCA\MailArchiv\Lizenz\Lizenz;
 use OCA\MailArchiv\Notification\Melder;
@@ -191,7 +192,7 @@ class SicherheitDreiTest extends TestCase {
 		$p->expects($this->once())->method('schreiben')->with('gruppe_entfernt');
 		$g = $this->createMock(IGroup::class);
 		$g->method('getGID')->willReturn('revision');
-		(new KontoGeloeschtListener($this->createMock(ZugriffService::class), $p, $cfg))->handle(new GroupDeletedEvent($g));
+		(new KontoGeloeschtListener($this->createMock(ZugriffService::class), $p, $cfg, $this->createMock(DateiKonfig::class)))->handle(new GroupDeletedEvent($g));
 	}
 
 	// ----- Nr. 51: anderer Server, gleicher Benutzer -----

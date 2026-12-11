@@ -8,7 +8,7 @@ declare(strict_types=1);
 namespace OCA\MailArchiv\Tests\Unit\Anker;
 
 use OCA\MailArchiv\Anker\Beleg;
-use OCA\MailArchiv\Anker\Schluessel;
+use OCA\MailArchiv\Lizenz\AnkerSchluessel;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -128,11 +128,11 @@ class BelegTest extends TestCase {
 
 	public function testEingebauteLiveSchluesselNehmenFremdSigniertesNichtAn(): void {
 		// seit 10.12.2026: anker-2026a (apps01) und anker-2026b (Reserve) – je 32 Byte
-		$this->assertSame(['anker-2026a', 'anker-2026b'], array_keys(Schluessel::alle()));
-		foreach (Schluessel::alle() as $pub) {
+		$this->assertSame(['anker-2026a', 'anker-2026b'], array_keys(AnkerSchluessel::EINGEBAUT));
+		foreach (AnkerSchluessel::EINGEBAUT as $pub) {
 			$this->assertSame(32, strlen((string)base64_decode($pub, true)));
 		}
 		// ein mit einem anderen Schlüssel signierter Beleg unter der Live-kid wird nicht angenommen
-		$this->assertNull(Beleg::pruefen(self::umschlag(kid: 'anker-2026a'), Schluessel::alle()));
+		$this->assertNull(Beleg::pruefen(self::umschlag(kid: 'anker-2026a'), AnkerSchluessel::EINGEBAUT));
 	}
 }

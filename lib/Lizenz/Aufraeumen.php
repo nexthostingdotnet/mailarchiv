@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/php/Aufraeumen.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/Aufraeumen.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -16,7 +16,7 @@ use OCP\Migration\IRepairStep;
 
 /**
  * Reparaturschritt <uninstall>: löscht alle lizenz_*-Werte, den Prüfjob und die Benachrichtigungen, schaltet die
- * anonyme Nutzungsstatistik aus (Kennung weg). Kein Netzaufruf.
+ * anonyme Nutzungsstatistik aus (Kennung weg) und löscht die gepflegten Inhaltspakete. Kein Netzaufruf.
  *
  * Achtung: Nextcloud führt Uninstall-Schritte schon beim DEAKTIVIEREN aus (AppManager::disableApp). Deaktiviert
  * Nextcloud die App selbst während eines Upgrades (Wartungsmodus), wird nichts gelöscht – sonst wäre der Schlüssel
@@ -31,6 +31,7 @@ class Aufraeumen implements IRepairStep {
 		private Meldungen $meldungen,
 		private IConfig $config,
 		private ?IAppConfig $appConfig = null,
+		private ?Inhalte $inhalte = null,
 	) {
 	}
 
@@ -48,6 +49,9 @@ class Aufraeumen implements IRepairStep {
 		$this->speicher->allesLoeschen();
 		$this->jobList->remove(LizenzPruefJob::class);
 		$this->meldungen->alleZurueckziehen();
+		// gepflegte Inhaltspakete (SCHNITTSTELLE 3.15): Dateien in nh-inhalte und inhalt_*-Werte; kommen nach dem
+		// Einschalten mit dem nächsten Abruf wieder
+		$this->inhalte?->allesLoeschen();
 		foreach (Statistik::ALLE as $k) {
 			$this->appConfig?->deleteKey(Paket::APP_ID, $k);
 		}

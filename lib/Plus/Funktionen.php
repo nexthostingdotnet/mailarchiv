@@ -33,13 +33,15 @@ class Funktionen implements FunktionenQuelle {
 			'google_dienstkonto' => $this->l->t('Google service account for all mailboxes'),
 			'journal' => $this->l->t('Journal mailbox (all company mail)'),
 			'anhang_volltext' => $this->l->t('Search in attachments and saved searches'),
-			'fristen' => $this->l->t('Retention classes and deletion after the period'),
+			'fristen' => $this->l->t('Retention classes and deletion after the period, suggestions for several countries kept up to date'),
 			'halt' => $this->l->t('Legal hold'),
 			'pruefer' => $this->l->t('Auditor access (read only, limited in time)'),
 			'pruefexport' => $this->l->t('Audit export'),
 			'revision' => $this->l->t('Access across mailboxes with dual control'),
 			'anker' => $this->l->t('External timestamp anchor'),
 			'vorlagen' => $this->l->t('Templates and procedure documentation'),
+			// Zusatzbaustein (eigene Stufen 50/250/1.000 GB), nicht in Plus enthalten; Kontingent über dateiarchiv_<GB>
+			'dateiarchiv' => $this->l->t('File archive add-on (receipts, contracts, e-invoices)'),
 			// „S3 mit Object Lock“ und „Zurückspielen ins Postfach“ sind nicht gebaut und stehen deshalb nicht in der Liste
 			// (wir werben nur mit dem, was funktioniert). Die Namen s3_sperre/zurueckspielen nutzt der App-Code nirgends.
 		];

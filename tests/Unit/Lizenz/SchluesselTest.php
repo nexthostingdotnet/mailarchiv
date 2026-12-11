@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/tests/SchluesselTest.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/tests/SchluesselTest.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Tests\Unit\Lizenz;
 
@@ -80,7 +80,7 @@ class SchluesselTest extends TestCase {
 	}
 
 	public function testErzeugenUndArten(): void {
-		foreach (['M' => 'meldestelle', 'E' => 'erechnung', 'A' => 'mailarchiv', 'T' => null, 'X' => null] as $art => $app) {
+		foreach (['M' => 'meldestelle', 'E' => 'erechnung', 'A' => 'mailarchiv', 'N' => 'nis2cockpit', 'U' => 'unterweisung', 'T' => null, 'X' => null] as $art => $app) {
 			$k = Schluessel::erzeugen($art);
 			$this->assertMatchesRegularExpression(Schluessel::MUSTER, $k);
 			$this->assertTrue(Schluessel::istGueltig($k));

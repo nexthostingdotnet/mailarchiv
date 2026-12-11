@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/ui/tests/plusStand.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/tests/plusStand.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Beispiel-Stände je Zustand für die vitest-Tests der Plus-Seite.
 import type { PlusStand, Zustand } from '../lizenzApi.ts'

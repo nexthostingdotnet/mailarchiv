@@ -56,6 +56,24 @@ class Notifier implements INotifier {
 					(string)($p['dateien'] ?? 0), !empty($p['kette']) ? $l->t('yes') : $l->t('no'), (string)($p['siegel'] ?? 0), (string)($p['abgleich'] ?? 0),
 				]));
 				break;
+			case 'datei_abweichung':
+				$notification->setParsedSubject($l->t('File archive: the integrity check found a deviation'));
+				$notification->setParsedMessage($l->t('Files or entries that do not match the log: %1$s. Timestamp anchors that do not match the log chain: %2$s. Open the file archive page in the administration for details.', [
+					(string)($p['abweichungen'] ?? 0), (string)($p['anker'] ?? 0),
+				]));
+				break;
+			case 'datei_abgelehnt':
+				$notification->setParsedSubject($l->n('File archive: %n file could not be archived', 'File archive: %n files could not be archived', (int)($p['anzahl'] ?? 0)));
+				$notification->setParsedMessage($l->t('The files are too large, empty or could not be read. They stay where they are, but they are not in the archive. The file archive page in the administration lists them.'));
+				break;
+			case 'datei_loeschantrag':
+				$notification->setParsedSubject($l->t('File archive: a deletion request waits for your approval'));
+				$notification->setParsedMessage($l->t('Requested by %1$s. A second archive administrator has to approve or reject it on the file archive page in the administration.', [(string)($p['von'] ?? '')]));
+				break;
+			case 'datei_kontingent':
+				$notification->setParsedSubject($l->n('File archive: %n file is waiting because the storage quota is used up', 'File archive: %n files are waiting because the storage quota is used up', (int)($p['wartend'] ?? 0)));
+				$notification->setParsedMessage($l->t('Everything archived so far stays readable. Book a larger file archive package; waiting files are stored automatically afterwards.'));
+				break;
 			case 'kontingent':
 				$notification->setParsedSubject($l->n('Mail archive: %n mailbox paused because the package is full', 'Mail archive: %n mailboxes paused because the package is full', (int)($p['pausiert'] ?? 0)));
 				$notification->setParsedMessage($l->t('Everything archived so far stays readable. Choose a larger package or retire mailboxes you no longer need.'));

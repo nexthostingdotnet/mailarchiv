@@ -113,26 +113,6 @@ class Konfig {
 		};
 	}
 
-	/** @return array{url: ?string, schluessel: array<string, string>} */
-	public function testAnker(): array {
-		$t = $this->config->getSystemValue('mailarchiv.test_anker', []);
-		$url = null;
-		$schluessel = [];
-		if (is_array($t)) {
-			if (isset($t['url']) && is_string($t['url']) && preg_match('#^https?://#', $t['url']) === 1) {
-				$url = rtrim($t['url'], '/') . '/';
-			}
-			if (isset($t['schluessel']) && is_array($t['schluessel'])) {
-				foreach ($t['schluessel'] as $kid => $pub) {
-					if (is_string($kid) && is_string($pub)) {
-						$schluessel[$kid] = $pub;
-					}
-				}
-			}
-		}
-		return ['url' => $url, 'schluessel' => $schluessel];
-	}
-
 	/** @return array<string, mixed> */
 	public function alle(): array {
 		return [

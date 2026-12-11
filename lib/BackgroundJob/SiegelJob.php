@@ -33,5 +33,7 @@ class SiegelJob extends TimedJob {
 		if ((int)gmdate('G', $this->time->getTime()) >= 22) {
 			$this->siegel->siegeln();
 		}
+		// Siegel der letzten 7 Tage ohne Anker nachholen (Server war weg, Plus kam später); intern höchstens alle 6 h
+		$this->siegel->nachverankern();
 	}
 }

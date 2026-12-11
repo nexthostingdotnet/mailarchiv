@@ -28,6 +28,7 @@ class RegelService {
 	public function __construct(
 		private IDBConnection $db,
 		private IL10N $l,
+		private ?Aufbewahrungssaetze $saetze = null,
 	) {
 	}
 
@@ -47,7 +48,8 @@ class RegelService {
 				return $uebersetzt;
 			}
 		}
-		return $name;
+		// Klassen aus gepflegten Sätzen (Plus, Inhaltspaket „aufbewahrung“)
+		return $this->saetze?->anzeigeName($system, $name) ?? $name;
 	}
 
 	/** @return list<array{id: int, name: string, monate: int, beginn: string, system: ?string, aktiv: bool, mails: int}> */
@@ -119,20 +121,46 @@ class RegelService {
 	}
 
 	/**
-	 * Vorschlagssatz Deutschland anlegen (nur fehlende).
+	 * Vorschlagssätze (eingebaut Deutschland, mit Plus die gepflegten Sätze vom Lizenzserver).
+	 *
+	 * @return array{saetze: list<array{land: string, name: string, klassen: list<array{system: string, monate: int, beginn: string, grundlage: string, name: string, name_en: string}>}>, hinweis: ?string, quelle: string}
+	 */
+	public function vorschlagSaetze(): array {
+		if ($this->saetze !== null) {
+			return $this->saetze->liste();
+		}
+		return ['saetze' => [['land' => 'de', 'name' => $this->l->t('Germany'), 'klassen' => array_map(fn (array $v): array => [
+			'system' => $v['system'], 'monate' => $v['monate'], 'beginn' => $v['beginn'], 'grundlage' => '§ 257 HGB, § 147 AO',
+			'name' => $this->anzeigeName($v['system'], $v['name']), 'name_en' => $v['name'],
+		], Frist::VORSCHLAG_DE)]], 'hinweis' => null, 'quelle' => 'app'];
+	}
+
+	/**
+	 * Vorschlagssatz eines Landes anlegen (nur fehlende Klassen). Gespeichert wird der englische Name; angezeigt wird
+	 * er in der Sprache der Nutzerin, solange niemand ihn ändert.
 	 *
 	 * @return int Zahl neu angelegter Klassen
+	 * @throws \InvalidArgumentException satz_unbekannt
 	 */
-	public function vorschlagAnlegen(): int {
+	public function vorschlagAnlegen(string $land = 'de'): int {
+		$satz = null;
+		foreach ($this->vorschlagSaetze()['saetze'] as $s) {
+			if ($s['land'] === $land) {
+				$satz = $s;
+			}
+		}
+		if ($satz === null) {
+			throw new \InvalidArgumentException('satz_unbekannt');
+		}
 		$neu = 0;
 		$vorhanden = array_filter(array_map(fn (array $k): ?string => $k['system'], $this->klassen()));
-		foreach (Frist::VORSCHLAG_DE as $v) {
+		foreach ($satz['klassen'] as $v) {
 			if (in_array($v['system'], $vorhanden, true)) {
 				continue;
 			}
 			$qb = $this->db->getQueryBuilder();
 			$qb->insert('ma_klasse')->values([
-				'name' => $qb->createNamedParameter($v['name']),
+				'name' => $qb->createNamedParameter(mb_substr($v['name_en'], 0, 128)),
 				'monate' => $qb->createNamedParameter($v['monate'], IQueryBuilder::PARAM_INT),
 				'beginn' => $qb->createNamedParameter($v['beginn']),
 				'system' => $qb->createNamedParameter($v['system']),

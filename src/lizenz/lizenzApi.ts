@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/ui/lizenzApi.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/lizenzApi.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Aufrufe der Plus-Routen (lib/Controller/LizenzController.php). Alle Routen sind nur für Admins; @nextcloud/axios
 // schickt das CSRF-Token selbst mit. Schreibende Aktionen fragen vorher nach dem Passwort (Nextcloud-Dialog, 30 Minuten
@@ -31,6 +31,19 @@ export interface Gesendet {
 }
 
 /** Stand für Admins (Uebersicht::fuerAdmin) – enthält nie den Klartext-Schlüssel. */
+/** Stand eines gepflegten Inhaltspakets (SCHNITTSTELLE 3.15) */
+export interface InhaltStand {
+	paket: string
+	funktion: string
+	zustand: 'aktuell' | 'veraltet' | 'abgelaufen' | 'ohne_plus' | 'keins' | 'ungueltig' | string
+	version: number | null
+	stand: string | null
+	pruefen_bis: string | null
+	nutzbar_bis: string | null
+	letzter_abruf: string | null
+	letzter_fehler: string | null
+}
+
 export interface PlusStand {
 	app: string
 	paket_version: string
@@ -61,6 +74,8 @@ export interface PlusStand {
 	gesendet: Gesendet
 	links: { shop: string, kundenbereich: string }
 	jetzt: string
+	/** gepflegte Inhaltspakete dieser App (leer, wenn die App keine hat) */
+	inhalte?: InhaltStand[]
 	/** echter Nextcloud-Admin (nicht nur delegiert): sieht Diagnose und Statistik */
 	echter_admin?: boolean
 }
@@ -72,7 +87,7 @@ export interface Ergebnis {
 	stand: PlusStand
 }
 
-export type Aktion = 'speichern' | 'test' | 'pruefen' | 'umzug' | 'entfernen'
+export type Aktion = 'speichern' | 'test' | 'pruefen' | 'umzug' | 'entfernen' | 'inhalte'
 
 const ROUTEN: Record<Aktion, { methode: 'POST' | 'DELETE', pfad: string, passwort: boolean }> = {
 	speichern: { methode: 'POST', pfad: '/schluessel', passwort: true },
@@ -80,6 +95,7 @@ const ROUTEN: Record<Aktion, { methode: 'POST' | 'DELETE', pfad: string, passwor
 	pruefen: { methode: 'POST', pfad: '/pruefen', passwort: false },
 	umzug: { methode: 'POST', pfad: '/umzug', passwort: true },
 	entfernen: { methode: 'DELETE', pfad: '/schluessel', passwort: true },
+	inhalte: { methode: 'POST', pfad: '/inhalte', passwort: false },
 }
 
 export function lizenzUrl(pfad = ''): string {

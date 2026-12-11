@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/php/OeffentlicheSchluessel.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/OeffentlicheSchluessel.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -43,6 +43,10 @@ class OeffentlicheSchluessel {
 
 	/** Roher 32-Byte-Schlüssel zu einer kid oder null (unbekannt, Platzhalter oder kaputt). */
 	public function fuer(string $kid): ?string {
+		// Anker-Schlüssel (AnkerSchluessel) signieren nie Lizenzantworten oder Inhaltspakete
+		if (str_starts_with($kid, 'anker-')) {
+			return null;
+		}
 		if (array_key_exists($kid, self::EINGEBAUT)) {
 			return self::dekodieren(self::EINGEBAUT[$kid]);
 		}

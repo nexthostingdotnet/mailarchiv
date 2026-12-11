@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/php/LizenzDienst.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/LizenzDienst.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -338,6 +338,26 @@ class LizenzDienst {
 		return $f;
 	}
 
+	/**
+	 * Gemeinsame Felder für Server-Leistungen (anker, inhalt; SCHNITTSTELLE 3.13, 3.15): wie pruefen, aber ohne
+	 * Kettenwert (vorher) und ohne kennung_v1 – diese Aufrufe fassen die Kette aus 3.9 nicht an.
+	 *
+	 * @return array<string, int|string>
+	 */
+	public function leistungsFelder(#[\SensitiveParameter] string $schluessel, Instanz $instanz, string $nonce): array {
+		return [
+			'v' => 1,
+			'schluessel' => $schluessel,
+			'kennung' => $instanz->kennung,
+			'instanz' => $instanz->instanz,
+			'adresse' => $instanz->adresse(),
+			'app' => Paket::APP_ID,
+			'app_version' => $this->appVersion(),
+			'nc_version' => $this->ncVersion(),
+			'nonce' => $nonce,
+		];
+	}
+
 	private function appVersion(): string {
 		return $this->appManager->getAppVersion(Paket::APP_ID);
 	}
@@ -354,7 +374,7 @@ class LizenzDienst {
 		}
 	}
 
-	private static function nonce(): string {
+	public static function nonce(): string {
 		return Instanz::b64url(random_bytes(16));
 	}
 }

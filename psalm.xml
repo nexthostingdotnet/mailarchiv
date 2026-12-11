@@ -38,6 +38,8 @@
 			<errorLevel type="suppress">
 				<!-- OCP\Files\IRootFolder erbt von OC\Hooks\Emitter (Kern, nicht in nextcloud/ocp) -->
 				<file name="lib/Import/ImportService.php" />
+				<file name="lib/Datei/DateiAuftrag.php" />
+				<file name="lib/Datei/DateiOperation.php" />
 			</errorLevel>
 		</MissingDependency>
 		<PossiblyUnusedMethod>

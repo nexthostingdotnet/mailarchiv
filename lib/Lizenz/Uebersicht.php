@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/php/Uebersicht.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/Uebersicht.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -30,6 +30,7 @@ class Uebersicht {
 		private ITimeFactory $zeit,
 		private ?IUserSession $session = null,
 		private ?IGroupManager $gruppen = null,
+		private ?Inhalte $inhalte = null,
 	) {
 	}
 
@@ -99,6 +100,8 @@ class Uebersicht {
 			'testmodus' => $this->schluessel->testModus(),
 			'sodium' => $this->lizenz->sodiumVorhanden(),
 			'gesendet' => $this->dienst->gesendeteWerte(),
+			// gepflegte Inhaltspakete vom Lizenzserver (SCHNITTSTELLE 3.15)
+			'inhalte' => $this->inhalte?->alleStaende() ?? [],
 			'links' => [
 				'shop' => Paket::SHOP . '/' . Paket::APP_ID,
 				'kundenbereich' => Paket::KUNDENBEREICH,

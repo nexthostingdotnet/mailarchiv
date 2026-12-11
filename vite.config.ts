@@ -8,6 +8,7 @@ export default createAppConfig(
 		main: resolve(join('src', 'main.ts')),
 		einstellungen: resolve(join('src', 'einstellungen.ts')),
 		pruefer: resolve(join('src', 'pruefer.ts')),
+		workflow: resolve(join('src', 'workflow.ts')),
 	},
 	{
 		createEmptyCSSEntryPoints: true,

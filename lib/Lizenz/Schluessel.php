@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.0.0 – erzeugt aus pakete/lizenz/php/Schluessel.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/Schluessel.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Diese Datei ist in App, Lizenzserver und Shop-Modul GLEICH (nur die namespace-Zeile unterscheidet sich).
 // Sie hängt von nichts ab außer PHP selbst. Format siehe docs/SCHNITTSTELLE.md, Abschnitt 3.4.
@@ -13,7 +13,7 @@ namespace OCA\MailArchiv\Lizenz;
 
 /**
  * Lizenzschlüssel: NH<Art>1-GGGGG-GGGGG-GGGGG-GGGGG-GGGGG-GGGGG-PPPP
- *  - Art: M Meldestelle, E E-Rechnung, A Mail-Archiv, T Test, X reserviert
+ *  - Art: M Meldestelle, E E-Rechnung, A Mail-Archiv, N NIS2-Cockpit, T Test, X reserviert
  *  - 30 Zeichen Zufall (Crockford-Base32, 150 Bit), PPPP = Prüfzeichen (20 Bit aus SHA-256)
  *
  * @psalm-api
@@ -21,12 +21,12 @@ namespace OCA\MailArchiv\Lizenz;
 final class Schluessel {
 	/** Crockford-Base32 ohne I, L, O, U */
 	public const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-	public const MUSTER = '/^NH[MEATX]1(-[0-9A-HJKMNP-TV-Z]{5}){6}-[0-9A-HJKMNP-TV-Z]{4}$/D';
+	public const MUSTER = '/^NH[MEANUTX]1(-[0-9A-HJKMNP-TV-Z]{5}){6}-[0-9A-HJKMNP-TV-Z]{4}$/D';
 	/** Zufallszeichen je Schlüssel (je 5 Bit = 150 Bit) */
 	public const ZUFALL_ZEICHEN = 30;
 	/** Länge ohne Bindestriche: NH?1 + Zufall + Prüfzeichen */
 	public const LAENGE = 38;
-	public const ARTEN = ['M' => 'meldestelle', 'E' => 'erechnung', 'A' => 'mailarchiv', 'T' => null, 'X' => null];
+	public const ARTEN = ['M' => 'meldestelle', 'E' => 'erechnung', 'A' => 'mailarchiv', 'N' => 'nis2cockpit', 'U' => 'unterweisung', 'T' => null, 'X' => null];
 
 	/**
 	 * Bringt eine Eingabe in die Normalform (Großschrift, Gruppen mit Bindestrich).
@@ -36,7 +36,7 @@ final class Schluessel {
 		$s = strtoupper($eingabe);
 		$s = (string)preg_replace('/[\s\-]+/u', '', $s);
 		$s = strtr($s, ['O' => '0', 'I' => '1', 'L' => '1']);
-		if (strlen($s) !== self::LAENGE || !preg_match('/^NH[MEATX]1[0-9A-HJKMNP-TV-Z]{34}$/D', $s)) {
+		if (strlen($s) !== self::LAENGE || !preg_match('/^NH[MEANUTX]1[0-9A-HJKMNP-TV-Z]{34}$/D', $s)) {
 			return null;
 		}
 		$k = substr($s, 0, 4);
