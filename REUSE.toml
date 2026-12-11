@@ -3,7 +3,7 @@
 version = 1
 SPDX-PackageName = "mailarchiv"
 SPDX-PackageSupplier = "Nexthosting (Friedl & Friedl GbR) <support@nexthosting.net>"
-SPDX-PackageDownloadLocation = "https://github.com/KONTO-FEHLT/mailarchiv"
+SPDX-PackageDownloadLocation = "https://github.com/nexthostingdotnet/mailarchiv"
 
 [[annotations]]
 path = ["l10n/**", "img/**", "package-lock.json", "package.json", "composer.json", "composer.lock", "vendor-bin/**", ".nvmrc", ".nextcloudignore", "tsconfig.json", "CHANGELOG.md"]

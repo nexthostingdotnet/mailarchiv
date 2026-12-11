@@ -38,11 +38,17 @@ Support: support@nexthosting.net]]></description>
 	<licence>agpl</licence>
 	<author mail="support@nexthosting.net" homepage="https://nexthosting.net">Nexthosting (Friedl &amp; Friedl GbR)</author>
 	<namespace>MailArchiv</namespace>
+	<documentation>
+		<user>https://docs.nexthosting.net/en/nextcloud-apps/mailarchiv/</user>
+	</documentation>
 	<category>organization</category>
 	<category>tools</category>
-	<website>https://nexthosting.net</website>
-	<bugs>https://github.com/KONTO-FEHLT/mailarchiv/issues</bugs>
-	<repository type="git">https://github.com/KONTO-FEHLT/mailarchiv</repository>
+	<website>https://nexthosting.net/en/apps/mail-archive</website>
+	<bugs>https://github.com/nexthostingdotnet/mailarchiv/issues</bugs>
+	<repository type="git">https://github.com/nexthostingdotnet/mailarchiv</repository>
+	<screenshot>https://raw.githubusercontent.com/nexthostingdotnet/mailarchiv/main/screenshots/suche-und-mail.webp</screenshot>
+	<screenshot>https://raw.githubusercontent.com/nexthostingdotnet/mailarchiv/main/screenshots/postfach-anbinden.webp</screenshot>
+	<screenshot>https://raw.githubusercontent.com/nexthostingdotnet/mailarchiv/main/screenshots/aufbewahrung.webp</screenshot>
 	<dependencies>
 		<php min-version="8.2"/>
 		<nextcloud min-version="34" max-version="35"/>
@@ -60,6 +66,7 @@ Support: support@nexthosting.net]]></description>
 		<uninstall>
 			<step>OCA\MailArchiv\Lizenz\Aufraeumen</step>
 			<step>OCA\MailArchiv\Repair\ZugangsdatenEntfernen</step>
+			<step>OCA\MailArchiv\Repair\HintergrundJobsEntfernen</step>
 		</uninstall>
 	</repair-steps>
 	<commands>
