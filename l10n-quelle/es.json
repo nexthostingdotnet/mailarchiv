@@ -79,6 +79,11 @@
 		"%n años",
 		"%n años"
 	],
+	"_Access data is missing for %n mailbox. Nothing is archived from it until you enter the password again or sign in with the provider again._::_Access data is missing for %n mailboxes. Nothing is archived from them until you enter the passwords again or sign in with the provider again._": [
+		"Faltan los datos de acceso de %n buzón. No se archiva nada de él hasta que vuelvas a introducir la contraseña o inicies sesión de nuevo con el proveedor.",
+		"Faltan los datos de acceso de %n buzones. No se archiva nada de ellos hasta que vuelvas a introducir las contraseñas o inicies sesión de nuevo con el proveedor.",
+		"Faltan los datos de acceso de %n buzones. No se archiva nada de ellos hasta que vuelvas a introducir las contraseñas o inicies sesión de nuevo con el proveedor."
+	],
 	"_Legal hold set on %n mail._::_Legal hold set on %n mails._": [
 		"Legal Hold aplicado a %n correo.",
 		"Legal Hold aplicado a %n correos.",
@@ -121,6 +126,7 @@
 	"A second person must confirm this on the legal hold page.": "Una segunda persona debe confirmarlo en la página de Legal Hold.",
 	"A tax auditor gets a link and a password, can search and read the mails in the scope, and nothing else. Every access is logged. Access ends automatically.": "Un inspector fiscal recibe un enlace y una contraseña, puede buscar y leer los correos del ámbito asignado y nada más. Cada acceso queda registrado. El acceso termina automáticamente.",
 	"Access across mailboxes with dual control": "Acceso entre buzones con doble control",
+	"Access data missing": "Faltan los datos de acceso",
 	"Access is granted by a second person and ends automatically. Everything you open is logged.": "El acceso lo concede una segunda persona y termina automáticamente. Todo lo que abras queda registrado.",
 	"Access requested. A second person has to approve it.": "Acceso solicitado. Una segunda persona tiene que aprobarlo.",
 	"Accounting vouchers, e.g. invoices (8 years)": "Justificantes contables, p. ej. facturas (8 años)",

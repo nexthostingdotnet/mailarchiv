@@ -63,6 +63,10 @@
 		"%n år",
 		"%n år"
 	],
+	"_Access data is missing for %n mailbox. Nothing is archived from it until you enter the password again or sign in with the provider again._::_Access data is missing for %n mailboxes. Nothing is archived from them until you enter the passwords again or sign in with the provider again._": [
+		"Adgangsdata mangler for %n postkasse. Der arkiveres intet fra den, før du indtaster adgangskoden igen eller logger ind hos udbyderen igen.",
+		"Adgangsdata mangler for %n postkasser. Der arkiveres intet fra dem, før du indtaster adgangskoderne igen eller logger ind hos udbyderen igen."
+	],
 	"_Legal hold set on %n mail._::_Legal hold set on %n mails._": [
 		"Legal Hold sat på %n mail.",
 		"Legal Hold sat på %n mails."
@@ -100,6 +104,7 @@
 	"A second person must confirm this on the legal hold page.": "En anden person skal bekræfte dette på siden for Legal Hold.",
 	"A tax auditor gets a link and a password, can search and read the mails in the scope, and nothing else. Every access is logged. Access ends automatically.": "En skatterevisor får et link og en adgangskode, kan søge i og læse mails inden for omfanget og intet andet. Enhver adgang logges. Adgangen udløber automatisk.",
 	"Access across mailboxes with dual control": "Adgang på tværs af postkasser med fire-øjne-princip",
+	"Access data missing": "Adgangsdata mangler",
 	"Access is granted by a second person and ends automatically. Everything you open is logged.": "Adgang gives af en anden person og udløber automatisk. Alt, hvad du åbner, logges.",
 	"Access requested. A second person has to approve it.": "Adgang anmodet. En anden person skal godkende den.",
 	"Accounting vouchers, e.g. invoices (8 years)": "Bogføringsbilag, f.eks. fakturaer (8 år)",

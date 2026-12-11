@@ -23,6 +23,21 @@ database stores only a checksum of the shortened network (at most 30 days, for t
 address only. Never sent: content, files, user names, email addresses, user counts. If our server cannot be reached,
 Plus keeps working for 14 days. If Plus ends, all data stays readable and exportable.
 
+## Disabling, upgrading and removing
+
+Archived mails are subject to retention duties, so the app never deletes them on its own.
+
+- **Disabling the app, or Nextcloud disabling it during an upgrade,** keeps everything: archived mails, the log and the
+  stored access data (mailbox passwords, tokens from the sign-in with Microsoft or Google, client secrets and service
+  account keys of the connections). The access data stays encrypted with the `secret` from config.php. When the app is
+  enabled again, retrieval continues where it stopped.
+- **Removing the access data** is a separate step:
+  `occ mailarchiv:zugangsdaten-entfernen --ja-wirklich`. Archived mails stay. Afterwards nothing is retrieved until the
+  passwords are entered again and the sign-ins are repeated; the mailbox page (Administration settings → Mail Archive)
+  marks these mailboxes with "Access data missing", and administrators get a notification at the next retrieval.
+- **Deleting the whole archive** irreversibly (refused while a legal hold is active):
+  `occ mailarchiv:alles-loeschen --ja-wirklich`.
+
 ## Development
 
 ```

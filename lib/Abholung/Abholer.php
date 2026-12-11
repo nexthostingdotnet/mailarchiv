@@ -22,7 +22,9 @@ use Psr\Log\LoggerInterface;
 /**
  * Holt ein Postfach ab: alle Ordner (außer ausgeschlossenen), je Ordner ab der letzten UID, in Paketen zu 25 Mails.
  * Nach jeder Mail wird der Stand (letzte UID) geschrieben, so kann jeder Lauf mitten im Ordner enden und fortsetzen.
- * UIDVALIDITY geändert: Ordner neu durchgehen, schon bekannte Mails (Vorab-Schlüssel) werden nicht neu geladen.
+ * Jede neue UID wird geladen; ob die Mail schon archiviert ist, entscheidet allein ihre Prüfsumme (SHA-256).
+ * UIDVALIDITY geändert: Ordner neu durchgehen; eine Mail, deren altes Vorkommen im Ordner denselben Vorab-Schlüssel hat,
+ * wird nicht neu geladen – je altem Vorkommen höchstens einmal.
  * Auf dem Server wird nichts verändert – außer beim Journal-Postfach mit Lösch-Option, und nur für Mails, deren Datei
  * archiviert und nachgeprüft ist.
  * Ins Nextcloud-Log kommen nur Postfach-ID, Ordner-Hash, Fehlercode – keine Adressen, Betreffs, Inhalte, Geheimnisse.
@@ -123,10 +125,15 @@ class Abholer {
 		$stand = $v->oeffnen($pfad);
 		$letzte = $ordner['letzte_uid'];
 		if ($ordner['uidvalidity'] !== null && $ordner['uidvalidity'] !== $stand['uidvalidity']) {
-			// Server hat die UIDs neu vergeben: von vorn, bekannte Mails über den Vorab-Schlüssel erkennen
+			// Server hat die UIDs neu vergeben: alte Vorkommen beiseitelegen und von vorn beginnen. Der neue Stand wird
+			// sofort geschrieben, damit ein abgebrochener Lauf nicht noch einmal „wechselt“.
 			$letzte = 0;
+			$this->archivierer->vorkommenAltern($ordner['id']);
+			$this->postfaecher->ordnerStand($ordner['id'], $stand['uidvalidity'], 0);
 			$this->protokoll->schreiben('uidvalidity', $akteur, null, ['postfach' => $postfach['id'], 'ordner' => substr(hash('sha256', $pfad), 0, 12)]);
 		}
+		// Die Vorab-Abkürzung gilt nur, solange alte Vorkommen auf ihren Neudurchlauf warten (Sicherheit-6 Nr. 127)
+		$neudurchlauf = $this->archivierer->hatAlteVorkommen($ordner['id']);
 		if ($stand['exists'] === 0) {
 			$this->postfaecher->ordnerStand($ordner['id'], $stand['uidvalidity'], $letzte);
 			return $r;
@@ -156,9 +163,10 @@ class Abholer {
 					continue;
 				}
 				$vorab = Archivierer::vorabSchluessel($k['msgid'], $k['eingang'], $k['groesse']);
-				if ($vorab !== null && $this->archivierer->mailNachVorab($postfach['id'], $vorab) !== null) {
-					$bekannt = $this->archivierer->mailNachVorab($postfach['id'], $vorab);
-					$this->archivierer->vorkommen($bekannt, $postfach['id'], $ordner['id'], $uid, $vorab, 'ein');
+				// Jede neue UID wird geladen, die Prüfsumme entscheidet. Message-ID, Eingang und Größe bestimmt der Absender
+				// mit; über sie allein könnte er eine zweite Mail mit anderem Inhalt am Archiv vorbeischleusen (Nr. 127).
+				// Ausnahme: Neudurchlauf nach UIDVALIDITY-Wechsel, je altem Vorkommen höchstens einmal.
+				if ($neudurchlauf && $vorab !== null && $this->archivierer->altesVorkommenUebernehmen($postfach['id'], $ordner['id'], $vorab, $uid)) {
 					$r['bekannt']++;
 					$letzte = $uid;
 					$this->postfaecher->ordnerStand($ordner['id'], $stand['uidvalidity'], $letzte);

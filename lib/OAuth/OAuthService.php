@@ -139,6 +139,10 @@ class OAuthService {
 		$auth = Zeile::str($p, 'auth_art');
 		$v = $this->verbindung(Zeile::int($p, 'oauth_id')) ?? throw new OAuthFehler('verbindung_fehlt');
 		$jetzt = $this->zeit->getTime();
+		// Geheimnis der Verbindung entfernt (occ mailarchiv:zugangsdaten-entfernen): klar melden statt beim Anbieter scheitern
+		if (($auth === 'ms_app' && Zeile::str($v, 'client_geheimnis') === '') || ($auth === 'google_dienst' && Zeile::str($v, 'dienstkonto') === '')) {
+			throw new OAuthFehler('zugang_fehlt');
+		}
 		if ($auth === 'ms_app') {
 			$cache = $this->geheimnis->entschluesseln(Zeile::strOderNull($v, 'token'));
 			$a = $cache['access'] ?? null;

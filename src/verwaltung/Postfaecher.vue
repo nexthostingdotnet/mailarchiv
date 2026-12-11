@@ -24,6 +24,10 @@
 			{{ oauthMeldung.text }}
 		</NcNoteCard>
 
+		<NcNoteCard v-if="ohneZugang.length" type="error">
+			{{ n('mailarchiv', 'Access data is missing for %n mailbox. Nothing is archived from it until you enter the password again or sign in with the provider again.', 'Access data is missing for %n mailboxes. Nothing is archived from them until you enter the passwords again or sign in with the provider again.', ohneZugang.length) }}
+		</NcNoteCard>
+
 		<table v-if="stand.postfaecher.length" class="postfaecher__tabelle">
 			<thead>
 				<tr>
@@ -51,6 +55,9 @@
 						<div class="postfaecher__klein">
 							{{ p.adresse }}
 						</div>
+						<div v-if="p.zugang_fehlt" class="postfaecher__fehler">
+							{{ t('mailarchiv', 'Access data missing') }}
+						</div>
 						<div v-if="p.zustand === 'fehler' && p.fehler_text" class="postfaecher__fehler">
 							{{ p.fehler_text }}
 						</div>
@@ -68,9 +75,9 @@
 							<NcActionButton v-if="p.art === 'imap' && p.zustand !== 'stillgelegt'" close-after-click @click="abholen(p)">
 								{{ t('mailarchiv', 'Retrieve now') }}
 							</NcActionButton>
-							<NcActionLink v-if="p.auth_art === 'ms_nutzer' || p.auth_art === 'google_nutzer'" :href="anmeldeUrl(p.id)">
+							<NcActionButton v-if="p.auth_art === 'ms_nutzer' || p.auth_art === 'google_nutzer'" close-after-click @click="anmelden(p.id)">
 								{{ t('mailarchiv', 'Sign in with provider') }}
-							</NcActionLink>
+							</NcActionButton>
 							<NcActionButton v-if="p.zustand === 'aktiv' || p.zustand === 'fehler'" close-after-click @click="zustand(p, 'pausiert')">
 								{{ t('mailarchiv', 'Pause') }}
 							</NcActionButton>
@@ -220,7 +227,6 @@ import { loadState } from '@nextcloud/initial-state'
 import { n, t } from '@nextcloud/l10n'
 import { computed, onMounted, reactive, ref } from 'vue'
 import NcActionButton from '@nextcloud/vue/components/NcActionButton'
-import NcActionLink from '@nextcloud/vue/components/NcActionLink'
 import NcActions from '@nextcloud/vue/components/NcActions'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
@@ -230,7 +236,7 @@ import NcTextField from '@nextcloud/vue/components/NcTextField'
 import IconPlus from 'vue-material-design-icons/Plus.vue'
 import PostfachDialog from './PostfachDialog.vue'
 import ZustandMarke from './ZustandMarke.vue'
-import { api, appUrl } from '../api.ts'
+import { api, oauthStart } from '../api.ts'
 import { fehlerText, zahl } from '../texte.ts'
 
 const props = defineProps<{
@@ -273,6 +279,9 @@ const oauthMeldung = computed(() => {
 	return null
 })
 
+// Sicherheit-6 Nr. 126: Zugangsdaten bleiben beim Deaktivieren; fehlen sie (occ mailarchiv:zugangsdaten-entfernen), deutlich zeigen
+const ohneZugang = computed(() => props.stand.postfaecher.filter(p => p.zugang_fehlt && p.zustand !== 'stillgelegt'))
+
 const kontingentText = computed(() => {
 	const k = props.stand.kontingent
 	return k.erlaubt === null
@@ -302,8 +311,13 @@ function bearbeiten(p: Postfach): void {
 	dialog.value = { postfach: p }
 }
 
-function anmeldeUrl(id: number): string {
-	return appUrl('/oauth/' + id + '/start')
+/** Anmeldung beim Anbieter: Start per POST mit Requesttoken, dann zur Anmeldeseite des Anbieters (Sicherheit-6 Nr. 153). */
+async function anmelden(id: number): Promise<void> {
+	try {
+		window.location.assign(await oauthStart(id))
+	} catch {
+		showError(t('mailarchiv', 'The sign-in with the provider failed. Please try again.'))
+	}
 }
 
 async function abholen(p: Postfach): Promise<void> {

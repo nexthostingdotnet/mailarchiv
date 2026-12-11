@@ -38,7 +38,8 @@ class Status extends Command {
 		$output->writeln(sprintf('Postfächer: %d von %s genutzt (Plus: %s)', $k['genutzt'], $k['erlaubt'] === null ? 'unbegrenzt' : (string)$k['erlaubt'], $k['plus'] ? 'an' : 'aus'));
 		foreach ($this->postfaecher->alleRoh() as $p) {
 			$output->writeln(sprintf('  #%d %-30s %-8s %-16s %d Mails%s', Zeile::int($p, 'id'), mb_substr(Zeile::str($p, 'name'), 0, 30), Zeile::str($p, 'art'),
-				Zeile::str($p, 'zustand'), Zeile::int($p, 'mails'), Zeile::strOderNull($p, 'fehler_text') === null ? '' : '  Fehler: ' . Zeile::str($p, 'fehler_text')));
+				Zeile::str($p, 'zustand'), Zeile::int($p, 'mails'), (Zeile::strOderNull($p, 'fehler_text') === null ? '' : '  Fehler: ' . Zeile::str($p, 'fehler_text'))
+				. ($this->postfaecher->zugangFehlt($p) ? '  ZUGANGSDATEN FEHLEN' : '')));
 		}
 		[$seq, $kopf] = $this->protokoll->kopf();
 		$output->writeln('Protokoll: ' . $seq . ' Einträge, Kopf ' . $kopf);

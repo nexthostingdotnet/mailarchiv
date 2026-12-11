@@ -109,6 +109,12 @@ OC.L10N.register(
             "%n lat",
             "%n roku"
         ],
+        "_Access data is missing for %n mailbox. Nothing is archived from it until you enter the password again or sign in with the provider again._::_Access data is missing for %n mailboxes. Nothing is archived from them until you enter the passwords again or sign in with the provider again._": [
+            "Brakuje danych dostępu dla %n skrzynki. Nic z niej nie jest archiwizowane, dopóki nie wprowadzisz ponownie hasła lub nie zalogujesz się ponownie u dostawcy.",
+            "Brakuje danych dostępu dla %n skrzynek. Nic z nich nie jest archiwizowane, dopóki nie wprowadzisz ponownie haseł lub nie zalogujesz się ponownie u dostawcy.",
+            "Brakuje danych dostępu dla %n skrzynek. Nic z nich nie jest archiwizowane, dopóki nie wprowadzisz ponownie haseł lub nie zalogujesz się ponownie u dostawcy.",
+            "Brakuje danych dostępu dla %n skrzynki. Nic z nich nie jest archiwizowane, dopóki nie wprowadzisz ponownie haseł lub nie zalogujesz się ponownie u dostawcy."
+        ],
         "_Legal hold set on %n mail._::_Legal hold set on %n mails._": [
             "Nałożono Legal Hold na %n wiadomość.",
             "Nałożono Legal Hold na %n wiadomości.",
@@ -174,6 +180,7 @@ OC.L10N.register(
         "A second person must confirm this on the legal hold page.": "Druga osoba musi to potwierdzić na stronie Legal Hold.",
         "A tax auditor gets a link and a password, can search and read the mails in the scope, and nothing else. Every access is logged. Access ends automatically.": "Kontroler podatkowy otrzymuje link i hasło, może przeszukiwać i czytać wiadomości z zakresu dostępu, a nic poza tym. Każdy dostęp jest rejestrowany. Dostęp wygasa automatycznie.",
         "Access across mailboxes with dual control": "Dostęp między skrzynkami z zasadą dwóch osób",
+        "Access data missing": "Brak danych dostępu",
         "Access is granted by a second person and ends automatically. Everything you open is logged.": "Dostęp przyznaje druga osoba i wygasa on automatycznie. Wszystko, co otworzysz, jest rejestrowane.",
         "Access requested. A second person has to approve it.": "Wysłano wniosek o dostęp. Musi go zatwierdzić druga osoba.",
         "Accounting vouchers, e.g. invoices (8 years)": "Dowody księgowe, np. faktury (8 lat)",

@@ -73,6 +73,10 @@ OC.L10N.register(
             "%n jaar",
             "%n jaar"
         ],
+        "_Access data is missing for %n mailbox. Nothing is archived from it until you enter the password again or sign in with the provider again._::_Access data is missing for %n mailboxes. Nothing is archived from them until you enter the passwords again or sign in with the provider again._": [
+            "Voor %n mailbox ontbreken de toegangsgegevens. Hieruit wordt niets gearchiveerd totdat je het wachtwoord opnieuw invoert of opnieuw inlogt bij de provider.",
+            "Voor %n mailboxen ontbreken de toegangsgegevens. Hieruit wordt niets gearchiveerd totdat je de wachtwoorden opnieuw invoert of opnieuw inlogt bij de provider."
+        ],
         "_Legal hold set on %n mail._::_Legal hold set on %n mails._": [
             "Legal Hold ingesteld op %n e-mail.",
             "Legal Hold ingesteld op %n e-mails."
@@ -126,6 +130,7 @@ OC.L10N.register(
         "A second person must confirm this on the legal hold page.": "Een tweede persoon moet dit bevestigen op de pagina Legal Hold.",
         "A tax auditor gets a link and a password, can search and read the mails in the scope, and nothing else. Every access is logged. Access ends automatically.": "Een belastingcontroleur krijgt een link en een wachtwoord, kan de e-mails binnen het bereik doorzoeken en lezen, en niets anders. Elke toegang wordt gelogd. De toegang eindigt automatisch.",
         "Access across mailboxes with dual control": "Toegang over postvakken heen met dubbele controle (vierogenprincipe)",
+        "Access data missing": "Toegangsgegevens ontbreken",
         "Access is granted by a second person and ends automatically. Everything you open is logged.": "Toegang wordt verleend door een tweede persoon en eindigt automatisch. Alles wat je opent, wordt gelogd.",
         "Access requested. A second person has to approve it.": "Toegang aangevraagd. Een tweede persoon moet deze goedkeuren.",
         "Accounting vouchers, e.g. invoices (8 years)": "Boekingsstukken, bijv. facturen (8 jaar)",

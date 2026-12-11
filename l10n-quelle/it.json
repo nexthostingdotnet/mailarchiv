@@ -79,6 +79,11 @@
 		"%n anni",
 		"%n anni"
 	],
+	"_Access data is missing for %n mailbox. Nothing is archived from it until you enter the password again or sign in with the provider again._::_Access data is missing for %n mailboxes. Nothing is archived from them until you enter the passwords again or sign in with the provider again._": [
+		"Mancano i dati di accesso per %n casella. Da essa non viene archiviato nulla finché non inserisci di nuovo la password o non accedi di nuovo con il provider.",
+		"Mancano i dati di accesso per %n caselle. Da queste non viene archiviato nulla finché non inserisci di nuovo le password o non accedi di nuovo con il provider.",
+		"Mancano i dati di accesso per %n caselle. Da queste non viene archiviato nulla finché non inserisci di nuovo le password o non accedi di nuovo con il provider."
+	],
 	"_Legal hold set on %n mail._::_Legal hold set on %n mails._": [
 		"Legal Hold impostato su %n e-mail.",
 		"Legal Hold impostato su %n e-mail.",
@@ -121,6 +126,7 @@
 	"A second person must confirm this on the legal hold page.": "Una seconda persona deve confermarlo nella pagina del Legal Hold.",
 	"A tax auditor gets a link and a password, can search and read the mails in the scope, and nothing else. Every access is logged. Access ends automatically.": "Il revisore fiscale riceve un link e una password, può cercare e leggere le e-mail dell'ambito indicato e nient'altro. Ogni accesso viene registrato. L'accesso termina automaticamente.",
 	"Access across mailboxes with dual control": "Accesso tra più caselle con principio del doppio controllo",
+	"Access data missing": "Dati di accesso mancanti",
 	"Access is granted by a second person and ends automatically. Everything you open is logged.": "L'accesso viene concesso da una seconda persona e termina automaticamente. Tutto ciò che apri viene registrato.",
 	"Access requested. A second person has to approve it.": "Accesso richiesto. Una seconda persona deve approvarlo.",
 	"Accounting vouchers, e.g. invoices (8 years)": "Documenti contabili, ad es. fatture (8 anni)",

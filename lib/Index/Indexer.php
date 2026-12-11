@@ -143,24 +143,42 @@ class Indexer {
 	/**
 	 * Index einer Mail aus ihrer Datei neu aufbauen, ohne Versuchszähler (vor dem Löschen, solange ein Hold nach Suchwort,
 	 * Adresse oder Zeitraum läuft; Sicherheit-5 Nr. 110). Was in Wörtern, Adressen oder Datum der Datenbank geändert
-	 * wurde, damit die Mail aus dem Hold fällt, ist danach weg. Der Aufrufer hat den Speicherort schon gegen die
-	 * Prüfsumme geprüft. false bei jedem Fehler.
+	 * wurde, damit die Mail aus dem Hold fällt, ist danach weg (Datum und Betreff seit Sicherheit-6 Nr. 136 immer).
+	 * Der Aufrufer hat den Speicherort schon gegen die Prüfsumme geprüft.
+	 *
+	 * @return ?string null = neu aufgebaut, sonst Grund gegen das Löschen: index_nachpruefung (Fehler) oder
+	 *                 tabelle_abweichung (Datum oder Betreff der Zeile passten nicht zur Datei; jetzt wiederhergestellt)
 	 */
-	public function ausDatei(int $id): bool {
+	public function ausDatei(int $id): ?string {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')->from('ma_mail')->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)));
 		$m = Zeile::eine($qb->executeQuery());
 		if ($m === null || Zeile::intOderNull($m, 'geloescht_am') !== null) {
-			return false;
+			return 'index_nachpruefung';
 		}
 		try {
+			$inhalt = $this->laden($m);
+			// Nur Zeilen, die der Index schon einmal geschrieben hat, sind vergleichbar (beim Archivieren stehen bei
+			// Journal-Mails noch die Kopfdaten des äußeren Berichts darin)
+			$abweichung = in_array(Zeile::int($m, 'index_stand'), [1, 2], true) && self::kopfAbweichung($m, $inhalt);
 			// Anhänge wie zuletzt indexiert (auch ohne Plus), sonst fielen Anhangwörter aus einem laufenden Hold
-			$this->schreiben($id, $m, $this->laden($m), Zeile::int($m, 'index_stand') === 2 || $this->lizenz->hat('anhang_volltext'));
-			return true;
+			$this->schreiben($id, $m, $inhalt, Zeile::int($m, 'index_stand') === 2 || $this->lizenz->hat('anhang_volltext'));
+			return $abweichung ? 'tabelle_abweichung' : null;
 		} catch (\Throwable $e) {
 			$this->log->warning('mailarchiv: Index-Nachprüfung vor dem Löschen fehlgeschlagen', ['app' => 'mailarchiv', 'mail' => $id, 'klasse' => get_class($e)]);
-			return false;
+			return 'index_nachpruefung';
 		}
+	}
+
+	/**
+	 * Rein: Weichen Datum (nur wenn die Datei einen lesbaren Date-Kopf hat) oder Betreff der Zeile von der Datei ab? Daran
+	 * hängen Holds nach Zeitraum und die Betreff-Suche; eine Abweichung deutet auf eine Änderung in der Datenbank.
+	 *
+	 * @param array<string, mixed> $m Zeile aus ma_mail
+	 */
+	public static function kopfAbweichung(array $m, MailInhalt $inhalt): bool {
+		$k = self::kopfAusDatei($m, $inhalt);
+		return Zeile::str($m, 'betreff') !== $k['betreff'] || ($inhalt->datum !== null && Zeile::int($m, 'datum') !== $inhalt->datum);
 	}
 
 	/** Ohne Grundindex: Stand 9 (sichtbar in der Übersicht, nie per Frist gelöscht). Mit Grundindex: Anhänge auslassen. */
@@ -255,15 +273,12 @@ class Indexer {
 				->set('anhaenge', $qb->createNamedParameter(count($inhalt->anhaenge), IQueryBuilder::PARAM_INT))
 				->set('index_stand', $qb->createNamedParameter($anhangFertig ? 2 : 1, IQueryBuilder::PARAM_INT))
 				->set('index_versuche', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT));
-			if ($inhalt->journal || Zeile::str($m, 'betreff') === '') {
-				$qb->set('betreff', $qb->createNamedParameter(mb_substr($inhalt->betreff, 0, 500)))
-					->set('absender', $qb->createNamedParameter($inhalt->von === null ? null : mb_substr($inhalt->von['adresse'], 0, 255)))
-					->set('absender_name', $qb->createNamedParameter($inhalt->von === null ? null : mb_substr($inhalt->von['name'], 0, 255)))
-					->set('empfaenger_kurz', $qb->createNamedParameter($inhalt->empfaengerKurz()));
-				if ($inhalt->datum !== null) {
-					$qb->set('datum', $qb->createNamedParameter($inhalt->datum, IQueryBuilder::PARAM_INT));
-				}
-			}
+			$k = self::kopfAusDatei($m, $inhalt);
+			$qb->set('betreff', $qb->createNamedParameter($k['betreff']))
+				->set('absender', $qb->createNamedParameter($k['absender']))
+				->set('absender_name', $qb->createNamedParameter($k['absender_name']))
+				->set('empfaenger_kurz', $qb->createNamedParameter($k['empfaenger_kurz']))
+				->set('datum', $qb->createNamedParameter($k['datum'], IQueryBuilder::PARAM_INT));
 			$qb->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))->executeStatement();
 			$this->db->commit();
 		} catch (\Throwable $e) {
@@ -273,6 +288,26 @@ class Indexer {
 		if (Zeile::int($m, 'index_stand') === 0) {
 			$this->halt->neueMail($id);
 		}
+	}
+
+	/**
+	 * Rein: Datum, Betreff, Absender und Empfänger der Zeile, immer aus der archivierten Datei (Sicherheit-6 Nr. 136).
+	 * Holds nach Zeitraum (und die Betreff-Suche) prüfen diese Spalten. Wer sie in der Datenbank ändert, holt eine Mail
+	 * sonst aus dem Hold: Vor jedem Löschen bei laufendem Hold nach Suchwort, Adresse oder Zeitraum baut ausDatei() den
+	 * Index neu auf und stellt damit auch diese Spalten wieder her. Ohne lesbaren Date-Kopf gilt wie beim Archivieren der
+	 * Server-Eingang bzw. die Archivierungszeit; beide prüft das Löschen vorher gegen die signierten Einträge.
+	 *
+	 * @param array<string, mixed> $m Zeile aus ma_mail
+	 * @return array{betreff: string, absender: ?string, absender_name: ?string, empfaenger_kurz: string, datum: int}
+	 */
+	public static function kopfAusDatei(array $m, MailInhalt $inhalt): array {
+		return [
+			'betreff' => mb_substr($inhalt->betreff, 0, 500),
+			'absender' => $inhalt->von === null ? null : mb_substr($inhalt->von['adresse'], 0, 255),
+			'absender_name' => $inhalt->von === null ? null : mb_substr($inhalt->von['name'], 0, 255),
+			'empfaenger_kurz' => $inhalt->empfaengerKurz(),
+			'datum' => $inhalt->datum ?? Zeile::intOderNull($m, 'eingang') ?? Zeile::int($m, 'archiviert_am'),
+		];
 	}
 
 	/**

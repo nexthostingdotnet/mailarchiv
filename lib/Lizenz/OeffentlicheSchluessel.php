@@ -13,12 +13,10 @@ use OCP\IConfig;
 /**
  * Öffentliche Ed25519-Schlüssel des Lizenzservers (kid => base64, 32 Byte).
  *
- * 2026a = aktiv (privater Teil nur auf dem Lizenzserver), 2026b = Reserve (privater Teil offline bei Erik).
+ * 2026a = aktiv (privater Teil nur auf dem Lizenzserver), 2026b = Reserve (privater Teil offline, nie auf einem Server).
  *
- * Live-Schlüssel seit 10.12.2026: 2026a auf apps01 (lizenz.nexthosting.net) erzeugt, 2026b offline in der WSL; beide
- * privat nur mit age verschlüsselt gesichert (docs/BETRIEB.md 4). Die Entwicklungsschlüssel aus /srv/nc-dev/lizenz-schluessel/
- * gelten hier nicht mehr – lokale Tests nutzen test_pubkeys. ops/release.sh baut kein Release, solange ENTWICKLUNG true
- * ist oder ein Wert null ist.
+ * Beide privaten Teile sind nur verschlüsselt gesichert. Lokale Tests nutzen test_pubkeys. Das Release-Skript baut kein
+ * Release, solange ENTWICKLUNG true ist oder ein Wert null ist.
  *
  * Test-Überschreibung nur über config.php ('nh_lizenz' => ['test_pubkeys' => ['dev' => '<base64>']]) und nur,
  * wenn Paket::testmodus() an ist. Test-Schlüssel dürfen keine eingebaute kid überschreiben.
@@ -31,7 +29,7 @@ class OeffentlicheSchluessel {
 
 	/** @var array<string, string|null> */
 	public const EINGEBAUT = [
-		'2026a' => '6e88tIQ9T0ue/Dslu9d6Vwq+DKeM7HB8JvESGTyFnKE=', // aktiv, apps01
+		'2026a' => '6e88tIQ9T0ue/Dslu9d6Vwq+DKeM7HB8JvESGTyFnKE=', // aktiv
 		'2026b' => 'HsLxordLWXclG2X6PIZRY9Q5eDnGMjbRQCWhzN7V9wY=', // Reserve, offline
 	];
 

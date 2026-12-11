@@ -259,8 +259,13 @@ class LoeschService {
 		if ($g !== null) {
 			return $g;
 		}
-		if ($this->halt->indexHoldAktiv() && !$this->indexer->ausDatei($id)) {
-			return 'index_nachpruefung';
+		if ($this->halt->indexHoldAktiv()) {
+			// Index, Adressen, Datum und Betreff aus der Datei neu (Sicherheit-6 Nr. 136); wich die Zeile ab: nicht löschen,
+			// melden. Die Zeile ist danach wiederhergestellt, der Hold prüft beim nächsten Mal gegen die echten Werte.
+			$g = $this->indexer->ausDatei($id);
+			if ($g !== null) {
+				return $g;
+			}
 		}
 		if ($this->halt->geschuetzt($id)) {
 			return 'halt';

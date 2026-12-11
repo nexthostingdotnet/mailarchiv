@@ -29,6 +29,18 @@ namespace Doctrine\DBAL {
 	}
 }
 
+namespace Doctrine\DBAL\Query\Expression {
+	// Für Attrappen von OCP\DB\QueryBuilder\IExpressionBuilder (Konstanten EQ … GTE)
+	final class ExpressionBuilder {
+		public const EQ = '=';
+		public const NEQ = '<>';
+		public const LT = '<';
+		public const LTE = '<=';
+		public const GT = '>';
+		public const GTE = '>=';
+	}
+}
+
 namespace Doctrine\DBAL\Types {
 	final class Types {
 		public const BOOLEAN = 'boolean';

@@ -61,7 +61,7 @@
 		"_%n mailbox connected._::_%n mailboxes connected._": {
 			"plural": true,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:392"
+				"src/verwaltung/Postfaecher.vue:406"
 			]
 		},
 		"_%n minute_::_%n minutes_": {
@@ -79,25 +79,31 @@
 		"_%n new mail archived so far, the rest follows in the background._::_%n new mails archived so far, the rest follows in the background._": {
 			"plural": true,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:314"
+				"src/verwaltung/Postfaecher.vue:328"
 			]
 		},
 		"_%n new mail archived._::_%n new mails archived._": {
 			"plural": true,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:313"
+				"src/verwaltung/Postfaecher.vue:327"
 			]
 		},
 		"_%n skipped_::_%n skipped_": {
 			"plural": true,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:61"
+				"src/verwaltung/Postfaecher.vue:68"
 			]
 		},
 		"_%n year_::_%n years_": {
 			"plural": true,
 			"fundstellen": [
 				"src/verwaltung/Aufbewahrung.vue:259"
+			]
+		},
+		"_Access data is missing for %n mailbox. Nothing is archived from it until you enter the password again or sign in with the provider again._::_Access data is missing for %n mailboxes. Nothing is archived from them until you enter the passwords again or sign in with the provider again._": {
+			"plural": true,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:28"
 			]
 		},
 		"_Legal hold set on %n mail._::_Legal hold set on %n mails._": {
@@ -166,7 +172,7 @@
 		"{genutzt} mailboxes archived.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:279"
+				"src/verwaltung/Postfaecher.vue:288"
 			]
 		},
 		"{genutzt} of {erlaubt}": {
@@ -178,13 +184,13 @@
 		"{genutzt} of {erlaubt} mailboxes of your plan in use.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:280"
+				"src/verwaltung/Postfaecher.vue:289"
 			]
 		},
 		"{ok} connected, {fehler} failed (first error in line {zeile}: {code}).": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:390"
+				"src/verwaltung/Postfaecher.vue:404"
 			]
 		},
 		"{person} requested lifting: {grund}": {
@@ -235,6 +241,12 @@
 				"lib/Plus/Funktionen.php:40"
 			]
 		},
+		"Access data missing": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:59"
+			]
+		},
 		"Access is granted by a second person and ends automatically. Everything you open is logged.": {
 			"plural": false,
 			"fundstellen": [
@@ -256,13 +268,13 @@
 		"Actions": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:43"
+				"src/verwaltung/Postfaecher.vue:47"
 			]
 		},
 		"Actions for {name}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:64"
+				"src/verwaltung/Postfaecher.vue:71"
 			]
 		},
 		"active": {
@@ -274,7 +286,7 @@
 		"Add connection": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:105"
+				"src/verwaltung/Postfaecher.vue:112"
 			]
 		},
 		"Add rule": {
@@ -292,13 +304,13 @@
 		"Addresses": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:135"
+				"src/verwaltung/Postfaecher.vue:142"
 			]
 		},
 		"Addresses saved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:376"
+				"src/verwaltung/Postfaecher.vue:390"
 			]
 		},
 		"Administration": {
@@ -517,13 +529,13 @@
 				"src/App.vue:443",
 				"src/App.vue:472",
 				"src/verwaltung/PostfachDialog.vue:273",
-				"src/verwaltung/Postfaecher.vue:201"
+				"src/verwaltung/Postfaecher.vue:208"
 			]
 		},
 		"cancelled": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:293"
+				"src/verwaltung/Postfaecher.vue:302"
 			]
 		},
 		"Cc": {
@@ -577,13 +589,13 @@
 		"Client ID": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:116"
+				"src/verwaltung/Postfaecher.vue:123"
 			]
 		},
 		"Client secret": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:117"
+				"src/verwaltung/Postfaecher.vue:124"
 			]
 		},
 		"Close": {
@@ -607,7 +619,7 @@
 		"Connect all": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:172"
+				"src/verwaltung/Postfaecher.vue:179"
 			]
 		},
 		"Connect mailbox": {
@@ -620,20 +632,20 @@
 		"Connect many mailboxes at once": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:148"
+				"src/verwaltung/Postfaecher.vue:155"
 			]
 		},
 		"Connection": {
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/PostfachDialog.vue:37",
-				"src/verwaltung/Postfaecher.vue:165"
+				"src/verwaltung/Postfaecher.vue:172"
 			]
 		},
 		"Connection saved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:341"
+				"src/verwaltung/Postfaecher.vue:355"
 			]
 		},
 		"Could not be indexed": {
@@ -810,7 +822,7 @@
 		"done": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:291"
+				"src/verwaltung/Postfaecher.vue:300"
 			]
 		},
 		"Done, hide": {
@@ -828,7 +840,7 @@
 		"Edit": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:66"
+				"src/verwaltung/Postfaecher.vue:73"
 			]
 		},
 		"Edit mailbox": {
@@ -941,7 +953,7 @@
 		"failed": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:292"
+				"src/verwaltung/Postfaecher.vue:301"
 			]
 		},
 		"Fewer filters": {
@@ -1017,7 +1029,7 @@
 		"Google service account (no passwords)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:161"
+				"src/verwaltung/Postfaecher.vue:168"
 			]
 		},
 		"Google service account (Plus)": {
@@ -1072,31 +1084,31 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/PostfachDialog.vue:45",
-				"src/verwaltung/Postfaecher.vue:155"
+				"src/verwaltung/Postfaecher.vue:162"
 			]
 		},
 		"Import .eml, .mbox or .zip files from your own files into a mailbox of the archive. The import runs in the background and can be resumed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:181"
+				"src/verwaltung/Postfaecher.vue:188"
 			]
 		},
 		"Import list": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:150"
+				"src/verwaltung/Postfaecher.vue:157"
 			]
 		},
 		"Import old mails": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:179"
+				"src/verwaltung/Postfaecher.vue:186"
 			]
 		},
 		"Import only": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:284"
+				"src/verwaltung/Postfaecher.vue:293"
 			]
 		},
 		"Imported from a file. Sender and date come from the file and were not confirmed by a mail server.": {
@@ -1132,7 +1144,7 @@
 		"Into mailbox": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:185"
+				"src/verwaltung/Postfaecher.vue:192"
 			]
 		},
 		"It may have expired or been blocked. Please ask the company that gave you the link.": {
@@ -1144,7 +1156,7 @@
 		"Journal": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:284"
+				"src/verwaltung/Postfaecher.vue:293"
 			]
 		},
 		"Journal mailbox (all company mail)": {
@@ -1162,7 +1174,7 @@
 		"Journal: addresses per person": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:130"
+				"src/verwaltung/Postfaecher.vue:137"
 			]
 		},
 		"journaling": {
@@ -1284,7 +1296,7 @@
 		"List": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:170"
+				"src/verwaltung/Postfaecher.vue:177"
 			]
 		},
 		"Load more": {
@@ -1318,7 +1330,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/PostfachDialog.vue:27",
-				"src/verwaltung/Postfaecher.vue:157"
+				"src/verwaltung/Postfaecher.vue:164"
 			]
 		},
 		"Mail #{mail} by {von}: {grund}": {
@@ -1431,7 +1443,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/components/MailAnsicht.vue:38",
-				"src/verwaltung/Postfaecher.vue:31",
+				"src/verwaltung/Postfaecher.vue:35",
 				"src/verwaltung/Uebersicht.vue:54"
 			]
 		},
@@ -1466,7 +1478,7 @@
 			"fundstellen": [
 				"src/verwaltung/Aufbewahrung.vue:29",
 				"src/verwaltung/Integritaet.vue:50",
-				"src/verwaltung/Postfaecher.vue:40",
+				"src/verwaltung/Postfaecher.vue:44",
 				"src/verwaltung/Uebersicht.vue:60"
 			]
 		},
@@ -1521,7 +1533,7 @@
 		"Microsoft 365 and Google connections": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:90"
+				"src/verwaltung/Postfaecher.vue:97"
 			]
 		},
 		"Microsoft 365 app access": {
@@ -1533,7 +1545,7 @@
 		"Microsoft 365 app access (no passwords)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:160"
+				"src/verwaltung/Postfaecher.vue:167"
 			]
 		},
 		"Microsoft 365 sign-in per mailbox": {
@@ -1570,7 +1582,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/Aufbewahrung.vue:55",
-				"src/verwaltung/Postfaecher.vue:114"
+				"src/verwaltung/Postfaecher.vue:121"
 			]
 		},
 		"Name of the search": {
@@ -1721,13 +1733,13 @@
 		"One line per address: Nextcloud user;email address. Journal mails are shown to the person whose address appears in them.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:132"
+				"src/verwaltung/Postfaecher.vue:139"
 			]
 		},
 		"One line per mailbox: address;Nextcloud user;password (password only for password login). Server and login type come from the fields below.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:152"
+				"src/verwaltung/Postfaecher.vue:159"
 			]
 		},
 		"One of the two people has to be an administrator.": {
@@ -1746,7 +1758,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/PostfachDialog.vue:112",
-				"src/verwaltung/Postfaecher.vue:139"
+				"src/verwaltung/Postfaecher.vue:146"
 			]
 		},
 		"Only for imports (Plus)": {
@@ -1810,7 +1822,7 @@
 				"src/PrueferApp.vue:18",
 				"src/verwaltung/PostfachDialog.vue:29",
 				"src/verwaltung/PostfachDialog.vue:63",
-				"src/verwaltung/Postfaecher.vue:159",
+				"src/verwaltung/Postfaecher.vue:166",
 				"src/verwaltung/Zugaenge.vue:29"
 			]
 		},
@@ -1829,13 +1841,13 @@
 		"Path in your files, e.g. /Archive/2019.mbox": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:190"
+				"src/verwaltung/Postfaecher.vue:197"
 			]
 		},
 		"Pause": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:75"
+				"src/verwaltung/Postfaecher.vue:82"
 			]
 		},
 		"paused": {
@@ -1931,7 +1943,7 @@
 		"Provider": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:108"
+				"src/verwaltung/Postfaecher.vue:115"
 			]
 		},
 		"Reason": {
@@ -1963,7 +1975,7 @@
 		"Redirect address for the app registration:": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:92"
+				"src/verwaltung/Postfaecher.vue:99"
 			]
 		},
 		"Reject": {
@@ -1984,7 +1996,7 @@
 		"Remove": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:100"
+				"src/verwaltung/Postfaecher.vue:107"
 			]
 		},
 		"Remove rule": {
@@ -2039,7 +2051,7 @@
 		"Resume": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:78"
+				"src/verwaltung/Postfaecher.vue:85"
 			]
 		},
 		"Retention": {
@@ -2087,7 +2099,7 @@
 		"Retrieve now": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:69"
+				"src/verwaltung/Postfaecher.vue:76"
 			]
 		},
 		"revision access": {
@@ -2136,7 +2148,7 @@
 		"running": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:290"
+				"src/verwaltung/Postfaecher.vue:299"
 			]
 		},
 		"Save": {
@@ -2148,7 +2160,7 @@
 		"Save addresses": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:142"
+				"src/verwaltung/Postfaecher.vue:149"
 			]
 		},
 		"Save class": {
@@ -2160,7 +2172,7 @@
 		"Save connection": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:123"
+				"src/verwaltung/Postfaecher.vue:130"
 			]
 		},
 		"Save rules": {
@@ -2267,13 +2279,13 @@
 		"service account {mail}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:98"
+				"src/verwaltung/Postfaecher.vue:105"
 			]
 		},
 		"Service account key (JSON, Plus, optional)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:120"
+				"src/verwaltung/Postfaecher.vue:127"
 			]
 		},
 		"Set legal hold": {
@@ -2309,7 +2321,7 @@
 		"Shut down (frees a place, mails stay)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:81"
+				"src/verwaltung/Postfaecher.vue:88"
 			]
 		},
 		"Sign in": {
@@ -2321,7 +2333,7 @@
 		"Sign in with provider": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:72"
+				"src/verwaltung/Postfaecher.vue:79"
 			]
 		},
 		"Sign in with the provider again for this mailbox.": {
@@ -2351,7 +2363,7 @@
 		"Start import": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:192"
+				"src/verwaltung/Postfaecher.vue:199"
 			]
 		},
 		"Starts at": {
@@ -2364,7 +2376,7 @@
 		"State": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:37",
+				"src/verwaltung/Postfaecher.vue:41",
 				"src/verwaltung/Uebersicht.vue:57"
 			]
 		},
@@ -2401,7 +2413,7 @@
 		"Tenant ID or domain": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:115"
+				"src/verwaltung/Postfaecher.vue:122"
 			]
 		},
 		"Test connection": {
@@ -2455,7 +2467,7 @@
 		"The import was queued.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:412"
+				"src/verwaltung/Postfaecher.vue:426"
 			]
 		},
 		"The mail server could not be reached.": {
@@ -2545,19 +2557,20 @@
 		"The sign-in with the provider failed. Please try again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:271"
+				"src/verwaltung/Postfaecher.vue:277",
+				"src/verwaltung/Postfaecher.vue:319"
 			]
 		},
 		"The sign-in with the provider was cancelled.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:268"
+				"src/verwaltung/Postfaecher.vue:274"
 			]
 		},
 		"The sign-in with the provider worked. The mailbox will be retrieved shortly.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:265"
+				"src/verwaltung/Postfaecher.vue:271"
 			]
 		},
 		"Then": {
@@ -2687,7 +2700,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/PostfachDialog.vue:14",
-				"src/verwaltung/Postfaecher.vue:34"
+				"src/verwaltung/Postfaecher.vue:38"
 			]
 		},
 		"Unencrypted connections are not allowed.": {
@@ -2761,7 +2774,7 @@
 		"waiting": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:289"
+				"src/verwaltung/Postfaecher.vue:298"
 			]
 		},
 		"Waiting for the search index": {

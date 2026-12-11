@@ -72,6 +72,10 @@
             "%n Jahr",
             "%n Jahre"
         ],
+        "_Access data is missing for %n mailbox. Nothing is archived from it until you enter the password again or sign in with the provider again._::_Access data is missing for %n mailboxes. Nothing is archived from them until you enter the passwords again or sign in with the provider again._": [
+            "Für %n Postfach fehlen die Zugangsdaten. Daraus wird nichts archiviert, bis Sie das Passwort erneut eingeben oder sich erneut beim Anbieter anmelden.",
+            "Für %n Postfächer fehlen die Zugangsdaten. Daraus wird nichts archiviert, bis Sie die Passwörter erneut eingeben oder sich erneut beim Anbieter anmelden."
+        ],
         "_Legal hold set on %n mail._::_Legal hold set on %n mails._": [
             "Legal Hold auf %n Mail gesetzt.",
             "Legal Hold auf %n Mails gesetzt."
@@ -125,6 +129,7 @@
         "A second person must confirm this on the legal hold page.": "Eine zweite Person muss das auf der Seite „Legal Hold“ bestätigen.",
         "A tax auditor gets a link and a password, can search and read the mails in the scope, and nothing else. Every access is logged. Access ends automatically.": "Eine Steuerprüferin oder ein Steuerprüfer bekommt einen Link und ein Passwort, kann die Mails im freigegebenen Umfang suchen und lesen, sonst nichts. Jeder Zugriff wird protokolliert. Der Zugang endet automatisch.",
         "Access across mailboxes with dual control": "Postfachübergreifender Zugriff mit Vier-Augen-Prinzip",
+        "Access data missing": "Zugangsdaten fehlen",
         "Access is granted by a second person and ends automatically. Everything you open is logged.": "Den Zugang gibt eine zweite Person frei, er endet automatisch. Alles, was Sie öffnen, wird protokolliert.",
         "Access requested. A second person has to approve it.": "Zugang beantragt. Eine zweite Person muss ihn freigeben.",
         "Accounting vouchers, e.g. invoices (8 years)": "Buchungsbelege, z. B. Rechnungen (8 Jahre)",

@@ -46,10 +46,13 @@ class RoutenRechteTest extends TestCase {
 		'VerwaltungController::prueferAnlegen', 'VerwaltungController::einsichtEntscheiden',
 	];
 
-	/** Erlaubte CSRF-Ausnahmen: nur GET (Downloads per Link, Seiten, OAuth-Weiterleitung mit state-Prüfung). */
+	/**
+	 * Erlaubte CSRF-Ausnahmen: nur GET (Downloads per Link, Seiten, Rückkehr vom OAuth-Anbieter mit state-Prüfung).
+	 * Der OAuth-Start ist seit Sicherheit-6 Nr. 153 ein POST mit Requesttoken.
+	 */
 	private const OHNE_CSRF = [
 		'DownloadController::original', 'DownloadController::anhang', 'SeiteController::index',
-		'OAuthController::start', 'OAuthController::rueckkehr',
+		'OAuthController::rueckkehr',
 		'PrueferController::seite', 'PrueferController::liste', 'PrueferController::mail',
 		'PrueferController::original', 'PrueferController::anhang',
 	];

@@ -27,6 +27,8 @@ export interface Postfach {
 	benutzer: string
 	auth_art: string
 	geheimnis_gesetzt: boolean
+	/** Passwort, Anmeldung oder Geheimnis der Verbindung fehlt (z. B. nach occ mailarchiv:zugangsdaten-entfernen) */
+	zugang_fehlt: boolean
 	oauth_id: number | null
 	zustand: 'aktiv' | 'pausiert' | 'pausiert_lizenz' | 'stillgelegt' | 'fehler'
 	fehler_text: string | null

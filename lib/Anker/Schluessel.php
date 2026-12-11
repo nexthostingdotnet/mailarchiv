@@ -9,7 +9,7 @@ namespace OCA\MailArchiv\Anker;
 
 /**
  * Öffentliche Anker-Schlüssel (Ed25519, base64). Jeder je verwendete Schlüssel bleibt für immer in dieser Liste, damit
- * Belege zehn Jahre prüfbar bleiben. anker-2026a: am 10.12.2026 auf apps01 erzeugt (aktiv), anker-2026b: Reserve, offline.
+ * Belege zehn Jahre prüfbar bleiben. anker-2026a: aktiv, anker-2026b: Reserve (privater Teil offline).
  * Testschlüssel nur über config.php „mailarchiv.test_anker“ (lokal anker-2026t; eingebaute kids gehen vor).
  */
 final class Schluessel {

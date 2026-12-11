@@ -17,7 +17,7 @@ vi.mock('@nextcloud/router', () => ({
 	generateUrl: (p: string) => '/index.php' + p,
 }))
 
-const { api, ApiFehler, appUrl, filterFuerApi, formularSenden } = await import('../api.ts')
+const { api, ApiFehler, appUrl, filterFuerApi, formularSenden, oauthStart } = await import('../api.ts')
 const { fehlerText } = await import('../texte.ts')
 
 function axiosFehler(status: number, data: unknown) {
@@ -73,6 +73,31 @@ describe('api', () => {
 		const e = await api('post', 'verwaltung/pruefer', {}, true).catch((x: unknown) => x)
 		expect(axiosMock.post).not.toHaveBeenCalled()
 		expect(fehlerText(e)).toBe('Password confirmation was cancelled.')
+	})
+})
+
+// Sicherheit-6 Nr. 153: Der OAuth-Start ist ein POST über @nextcloud/axios (das schickt das Requesttoken mit), kein Link
+describe('oauthStart', () => {
+	beforeEach(() => {
+		vi.clearAllMocks()
+	})
+
+	it('startet per POST und liefert die Anmeldeadresse', async () => {
+		axiosMock.post.mockResolvedValue({ status: 200, data: { adresse: 'https://login.microsoftonline.com/x/oauth2/v2.0/authorize?state=s' } })
+		await expect(oauthStart(7)).resolves.toBe('https://login.microsoftonline.com/x/oauth2/v2.0/authorize?state=s')
+		expect(axiosMock.post).toHaveBeenCalledOnce()
+		expect(axiosMock.post.mock.calls[0][0]).toBe('/index.php/apps/mailarchiv/oauth/7/start')
+		expect(axiosMock.get).not.toHaveBeenCalled()
+	})
+
+	it('nimmt nur https-Adressen an', async () => {
+		axiosMock.post.mockResolvedValue({ status: 200, data: { adresse: 'javascript:alert(1)' } })
+		await expect(oauthStart(7)).rejects.toMatchObject({ code: 'oauth_start' })
+	})
+
+	it('reicht den Fehlercode des Servers weiter', async () => {
+		axiosMock.post.mockRejectedValue(axiosFehler(400, { fehler: 'verbindung_fehlt' }))
+		await expect(oauthStart(7)).rejects.toMatchObject({ code: 'verbindung_fehlt', status: 400 })
 	})
 })
 

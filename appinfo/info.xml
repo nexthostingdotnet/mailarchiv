@@ -29,12 +29,12 @@ If our server cannot be reached, Plus keeps working for 14 days. If Plus ends, a
 
 ## Archive data stays when the app is removed
 
-Archived mails are subject to retention duties. Removing the app deletes the stored access data (passwords, tokens) but keeps the archive. To delete the whole archive irreversibly use: occ mailarchiv:alles-loeschen --ja-wirklich
+Archived mails are subject to retention duties. Disabling or removing the app keeps the archive and the stored access data (mailbox passwords, sign-in tokens, client secrets; encrypted with the Nextcloud secret), so retrieval simply continues when the app is enabled again, also after a Nextcloud upgrade. To remove the access data: occ mailarchiv:zugangsdaten-entfernen --ja-wirklich (afterwards the mailbox page shows which mailboxes need a password or sign-in again). To delete the whole archive irreversibly use: occ mailarchiv:alles-loeschen --ja-wirklich
 
 With Plus and the timestamp anchor switched on, the app additionally sends once a day the hash of its log chain head (no content, no names) to lizenz.nexthosting.net and receives a signed timestamp.
 
 Support: support@nexthosting.net]]></description>
-	<version>0.4.2</version>
+	<version>0.4.3</version>
 	<licence>agpl</licence>
 	<author mail="support@nexthosting.net" homepage="https://nexthosting.net">Nexthosting (Friedl &amp; Friedl GbR)</author>
 	<namespace>MailArchiv</namespace>
@@ -65,7 +65,6 @@ Support: support@nexthosting.net]]></description>
 	<repair-steps>
 		<uninstall>
 			<step>OCA\MailArchiv\Lizenz\Aufraeumen</step>
-			<step>OCA\MailArchiv\Repair\ZugangsdatenEntfernen</step>
 			<step>OCA\MailArchiv\Repair\HintergrundJobsEntfernen</step>
 		</uninstall>
 	</repair-steps>
@@ -82,6 +81,7 @@ Support: support@nexthosting.net]]></description>
 		<command>OCA\MailArchiv\Command\Index</command>
 		<command>OCA\MailArchiv\Command\Status</command>
 		<command>OCA\MailArchiv\Command\AllesLoeschen</command>
+		<command>OCA\MailArchiv\Command\ZugangsdatenEntfernen</command>
 	</commands>
 	<settings>
 		<admin>OCA\MailArchiv\Settings\AdminSettings</admin>

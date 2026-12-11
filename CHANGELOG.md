@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.3 – 2026-12-11
+
+- Security review 6: disabling the app, or Nextcloud disabling it during an upgrade, no longer removes the stored access data (passwords, tokens, client secrets, service account keys). They stay encrypted and retrieval continues after enabling the app again. New command `occ mailarchiv:zugangsdaten-entfernen --ja-wirklich` removes them; mailboxes without access data are marked on the mailbox page and reported at once.
+- Every new message on the server is downloaded and its checksum decides whether it is already archived. Message-ID, arrival time and size alone no longer count as "already archived", so a second mail with the same Message-ID, size and arrival second but other content is archived as well. Only after the server renumbered a folder (UIDVALIDITY) a known message is recognised by these values, once per earlier occurrence.
+- Date, subject and sender of a mail are always taken from the archived file when indexing. Before deleting while a legal hold by date, address or search word is active, they are restored from the file; a changed date or subject blocks that deletion and is reported.
+- Signing in with Microsoft or Google starts with a POST request protected by the request token instead of a link.
+- The HTML cleaner removes `@import` and `@font-face` until nothing is left.
+
 ## 0.4.2 – 2026-12-10
 
 - Security review 5: the initial signing of existing log entries runs once and never again. A signed marker outside the database (app data) records how far entries are signed; clearing signatures in the database or re-running the migration signs nothing. Database migration Version1005; Version1004 only adds the column.

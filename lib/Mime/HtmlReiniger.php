@@ -193,8 +193,13 @@ final class HtmlReiniger {
 			$blockiert++;
 			return 'none';
 		}, $css) ?? '';
-		$css = preg_replace('/@import[^;]*;?/i', '', $css) ?? '';
-		$css = preg_replace('/@font-face\s*\{[^}]*\}/i', '', $css) ?? '';
+		// Bis nichts mehr zu entfernen ist: „@im@import a;port …“ ergäbe nach einem Durchgang wieder @import (Sicherheit-6
+		// Nr. 151). Jeder Durchgang kürzt den Text, die Schleife endet also.
+		do {
+			$vorDurchgang = $css;
+			$css = preg_replace('/@import[^;]*;?/i', '', $css) ?? '';
+			$css = preg_replace('/@font-face\s*\{[^}]*\}/i', '', $css) ?? '';
+		} while ($css !== $vorDurchgang);
 		$css = preg_replace_callback('/url\s*\(([^)]*)\)/i', static function (array $m) use (&$blockiert): string {
 			$ziel = trim($m[1], " \t\"'");
 			if (preg_match('#^data:image/(png|gif|jpe?g|webp);base64,#i', $ziel) === 1) {

@@ -67,6 +67,23 @@ export function appUrl(pfad: string, parameter: Record<string, string | number |
 }
 
 /**
+ * Anmeldung beim Anbieter (Microsoft/Google) für ein Postfach beginnen: POST mit Requesttoken (@nextcloud/axios),
+ * liefert die Anmeldeadresse beim Anbieter. Nur https-Adressen werden angenommen.
+ */
+export async function oauthStart(postfachId: number): Promise<string> {
+	try {
+		const r = await axios.post(appUrl('/oauth/' + postfachId + '/start'))
+		const adresse: unknown = r.data?.adresse
+		if (typeof adresse !== 'string' || !adresse.startsWith('https://')) {
+			throw new ApiFehler('oauth_start', r.status)
+		}
+		return adresse
+	} catch (e) {
+		throw e instanceof ApiFehler ? e : fehlerAus(e)
+	}
+}
+
+/**
  * Download per Formular-POST (Export, Vorlagen, Protokoll-CSV): Der Browser lädt die Datei selbst herunter,
  * große ZIPs werden gestreamt statt im Speicher gehalten. Das requesttoken schützt vor CSRF.
  */

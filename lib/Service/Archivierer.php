@@ -206,15 +206,70 @@ class Archivierer {
 		return $z === null ? null : Zeile::int($z, 'id');
 	}
 
-	/** Ist eine Mail mit diesem Vorab-Schlüssel (Message-ID, Eingang, Größe) in diesem Postfach schon da? */
-	public function mailNachVorab(int $postfachId, string $vorab): ?int {
+	/**
+	 * UIDVALIDITY des Ordners hat sich geändert: Die bisherigen Vorkommen bekommen eine negative UID unterhalb aller
+	 * vorhandenen (eindeutig je Ordner, auch nach mehreren Wechseln). So stoßen die neuen UIDs nicht mit alten Zeilen
+	 * zusammen (sonst ordnete mailZuUid() eine neue UID der alten Mail zu), und die alten Zeilen dienen beim
+	 * Neudurchlauf nur noch als Vorab-Schlüssel, je Zeile höchstens einmal (altesVorkommenUebernehmen()).
+	 * Mehrfach aufgerufen ändert es nichts mehr (nur positive UIDs werden verschoben).
+	 */
+	public function vorkommenAltern(int $ordnerId): void {
 		$qb = $this->db->getQueryBuilder();
-		$qb->select('mail_id')->from('ma_vorkommen')
+		$qb->selectAlias($qb->func()->min('uid'), 'n')->from('ma_vorkommen')
+			->where($qb->expr()->eq('ordner_id', $qb->createNamedParameter($ordnerId, IQueryBuilder::PARAM_INT)));
+		$min = Zeile::intOderNull(Zeile::eine($qb->executeQuery()) ?? [], 'n') ?? 0;
+		// neue UID = sockel - alte UID; alte UIDs sind >= 1, also liegen alle unter dem bisherigen Minimum
+		$sockel = min(0, $min);
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('ma_vorkommen')
+			->set('uid', $qb->func()->subtract($qb->createNamedParameter($sockel, IQueryBuilder::PARAM_INT), 'uid'))
+			->where($qb->expr()->eq('ordner_id', $qb->createNamedParameter($ordnerId, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->gt('uid', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)));
+		$qb->executeStatement();
+	}
+
+	/** Liegen in diesem Ordner noch Vorkommen aus der Zeit vor einem UIDVALIDITY-Wechsel, die nicht wiedergefunden sind? */
+	public function hatAlteVorkommen(int $ordnerId): bool {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id')->from('ma_vorkommen')
+			->where($qb->expr()->eq('ordner_id', $qb->createNamedParameter($ordnerId, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->lt('uid', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)))
+			->setMaxResults(1);
+		return Zeile::eine($qb->executeQuery()) !== null;
+	}
+
+	/**
+	 * Neudurchlauf nach UIDVALIDITY-Wechsel (Sicherheit-6 Nr. 127): Gibt es in diesem Ordner ein altes Vorkommen mit
+	 * demselben Vorab-Schlüssel, bekommt genau dieses die neue UID und die Mail wird nicht erneut geladen. Jedes alte
+	 * Vorkommen wird so höchstens einmal verbraucht; eine zweite UID mit demselben Schlüssel (gleiche Message-ID,
+	 * Sekunde und Größe, anderer Inhalt) wird geladen und über die Prüfsumme entschieden.
+	 */
+	public function altesVorkommenUebernehmen(int $postfachId, int $ordnerId, string $vorab, int $uid): bool {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id')->from('ma_vorkommen')
 			->where($qb->expr()->eq('postfach_id', $qb->createNamedParameter($postfachId, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('vorab_schluessel', $qb->createNamedParameter($vorab)))
-			->setMaxResults(1);
+			->andWhere($qb->expr()->eq('ordner_id', $qb->createNamedParameter($ordnerId, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->lt('uid', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)))
+			->orderBy('id')->setMaxResults(1);
 		$z = Zeile::eine($qb->executeQuery());
-		return $z === null ? null : Zeile::int($z, 'mail_id');
+		if ($z === null) {
+			return false;
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('ma_vorkommen')->set('uid', $qb->createNamedParameter($uid, IQueryBuilder::PARAM_INT))
+			->where($qb->expr()->eq('id', $qb->createNamedParameter(Zeile::int($z, 'id'), IQueryBuilder::PARAM_INT)))
+			// nur wenn noch alt: zwei gleichzeitige Läufe verbrauchen dieselbe Zeile nie doppelt
+			->andWhere($qb->expr()->lt('uid', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)));
+		try {
+			return $qb->executeStatement() === 1;
+		} catch (DbException $e) {
+			if ($e->getReason() !== DbException::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
+				throw $e;
+			}
+			// Die UID hat schon ein Vorkommen (abgebrochener Lauf): laden und die Prüfsumme entscheiden lassen
+			return false;
+		}
 	}
 
 	/** @return array{sha256: string, schluessel: string, speicher: string}|null */
@@ -259,6 +314,10 @@ class Archivierer {
 		]);
 	}
 
+	/**
+	 * Vorab-Schlüssel aus Message-ID, Eingang (sekundengenau) und Größe. Er entscheidet nie allein, ob eine Mail schon
+	 * archiviert ist (das tut die Prüfsumme); er hilft nur beim Neudurchlauf nach einem UIDVALIDITY-Wechsel.
+	 */
 	public static function vorabSchluessel(?string $msgid, ?int $eingang, int $groesse): ?string {
 		if ($msgid === null || $msgid === '' || $eingang === null) {
 			return null;

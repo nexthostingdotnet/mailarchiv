@@ -16,10 +16,12 @@ use OCA\MailArchiv\Service\PostfachService;
 use OCA\MailArchiv\Service\ProtokollService;
 use OCA\MailArchiv\Settings\AdminSettings;
 use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\AuthorizedAdminSetting;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\Attribute\UserRateLimit;
+use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\RedirectResponse;
 use OCP\IRequest;
 use OCP\ISession;
@@ -30,7 +32,8 @@ use OCP\Security\ISecureRandom;
 /**
  * Einzelanmeldung (Microsoft/Google, Autorisierungscode + PKCE) für ein Postfach. state und Verifier liegen in der
  * Sitzung des Verwalters; die Rückkehr wird nur mit passendem state angenommen. Nur für Archivverwalter.
- * GET ohne CSRF-Token, weil der Anbieter per Weiterleitung zurückkommt; Schutz über state (zufällig, einmalig).
+ * Start nur per POST mit Requesttoken. Die Rückkehr ist ein GET ohne CSRF-Token, weil der Anbieter per Weiterleitung
+ * zurückkommt; Schutz über state (zufällig, einmalig).
  *
  * @psalm-api
  */
@@ -54,24 +57,29 @@ class OAuthController extends Controller {
 		return new RedirectResponse($this->url->linkToRouteAbsolute('settings.AdminSettings.index', ['section' => Application::APP_ID]) . '?oauth=' . $ergebnis);
 	}
 
+	/**
+	 * Anmeldung beginnen: POST mit Requesttoken (Sicherheit-6 Nr. 153). Ein fremder Link oder ein eingebettetes Bild
+	 * kann so den state in der Sitzung nicht überschreiben. Antwort ist die Adresse beim Anbieter; die Seite leitet
+	 * selbst dorthin weiter (ein Formular-POST mit Weiterleitung zum Anbieter verbietet die CSP mit form-action).
+	 */
 	#[Gratis]
 	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
-	#[NoCSRFRequired]
 	#[UserRateLimit(limit: 20, period: 600)]
-	#[FrontpageRoute(verb: 'GET', url: '/oauth/{id}/start', requirements: ['id' => '\d+'])]
-	public function start(int $id): RedirectResponse {
+	#[FrontpageRoute(verb: 'POST', url: '/oauth/{id}/start', requirements: ['id' => '\d+'])]
+	public function start(int $id): JSONResponse {
 		$p = $this->postfaecher->roh($id);
 		if ($p === null || !in_array(Zeile::str($p, 'auth_art'), ['ms_nutzer', 'google_nutzer'], true)) {
-			return $this->zurueck('fehler');
+			return new JSONResponse(['fehler' => 'auth_art'], Http::STATUS_BAD_REQUEST);
 		}
 		$state = $this->zufall->generate(32, ISecureRandom::CHAR_ALPHANUMERIC);
 		$verifier = $this->zufall->generate(64, ISecureRandom::CHAR_ALPHANUMERIC);
-		$this->sitzung->set(self::SITZUNG, json_encode(['state' => $state, 'verifier' => $verifier, 'postfach' => $id, 'zeit' => time()]));
 		try {
-			return new RedirectResponse($this->oauth->anmeldeAdresse($id, $this->rueckleitung(), $state, $verifier));
-		} catch (OAuthFehler) {
-			return $this->zurueck('fehler');
+			$adresse = $this->oauth->anmeldeAdresse($id, $this->rueckleitung(), $state, $verifier);
+		} catch (OAuthFehler $e) {
+			return new JSONResponse(['fehler' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
 		}
+		$this->sitzung->set(self::SITZUNG, json_encode(['state' => $state, 'verifier' => $verifier, 'postfach' => $id, 'zeit' => time()]));
+		return new JSONResponse(['adresse' => $adresse]);
 	}
 
 	private function rueckleitung(): string {

@@ -91,6 +91,11 @@ OC.L10N.register(
             "%n ans",
             "%n ans"
         ],
+        "_Access data is missing for %n mailbox. Nothing is archived from it until you enter the password again or sign in with the provider again._::_Access data is missing for %n mailboxes. Nothing is archived from them until you enter the passwords again or sign in with the provider again._": [
+            "Il manque les données d'accès pour %n boîte mail. Rien n'en est archivé tant que vous n'avez pas saisi à nouveau le mot de passe ou que vous ne vous êtes pas reconnecté auprès du fournisseur.",
+            "Il manque les données d'accès pour %n boîtes mail. Rien n'en est archivé tant que vous n'avez pas saisi à nouveau les mots de passe ou que vous ne vous êtes pas reconnecté auprès du fournisseur.",
+            "Il manque les données d'accès pour %n boîtes mail. Rien n'en est archivé tant que vous n'avez pas saisi à nouveau les mots de passe ou que vous ne vous êtes pas reconnecté auprès du fournisseur."
+        ],
         "_Legal hold set on %n mail._::_Legal hold set on %n mails._": [
             "Legal Hold défini sur %n e-mail.",
             "Legal Hold défini sur %n e-mails.",
@@ -150,6 +155,7 @@ OC.L10N.register(
         "A second person must confirm this on the legal hold page.": "Une seconde personne doit le confirmer sur la page Legal Hold.",
         "A tax auditor gets a link and a password, can search and read the mails in the scope, and nothing else. Every access is logged. Access ends automatically.": "Un contrôleur fiscal reçoit un lien et un mot de passe, peut rechercher et lire les e-mails du périmètre, et rien d'autre. Chaque accès est journalisé. L'accès prend fin automatiquement.",
         "Access across mailboxes with dual control": "Accès entre boîtes aux lettres avec double contrôle",
+        "Access data missing": "Données d'accès manquantes",
         "Access is granted by a second person and ends automatically. Everything you open is logged.": "L'accès est accordé par une seconde personne et prend fin automatiquement. Tout ce que vous ouvrez est journalisé.",
         "Access requested. A second person has to approve it.": "Accès demandé. Une seconde personne doit l'approuver.",
         "Accounting vouchers, e.g. invoices (8 years)": "Pièces comptables, p. ex. factures (8 ans)",

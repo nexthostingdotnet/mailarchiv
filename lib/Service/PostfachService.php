@@ -26,6 +26,8 @@ class PostfachService {
 	public const AUTH = ['passwort', 'ms_app', 'ms_nutzer', 'google_dienst', 'google_nutzer'];
 	public const ZUSTAENDE = ['aktiv', 'pausiert', 'pausiert_lizenz', 'stillgelegt', 'fehler'];
 	public const SPERRE_SEK = 900;
+	/** Fehlercodes der Abholung, die fehlende Zugangsdaten bedeuten */
+	public const ZUGANG_FEHLER = ['kein_passwort', 'anmeldung_noetig', 'zugang_fehlt'];
 
 	public function __construct(
 		private IDBConnection $db,
@@ -71,6 +73,7 @@ class PostfachService {
 			'benutzer' => Zeile::str($z, 'benutzer'),
 			'auth_art' => Zeile::str($z, 'auth_art'),
 			'geheimnis_gesetzt' => Zeile::str($z, 'geheimnis') !== '',
+			'zugang_fehlt' => $this->zugangFehlt($z),
 			'oauth_id' => Zeile::intOderNull($z, 'oauth_id'),
 			'zustand' => Zeile::str($z, 'zustand'),
 			'fehler_text' => Zeile::strOderNull($z, 'fehler_text'),
@@ -87,6 +90,46 @@ class PostfachService {
 			'heute' => Zeile::str($z, 'tag') === $this->heute() ? Zeile::int($z, 'tag_zahl') : 0,
 			'zugriffe' => $this->zugriff->zugriffe($id),
 		];
+	}
+
+	/**
+	 * Fehlen die Zugangsdaten, ohne die das Postfach nicht abgeholt werden kann (Passwort, Anmeldung beim Anbieter,
+	 * Client-Geheimnis der App-Verbindung, Dienstkonto-Schlüssel)? Das ist nach `occ mailarchiv:zugangsdaten-entfernen`
+	 * so (Sicherheit-6 Nr. 126); die Verwaltung zeigt es deutlich an.
+	 *
+	 * @param array<string, mixed> $z Zeile aus ma_postfach
+	 */
+	public function zugangFehlt(array $z): bool {
+		$oauthId = Zeile::intOderNull($z, 'oauth_id');
+		$v = null;
+		if ($oauthId !== null) {
+			$qb = $this->db->getQueryBuilder();
+			$qb->select('client_geheimnis', 'dienstkonto')->from('ma_oauth')
+				->where($qb->expr()->eq('id', $qb->createNamedParameter($oauthId, IQueryBuilder::PARAM_INT)));
+			$v = Zeile::eine($qb->executeQuery());
+		}
+		return self::zugangFehltIn($z, $v);
+	}
+
+	/**
+	 * Rein (für den Test): siehe zugangFehlt(). Import-Postfächer brauchen keine Zugangsdaten. Gezählt wird nur, was
+	 * sicher nötig ist: Bei den Einzelanmeldungen (ms_nutzer, google_nutzer) das Token aus der Anmeldung, bei App-Zugang
+	 * und Dienstkonto das Geheimnis der Verbindung.
+	 *
+	 * @param array<string, mixed> $p Zeile aus ma_postfach
+	 * @param array<string, mixed>|null $v Zeile aus ma_oauth (client_geheimnis, dienstkonto) oder null
+	 */
+	public static function zugangFehltIn(array $p, ?array $v): bool {
+		if (Zeile::str($p, 'art') === 'import') {
+			return false;
+		}
+		$leer = static fn (?array $zeile, string $k): bool => $zeile === null || Zeile::str($zeile, $k) === '';
+		return match (Zeile::str($p, 'auth_art')) {
+			'passwort', 'ms_nutzer', 'google_nutzer' => $leer($p, 'geheimnis'),
+			'ms_app' => $leer($v, 'client_geheimnis'),
+			'google_dienst' => $leer($v, 'dienstkonto'),
+			default => false,
+		};
 	}
 
 	/** @return array{genutzt: int, erlaubt: ?int, plus: bool} erlaubt null = unbegrenzt */
@@ -479,7 +522,10 @@ class PostfachService {
 			if (Zeile::intOderNull($z, 'fehler_seit') === null) {
 				$qb->set('fehler_seit', $qb->createNamedParameter($jetzt, IQueryBuilder::PARAM_INT));
 			}
-			if ($zahl >= 3 && Zeile::str($z, 'zustand') === 'aktiv') {
+			// Fehlende Zugangsdaten heilen nicht von selbst: sofort Zustand „fehler“, damit die Verwalter gleich eine
+			// Benachrichtigung bekommen (AbholJob), statt erst nach drei Läufen
+			$sofort = in_array(explode(':', $fehler, 2)[0], self::ZUGANG_FEHLER, true);
+			if (($zahl >= 3 || $sofort) && Zeile::str($z, 'zustand') === 'aktiv') {
 				$qb->set('zustand', $qb->createNamedParameter('fehler'));
 			}
 		}
