@@ -60,7 +60,7 @@
 				<tbody>
 					<tr v-for="s in daten.siegel" :key="s.tag">
 						<th scope="row">
-							{{ s.tag }}
+							{{ tagDatum(s.tag) }}
 						</th>
 						<td class="zahl">
 							{{ zahl(s.seq_bis) }}
@@ -144,7 +144,7 @@ import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import NcTextField from '@nextcloud/vue/components/NcTextField'
 import { api, formularSenden } from '../api.ts'
-import { datumZeit, fehlerText, zahl } from '../texte.ts'
+import { datumZeit, fehlerText, tagDatum, zahl } from '../texte.ts'
 
 defineProps<{ stand: Stand }>()
 const emit = defineEmits<{ neu: [] }>()

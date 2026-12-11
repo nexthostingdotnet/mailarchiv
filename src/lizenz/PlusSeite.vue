@@ -185,6 +185,7 @@
 			:message="t('mailarchiv', 'Plus stops on this Nextcloud at once. Your data stays. The key is released and can be used on another Nextcloud.')"
 			:buttons="dialogKnoepfe" />
 	</NcSettingsSection>
+	<DiagnoseSeite v-if="bereit && stand.echter_admin === true" />
 </template>
 
 <script setup lang="ts">
@@ -200,6 +201,7 @@ import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import NcSettingsSection from '@nextcloud/vue/components/NcSettingsSection'
 import NcPasswordField from '@nextcloud/vue/components/NcPasswordField'
+import DiagnoseSeite from './DiagnoseSeite.vue'
 import PlusStand from './PlusStand.vue'
 import PlusWasGesendetWird from './PlusWasGesendetWird.vue'
 import { ausfuehren, standLaden } from './lizenzApi.ts'

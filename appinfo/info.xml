@@ -24,8 +24,21 @@ With a key or trial it checks once a day with lizenz.nexthosting.net (server in 
 
 When the trial starts it additionally sends a hash of the address only, so that the trial runs once per address. We do not see the address itself, but we could check whether an address known to us matches.
 Like every request on the internet, our server sees the IP address. The web server log keeps it shortened for at most 7 days; the licence database never stores the IP address, only a checksum of the shortened network (at most 30 days, for trials 12 months).
-Never sent: content, files, user names, email addresses, user counts.
+The licence check never sends: content, files, user names, email addresses, user counts.
 If our server cannot be reached, Plus keeps working for 14 days. If Plus ends, all data stays readable and exportable.
+
+## Anonymous usage statistics (off unless you switch it on)
+
+Nothing is sent for statistics unless an administrator switches on "Send anonymous usage statistics" in the administration settings of the app; "Show example" there shows exactly what would be sent. When switched on, the app sends at most once a week to lizenz.nexthosting.net:
+- a random identifier created only for this (not derived from this Nextcloud, its address or a key; it can be renewed at any time)
+- the app and its version, the main versions of Nextcloud and PHP, the database type and the default language
+- whether Plus is active
+- the number of users and of objects of this app only as a rough range (for example 11-50)
+- which functions of the app are set up (yes or no)
+
+Our server does not store the IP address of this request and deletes the data after 13 months. Switching off stops the sending at once and deletes the identifier.
+
+The administration settings also offer a diagnostic report for support (versions, settings, background jobs, recent errors of the app). It is only shown to the administrator, contains no names, addresses, contents, passwords or keys, and is never sent automatically.
 
 ## Archive data stays when the app is removed
 
@@ -34,7 +47,7 @@ Archived mails are subject to retention duties. Disabling or removing the app ke
 With Plus and the timestamp anchor switched on, the app additionally sends once a day the hash of its log chain head (no content, no names) to lizenz.nexthosting.net and receives a signed timestamp.
 
 Support: support@nexthosting.net]]></description>
-	<version>0.4.3</version>
+	<version>0.5.0</version>
 	<licence>agpl</licence>
 	<author mail="support@nexthosting.net" homepage="https://nexthosting.net">Nexthosting (Friedl &amp; Friedl GbR)</author>
 	<namespace>MailArchiv</namespace>
@@ -46,6 +59,7 @@ Support: support@nexthosting.net]]></description>
 	<website>https://nexthosting.net/en/apps/mail-archive</website>
 	<bugs>https://github.com/nexthostingdotnet/mailarchiv/issues</bugs>
 	<repository type="git">https://github.com/nexthostingdotnet/mailarchiv</repository>
+	<screenshot>https://raw.githubusercontent.com/nexthostingdotnet/mailarchiv/main/screenshots/titel.webp</screenshot>
 	<screenshot>https://raw.githubusercontent.com/nexthostingdotnet/mailarchiv/main/screenshots/suche-und-mail.webp</screenshot>
 	<screenshot>https://raw.githubusercontent.com/nexthostingdotnet/mailarchiv/main/screenshots/postfach-anbinden.webp</screenshot>
 	<screenshot>https://raw.githubusercontent.com/nexthostingdotnet/mailarchiv/main/screenshots/aufbewahrung.webp</screenshot>

@@ -31,7 +31,7 @@
 			</div>
 			<div class="uebersicht__kachel">
 				<dt>{{ t('mailarchiv', 'Last daily seal') }}</dt>
-				<dd>{{ stand.letztes_siegel ? stand.letztes_siegel.tag : '–' }}</dd>
+				<dd>{{ tagDatum(stand.letztes_siegel?.tag) }}</dd>
 			</div>
 			<div v-if="stand.index_fehler > 0" class="uebersicht__kachel uebersicht__kachel--warnung">
 				<dt>{{ t('mailarchiv', 'Could not be indexed') }}</dt>
@@ -93,7 +93,7 @@ import { t } from '@nextcloud/l10n'
 import { computed } from 'vue'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import ZustandMarke from './ZustandMarke.vue'
-import { datumZeit, groesse, zahl } from '../texte.ts'
+import { datumZeit, groesse, tagDatum, zahl } from '../texte.ts'
 
 const props = defineProps<{
 	stand: Stand

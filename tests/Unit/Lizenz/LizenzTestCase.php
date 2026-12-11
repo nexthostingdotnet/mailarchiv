@@ -169,6 +169,12 @@ abstract class LizenzTestCase extends TestCase {
 			$this->ablage[$key] = [$value, $sensitive];
 			return true;
 		});
+		$m->method('getValueBool')->willReturnCallback(fn (string $app, string $key, bool $default = false): bool => (bool)($this->ablage[$key][0] ?? $default));
+		$m->method('setValueBool')->willReturnCallback(function (string $app, string $key, bool $value, bool $lazy = false): bool {
+			$this->assertTrue($lazy, "$key muss lazy sein");
+			$this->ablage[$key] = [(int)$value, false];
+			return true;
+		});
 		$m->method('deleteKey')->willReturnCallback(function (string $app, string $key): void {
 			unset($this->ablage[$key]);
 		});

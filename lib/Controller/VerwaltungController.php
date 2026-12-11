@@ -45,6 +45,7 @@ use OCP\IDBConnection;
 use OCP\IGroupManager;
 use OCP\IRequest;
 use OCP\IURLGenerator;
+use OCP\IUserManager;
 use OCP\IUserSession;
 
 /**
@@ -83,6 +84,7 @@ class VerwaltungController extends OCSController {
 		private Indexer $indexer,
 		private IGroupManager $gruppen,
 		private Melder $melder,
+		private IUserManager $nutzer,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -687,7 +689,10 @@ class VerwaltungController extends OCSController {
 	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	#[ApiRoute(verb: 'GET', url: '/api/v1/verwaltung/einsicht')]
 	public function einsichtListe(): DataResponse {
-		return new DataResponse($this->filterFuerVerwalter($this->einsicht->liste(null), 'antragsteller'));
+		return new DataResponse(array_map(fn (array $e): array => $e + [
+			'antragsteller_name' => $this->anzeigename($e['antragsteller'] ?? null),
+			'freigabe_von_name' => $this->anzeigename($e['freigabe_von'] ?? null),
+		], $this->filterFuerVerwalter($this->einsicht->liste(null), 'antragsteller')));
 	}
 
 	// Plus-Prüfung je nach Eingabe im Code (siehe unten), daher hier ohne Middleware
@@ -841,6 +846,15 @@ class VerwaltungController extends OCSController {
 	 * @param list<array<string, mixed>> $liste
 	 * @return list<array<string, mixed>>
 	 */
+	/** Anzeigename zu einer Nutzer-ID; gelöschte Nutzer: die ID. */
+	private function anzeigename(mixed $uid): ?string {
+		if (!is_string($uid) || $uid === '') {
+			return null;
+		}
+		$name = $this->nutzer->get($uid)?->getDisplayName();
+		return $name === null || trim($name) === '' ? $uid : $name;
+	}
+
 	private function filterFuerVerwalter(array $liste, string $eigenFeld): array {
 		$uid = $this->uid();
 		if ($this->gruppen->isAdmin($uid)) {

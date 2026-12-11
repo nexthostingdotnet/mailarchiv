@@ -65,7 +65,7 @@
 		</p>
 		<ul class="zugaenge__liste">
 			<li v-for="e in einsichten" :key="e.id">
-				<strong>#{{ e.id }} {{ e.antragsteller }}</strong>
+				<strong>#{{ e.id }} {{ e.antragsteller_name || e.antragsteller }}</strong>
 				<span>{{ e.grund }}</span>
 				<span class="zugaenge__klein">{{ zustandText(e.zustand) }}<template v-if="e.gueltig_bis"> – {{ datum(e.gueltig_bis) }}</template></span>
 				<template v-if="e.zustand === 'beantragt'">

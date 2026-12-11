@@ -10,6 +10,8 @@ namespace OCA\MailArchiv\Lizenz;
 
 use OCP\AppFramework\Services\IInitialState;
 use OCP\AppFramework\Utility\ITimeFactory;
+use OCP\IGroupManager;
+use OCP\IUserSession;
 
 /**
  * Was die Oberfläche über die Lizenz erfährt.
@@ -26,7 +28,18 @@ class Uebersicht {
 		private FunktionenQuelle $quelle,
 		private OeffentlicheSchluessel $schluessel,
 		private ITimeFactory $zeit,
+		private ?IUserSession $session = null,
+		private ?IGroupManager $gruppen = null,
 	) {
+	}
+
+	/**
+	 * Echter Nextcloud-Admin (nicht nur delegiert)? Nur für die Anzeige des Abschnitts „Diagnose und Statistik“;
+	 * die Routen dort prüft Nextcloud selbst (DiagnoseController ohne Delegation).
+	 */
+	public function echterAdmin(): bool {
+		$uid = $this->session?->getUser()?->getUID();
+		return $uid !== null && $this->gruppen !== null && $this->gruppen->isAdmin($uid);
 	}
 
 	/** In jedem Controller der App, der eine Seite ausliefert: $uebersicht->bereitstellen($initialState). */
@@ -91,6 +104,7 @@ class Uebersicht {
 				'kundenbereich' => Paket::KUNDENBEREICH,
 			],
 			'jetzt' => self::iso($this->zeit->getTime()),
+			'echter_admin' => $this->echterAdmin(),
 		];
 	}
 

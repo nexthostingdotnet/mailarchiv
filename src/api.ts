@@ -183,11 +183,13 @@ export interface PostfachKurz {
 export interface Einsicht {
 	id: number
 	antragsteller: string
+	antragsteller_name?: string | null
 	grund: string
 	filter: Record<string, unknown>
 	tage: number
 	zustand: string
 	freigabe_von: string | null
+	freigabe_von_name?: string | null
 	erstellt: number
 	gueltig_bis: number | null
 }

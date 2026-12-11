@@ -145,7 +145,7 @@
 		"(no subject)": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Search/SuchAnbieter.php:64",
+				"lib/Search/SuchAnbieter.php:66",
 				"src/App.vue:169",
 				"src/PrueferApp.vue:66",
 				"src/components/MailAnsicht.vue:13"
@@ -202,13 +202,13 @@
 		"A legal hold is active.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:115"
+				"src/texte.ts:131"
 			]
 		},
 		"A second person has to decide this.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:106"
+				"src/texte.ts:122"
 			]
 		},
 		"A second person must approve the request on the access page.": {
@@ -328,7 +328,7 @@
 		"All mailboxes of your plan are in use. Choose a larger plan or shut down a mailbox.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:77"
+				"src/texte.ts:93"
 			]
 		},
 		"All mails": {
@@ -430,7 +430,7 @@
 		"audit export": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:57"
+				"src/texte.ts:73"
 			]
 		},
 		"Audit export": {
@@ -442,7 +442,7 @@
 		"auditor access": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:56"
+				"src/texte.ts:72"
 			]
 		},
 		"Auditor access": {
@@ -810,7 +810,7 @@
 		"document templates": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:60"
+				"src/texte.ts:76"
 			]
 		},
 		"Document templates": {
@@ -909,7 +909,7 @@
 		"Error: {code}": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:123"
+				"src/texte.ts:139"
 			]
 		},
 		"Every day the chain head is sealed and, if set, sent by email. With Plus it can also be anchored with a signed timestamp.": {
@@ -1023,7 +1023,7 @@
 		"Google service account": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:51"
+				"src/texte.ts:67"
 			]
 		},
 		"Google service account (no passwords)": {
@@ -1180,7 +1180,7 @@
 		"journaling": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:52"
+				"src/texte.ts:68"
 			]
 		},
 		"Kind": {
@@ -1246,7 +1246,7 @@
 		"legal hold": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:55"
+				"src/texte.ts:71"
 			]
 		},
 		"Legal hold": {
@@ -1272,7 +1272,7 @@
 		"Lifting has already been requested. A second person has to confirm it.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:95"
+				"src/texte.ts:111"
 			]
 		},
 		"Lifting requested. A second person has to confirm it.": {
@@ -1342,7 +1342,7 @@
 		"Mail archive": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Search/SuchAnbieter.php:42",
+				"lib/Search/SuchAnbieter.php:44",
 				"src/App.vue:10",
 				"src/Einstellungen.vue:10"
 			]
@@ -1436,7 +1436,7 @@
 		"Mail servers in local or private networks are blocked. An administrator can allow them in the settings.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:89"
+				"src/texte.ts:105"
 			]
 		},
 		"Mailbox": {
@@ -1569,7 +1569,7 @@
 		"more mailboxes": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:50"
+				"src/texte.ts:66"
 			]
 		},
 		"More mailboxes (IMAP)": {
@@ -1685,7 +1685,7 @@
 		"No password is stored for this mailbox, or server, port, method or user changed since it was entered. Please enter the password again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:86"
+				"src/texte.ts:102"
 			]
 		},
 		"No requests.": {
@@ -1697,25 +1697,25 @@
 		"Not found or no access.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:78"
+				"src/texte.ts:94"
 			]
 		},
 		"Not found.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:116"
+				"src/texte.ts:132"
 			]
 		},
 		"Nothing was deleted yet: the log could not be checked completely in time. Please try again later.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:97"
+				"src/texte.ts:113"
 			]
 		},
 		"Nothing was deleted: the integrity check found a deviation (see Integrity and log). Deletion stays blocked until it is resolved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:96"
+				"src/texte.ts:112"
 			]
 		},
 		"Off by default. Only switch it on if your mail server runs in your own network, because it lets the archive connect to internal addresses.": {
@@ -1745,13 +1745,13 @@
 		"One of the two people has to be an administrator.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:94"
+				"src/texte.ts:110"
 			]
 		},
 		"Only administrators can change this.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:91"
+				"src/texte.ts:107"
 			]
 		},
 		"Only administrators decide who may read archived mails.": {
@@ -1782,7 +1782,7 @@
 		"Only members of the revision group can request access.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:113"
+				"src/texte.ts:129"
 			]
 		},
 		"Original (.eml)": {
@@ -1835,7 +1835,7 @@
 		"Password confirmation was cancelled.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:71"
+				"src/texte.ts:87"
 			]
 		},
 		"Path in your files, e.g. /Archive/2019.mbox": {
@@ -1871,55 +1871,55 @@
 		"Please check your input.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:119"
+				"src/texte.ts:135"
 			]
 		},
 		"Please enter a name and a reason.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:118"
+				"src/texte.ts:134"
 			]
 		},
 		"Please enter a name.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:103"
+				"src/texte.ts:119"
 			]
 		},
 		"Please enter a reason.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:104"
+				"src/texte.ts:120"
 			]
 		},
 		"Please enter a valid email address.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:102"
+				"src/texte.ts:118"
 			]
 		},
 		"Please enter a valid server name.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:88"
+				"src/texte.ts:104"
 			]
 		},
 		"Please enter valid email addresses, separated by commas.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:110"
+				"src/texte.ts:126"
 			]
 		},
 		"Please enter who checked the deletion list.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:105"
+				"src/texte.ts:121"
 			]
 		},
 		"Please limit the scope (addresses, mailboxes or period).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:117"
+				"src/texte.ts:133"
 			]
 		},
 		"Please sign in again.": {
@@ -2069,7 +2069,7 @@
 		"retention classes": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:54"
+				"src/texte.ts:70"
 			]
 		},
 		"Retention classes": {
@@ -2105,7 +2105,7 @@
 		"revision access": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:58"
+				"src/texte.ts:74"
 			]
 		},
 		"Revision access": {
@@ -2217,7 +2217,7 @@
 		"search in attachments": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:53"
+				"src/texte.ts:69"
 			]
 		},
 		"Search in attachments and saved searches": {
@@ -2339,7 +2339,7 @@
 		"Sign in with the provider again for this mailbox.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:114"
+				"src/texte.ts:130"
 			]
 		},
 		"Sign out": {
@@ -2357,7 +2357,7 @@
 		"Something went wrong. Please try again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:73"
+				"src/texte.ts:89"
 			]
 		},
 		"Start import": {
@@ -2446,7 +2446,7 @@
 				"src/App.vue:403"
 			]
 		},
-		"The daily check stops when its time is up and continues the next day. Run „occ mailarchiv:pruefen --voll“ or give background jobs more time.": {
+		"The daily check stops when its time is up and continues the next day. Run “occ mailarchiv:pruefen --voll” or give background jobs more time.": {
 			"plural": false,
 			"fundstellen": [
 				"lib/Notification/Notifier.php:67"
@@ -2455,7 +2455,7 @@
 		"The file was not found in your files.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:112"
+				"src/texte.ts:128"
 			]
 		},
 		"The first matching rule decides. New mails are classified when archived.": {
@@ -2473,31 +2473,31 @@
 		"The mail server could not be reached.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:80"
+				"src/texte.ts:96"
 			]
 		},
 		"The mail server does not allow password login here.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:85"
+				"src/texte.ts:101"
 			]
 		},
 		"The mail server does not offer STARTTLS.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:83"
+				"src/texte.ts:99"
 			]
 		},
 		"The mail server rejected the login.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:84"
+				"src/texte.ts:100"
 			]
 		},
 		"The mail server sent more data than allowed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:100"
+				"src/texte.ts:116"
 			]
 		},
 		"The mailbox {name} has not been retrieved for more than 24 hours because of an error.": {
@@ -2527,31 +2527,31 @@
 		"The secure connection to the mail server failed (certificate or TLS).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:81"
+				"src/texte.ts:97"
 			]
 		},
 		"The server could not be reached.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:79"
+				"src/texte.ts:95"
 			]
 		},
 		"The server does not answer like a mail server (IMAP).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:99"
+				"src/texte.ts:115"
 			]
 		},
 		"The server name could not be resolved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:90"
+				"src/texte.ts:106"
 			]
 		},
 		"The server, port, security or user name has changed. Please enter the password again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:92"
+				"src/texte.ts:108"
 			]
 		},
 		"The sign-in with the provider failed. Please try again.": {
@@ -2588,7 +2588,7 @@
 		"This access does not allow exports.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:120"
+				"src/texte.ts:136"
 			]
 		},
 		"This access is blocked after too many wrong passwords.": {
@@ -2606,7 +2606,7 @@
 		"This connection is still used by a mailbox.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:111"
+				"src/texte.ts:127"
 			]
 		},
 		"This did not work. The access may have expired.": {
@@ -2618,13 +2618,13 @@
 		"this function": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:64"
+				"src/texte.ts:80"
 			]
 		},
 		"This group does not exist.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:109"
+				"src/texte.ts:125"
 			]
 		},
 		"This mail is very large. Only the original file can be downloaded.": {
@@ -2636,25 +2636,25 @@
 		"This mailbox already has archived mails. For another account or another server, add a new mailbox.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:98"
+				"src/texte.ts:114"
 			]
 		},
 		"This needs Plus ({funktion}).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:76"
+				"src/texte.ts:92"
 			]
 		},
 		"This port is not allowed. Allowed are 993 and 143.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:87"
+				"src/texte.ts:103"
 			]
 		},
 		"This sign-in type only connects to the provider’s own mail server.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:93"
+				"src/texte.ts:109"
 			]
 		},
 		"Time": {
@@ -2666,7 +2666,7 @@
 		"timestamp anchor": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:59"
+				"src/texte.ts:75"
 			]
 		},
 		"To": {
@@ -2706,25 +2706,25 @@
 		"Unencrypted connections are not allowed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:82"
+				"src/texte.ts:98"
 			]
 		},
 		"Unknown type.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:101"
+				"src/texte.ts:117"
 			]
 		},
 		"Unknown user or group.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:107"
+				"src/texte.ts:123"
 			]
 		},
 		"Unknown user or invalid address.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:108"
+				"src/texte.ts:124"
 			]
 		},
 		"until {datum}": {

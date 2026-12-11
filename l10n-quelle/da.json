@@ -462,7 +462,7 @@
 	"The archive retries automatically. Check the access data on the mailbox page.": "Arkivet forsøger automatisk igen. Kontrollér adgangsdataene på postkassesiden.",
 	"The checksum does not match! The administration has been informed.": "Kontrolsummen stemmer ikke overens! Administrationen er blevet informeret.",
 	"The checksum matches. The mail is unchanged since archiving.": "Kontrolsummen stemmer overens. Mailen er uændret siden arkiveringen.",
-	"The daily check stops when its time is up and continues the next day. Run „occ mailarchiv:pruefen --voll“ or give background jobs more time.": "Den daglige kontrol stopper, når tiden er udløbet, og fortsætter næste dag. Kør „occ mailarchiv:pruefen --voll“, eller giv baggrundsjobs mere tid.",
+	"The daily check stops when its time is up and continues the next day. Run “occ mailarchiv:pruefen --voll” or give background jobs more time.": "Den daglige kontrol stopper, når tiden er udløbet, og fortsætter næste dag. Kør „occ mailarchiv:pruefen --voll“, eller giv baggrundsjobs mere tid.",
 	"The file was not found in your files.": "Filen blev ikke fundet i dine filer.",
 	"The first matching rule decides. New mails are classified when archived.": "Den første matchende regel er afgørende. Nye mails klassificeres ved arkivering.",
 	"The import was queued.": "Importen er sat i kø.",

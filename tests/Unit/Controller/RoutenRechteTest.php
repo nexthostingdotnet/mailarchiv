@@ -79,7 +79,8 @@ class RoutenRechteTest extends TestCase {
 	public function testAlleControllerSindEingeordnet(): void {
 		foreach (glob(__DIR__ . '/../../../lib/Controller/*Controller.php') ?: [] as $datei) {
 			$klasse = 'OCA\\MailArchiv\\Controller\\' . basename($datei, '.php');
-			if ($klasse === 'OCA\\MailArchiv\\Controller\\LizenzController') {
+			// aus dem Lizenzpaket, eigene Rechte-Tests dort (RoutenTest, DiagnoseRoutenTest)
+			if (in_array($klasse, ['OCA\\MailArchiv\\Controller\\LizenzController', 'OCA\\MailArchiv\\Controller\\DiagnoseController'], true)) {
 				continue;
 			}
 			$this->assertArrayHasKey($klasse, self::ROLLEN, "$klasse ist keiner Rolle zugeordnet");

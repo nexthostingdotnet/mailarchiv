@@ -20,8 +20,22 @@ lizenz.nexthosting.net (server in Germany) and sends only the key, a non-reversi
 the address of this Nextcloud (host and path, in plain text, shown in your customer account), the app and Nextcloud
 versions and a random number. The web server log keeps the IP address shortened for at most 7 days; the licence
 database stores only a checksum of the shortened network (at most 30 days, for trials 12 months). When the trial starts it additionally sends a hash of the
-address only. Never sent: content, files, user names, email addresses, user counts. If our server cannot be reached,
+address only. The licence check never sends: content, files, user names, email addresses, user counts. If our server cannot be reached,
 Plus keeps working for 14 days. If Plus ends, all data stays readable and exportable.
+
+### Diagnostic report and anonymous usage statistics
+
+Both are in the administration settings of the app (Nextcloud administrators only).
+
+- **Diagnostic report:** a text report for support with versions, settings, background jobs and recent errors of this
+  app. Names, email and web addresses, paths, contents, passwords and keys are removed. It is only shown in the
+  browser to copy or download; nothing is sent automatically.
+- **Anonymous usage statistics:** off by default; nothing is sent unless an administrator switches it on. "Show
+  example" shows the exact data. When on, at most once a week: a random identifier created only for this (not
+  derived from this Nextcloud, its address or a key; renewable), app and version, main versions of Nextcloud and PHP,
+  database type, default language, Plus yes/no, the number of users and of objects of the app only as a rough range
+  (for example 11-50) and which functions are set up (yes/no). Our server does not store the IP address and deletes
+  the data after 13 months. Switching off stops the sending at once and deletes the identifier.
 
 ## Disabling, upgrading and removing
 

@@ -11,11 +11,15 @@ namespace OCA\MailArchiv\Lizenz;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\IJob;
 use OCP\BackgroundJob\TimedJob;
+use Psr\Log\LoggerInterface;
 
 /**
  * Läuft jede Stunde, fragt aber wie bisher höchstens alle 6 Stunden (LizenzDienst::stuendlich). Prüft nur, wenn ein
  * Schlüssel da ist und die letzte erfolgreiche Prüfung mindestens 24 h plus der feste Versatz dieser Instanz (0–6 h) her
  * ist – oder einmal eine Stunde nach „instanz_belegt“ (Sicherheit-5, Befund 119). Danach Meldungen aktualisieren.
+ *
+ * Danach, getrennt davon: die anonyme Nutzungsstatistik, NUR wenn ein Admin sie eingeschaltet hat (Statistik::faellig,
+ * höchstens einmal je Woche). Ein Fehler dort berührt die Lizenzprüfung nicht.
  *
  * @psalm-api
  */
@@ -24,6 +28,8 @@ class LizenzPruefJob extends TimedJob {
 		ITimeFactory $zeit,
 		private LizenzDienst $dienst,
 		private Meldungen $meldungen,
+		private ?Statistik $statistik = null,
+		private ?LoggerInterface $logger = null,
 	) {
 		parent::__construct($zeit);
 		$this->setInterval(3600);
@@ -35,5 +41,10 @@ class LizenzPruefJob extends TimedJob {
 	protected function run($argument): void {
 		$this->dienst->stuendlich();
 		$this->meldungen->aktualisieren();
+		try {
+			$this->statistik?->imHintergrund();
+		} catch (\Throwable $e) {
+			$this->logger?->info('Nutzungsstatistik: {klasse}', ['app' => Paket::APP_ID, 'klasse' => $e::class]);
+		}
 	}
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 – 2026-12-11
+
+- New: diagnostic report under Administration settings → Mail Archive → Plus. It collects versions, settings and counts for support, never mail contents, addresses or keys, and is only shown to you. Nothing is sent automatically.
+- New: anonymous usage statistics, off by default. When an administrator switches them on, the app sends version numbers and rounded counts once a week (no mails, no addresses, no IP address stored).
+- Daily seal dates and search results follow the user's language, access requests show display names.
+
 ## 0.4.3 – 2026-12-11
 
 - Security review 6: disabling the app, or Nextcloud disabling it during an upgrade, no longer removes the stored access data (passwords, tokens, client secrets, service account keys). They stay encrypted and retrieval continues after enabling the app again. New command `occ mailarchiv:zugangsdaten-entfernen --ja-wirklich` removes them; mailboxes without access data are marked on the mailbox page and reported at once.

@@ -10,6 +10,7 @@ namespace OCA\MailArchiv\Search;
 use OCA\MailArchiv\AppInfo\Application;
 use OCA\MailArchiv\Service\SucheService;
 use OCA\MailArchiv\Service\ZugriffService;
+use OCP\IDateTimeFormatter;
 use OCP\IL10N;
 use OCP\IURLGenerator;
 use OCP\IUser;
@@ -29,6 +30,7 @@ class SuchAnbieter implements IProvider {
 		private SucheService $suche,
 		private IURLGenerator $url,
 		private IL10N $l,
+		private IDateTimeFormatter $datumFormat,
 	) {
 	}
 
@@ -62,7 +64,7 @@ class SuchAnbieter implements IProvider {
 			$eintraege[] = new SearchResultEntry(
 				'',
 				$t['betreff'] !== '' ? $t['betreff'] : $this->l->t('(no subject)'),
-				trim(($t['absender_name'] !== '' ? $t['absender_name'] : $t['absender']) . ' · ' . date('d.m.Y', $t['datum'])),
+				trim(($t['absender_name'] !== '' ? $t['absender_name'] : $t['absender']) . ' · ' . $this->datumFormat->formatDate((int)$t['datum'], 'medium')),
 				$this->url->linkToRouteAbsolute('mailarchiv.seite.index') . '#/mail/' . $t['id'],
 				'icon-mail',
 			);

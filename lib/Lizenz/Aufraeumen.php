@@ -9,12 +9,14 @@ declare(strict_types=1);
 namespace OCA\MailArchiv\Lizenz;
 
 use OCP\BackgroundJob\IJobList;
+use OCP\IAppConfig;
 use OCP\IConfig;
 use OCP\Migration\IOutput;
 use OCP\Migration\IRepairStep;
 
 /**
- * Reparaturschritt <uninstall>: löscht alle lizenz_*-Werte, den Prüfjob und die Benachrichtigungen. Kein Netzaufruf.
+ * Reparaturschritt <uninstall>: löscht alle lizenz_*-Werte, den Prüfjob und die Benachrichtigungen, schaltet die
+ * anonyme Nutzungsstatistik aus (Kennung weg). Kein Netzaufruf.
  *
  * Achtung: Nextcloud führt Uninstall-Schritte schon beim DEAKTIVIEREN aus (AppManager::disableApp). Deaktiviert
  * Nextcloud die App selbst während eines Upgrades (Wartungsmodus), wird nichts gelöscht – sonst wäre der Schlüssel
@@ -28,6 +30,7 @@ class Aufraeumen implements IRepairStep {
 		private IJobList $jobList,
 		private Meldungen $meldungen,
 		private IConfig $config,
+		private ?IAppConfig $appConfig = null,
 	) {
 	}
 
@@ -45,6 +48,9 @@ class Aufraeumen implements IRepairStep {
 		$this->speicher->allesLoeschen();
 		$this->jobList->remove(LizenzPruefJob::class);
 		$this->meldungen->alleZurueckziehen();
+		foreach (Statistik::ALLE as $k) {
+			$this->appConfig?->deleteKey(Paket::APP_ID, $k);
+		}
 		$output->info('Licence data of ' . Paket::APP_ID . ' removed.');
 	}
 }

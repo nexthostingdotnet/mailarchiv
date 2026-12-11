@@ -7,7 +7,9 @@ declare(strict_types=1);
 
 namespace OCA\MailArchiv\AppInfo;
 
+use OCA\MailArchiv\Diagnose\AppDiagnose;
 use OCA\MailArchiv\Listener\KontoGeloeschtListener;
+use OCA\MailArchiv\Lizenz\DiagnoseQuelle;
 use OCA\MailArchiv\Lizenz\FunktionenQuelle;
 use OCA\MailArchiv\Lizenz\Notifier;
 use OCA\MailArchiv\Lizenz\PlusMiddleware;
@@ -38,6 +40,7 @@ class Application extends App implements IBootstrap {
 		}
 		// Lizenzpaket (lib/Lizenz, erzeugt aus pakete/lizenz): Plus-Funktionen der App und Benachrichtigungen
 		$context->registerServiceAlias(FunktionenQuelle::class, Funktionen::class);
+		$context->registerServiceAlias(DiagnoseQuelle::class, AppDiagnose::class);
 		// #[Plus(…)] an Controller-Methoden serverseitig durchsetzen (403 plus_noetig, bevor der Controller läuft);
 		// PlusMiddleware des Lizenzpakets (antwortet bei OCS-Routen selbst mit fertiger OCS-Antwort)
 		$context->registerMiddleware(PlusMiddleware::class);

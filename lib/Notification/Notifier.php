@@ -64,7 +64,7 @@ class Notifier implements INotifier {
 				$notification->setParsedSubject(($p['was'] ?? '') === 'kette'
 					? $l->n('Mail archive: the log chain has not been checked completely for %n day', 'Mail archive: the log chain has not been checked completely for %n days', (int)($p['tage'] ?? 0))
 					: $l->n('Mail archive: the log and the mails have not been compared completely for %n day', 'Mail archive: the log and the mails have not been compared completely for %n days', (int)($p['tage'] ?? 0)));
-				$notification->setParsedMessage($l->t('The daily check stops when its time is up and continues the next day. Run „occ mailarchiv:pruefen --voll“ or give background jobs more time.'));
+				$notification->setParsedMessage($l->t('The daily check stops when its time is up and continues the next day. Run “occ mailarchiv:pruefen --voll” or give background jobs more time.'));
 				break;
 			case 'index_fehler':
 				$notification->setParsedSubject($l->n('Mail archive: %n mail could not be indexed', 'Mail archive: %n mails could not be indexed', (int)($p['anzahl'] ?? 0)));

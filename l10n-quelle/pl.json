@@ -506,7 +506,7 @@
 	"The archive retries automatically. Check the access data on the mailbox page.": "Archiwum ponawia próbę automatycznie. Sprawdź dane dostępu na stronie skrzynki.",
 	"The checksum does not match! The administration has been informed.": "Suma kontrolna się nie zgadza! Administracja została poinformowana.",
 	"The checksum matches. The mail is unchanged since archiving.": "Suma kontrolna się zgadza. Wiadomość nie zmieniła się od czasu archiwizacji.",
-	"The daily check stops when its time is up and continues the next day. Run „occ mailarchiv:pruefen --voll“ or give background jobs more time.": "Codzienne sprawdzanie zatrzymuje się, gdy skończy się jego czas, i kontynuuje następnego dnia. Uruchom „occ mailarchiv:pruefen --voll” lub daj zadaniom w tle więcej czasu.",
+	"The daily check stops when its time is up and continues the next day. Run “occ mailarchiv:pruefen --voll” or give background jobs more time.": "Codzienne sprawdzanie zatrzymuje się, gdy skończy się jego czas, i kontynuuje następnego dnia. Uruchom „occ mailarchiv:pruefen --voll” lub daj zadaniom w tle więcej czasu.",
 	"The file was not found in your files.": "Nie znaleziono pliku w Twoich plikach.",
 	"The first matching rule decides. New mails are classified when archived.": "Decyduje pierwsza pasująca reguła. Nowe wiadomości są klasyfikowane podczas archiwizacji.",
 	"The import was queued.": "Import został dodany do kolejki.",

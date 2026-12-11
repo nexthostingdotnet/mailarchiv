@@ -12,14 +12,15 @@ use OCP\Http\Client\IClientService;
 use OCP\IConfig;
 
 /**
- * HTTP zum Lizenzserver. Kennt nur vier Endpunkte, nur POST mit JSON, Zeitlimit 10 s, keine Weiterleitungen,
+ * HTTP zum Lizenzserver. Kennt nur fünf Endpunkte, nur POST mit JSON, Zeitlimit 10 s, keine Weiterleitungen,
  * TLS-Prüfung und Proxy wie in der Nextcloud eingestellt, Antwort höchstens 8 KB.
- * Wird ausschließlich von LizenzDienst aufgerufen – nie beim normalen Seitenaufruf.
+ * Wird ausschließlich von LizenzDienst und (nur mit Opt-in) Statistik aufgerufen – nie beim normalen Seitenaufruf.
  *
  * @psalm-api
  */
 class Client {
-	public const ENDPUNKTE = ['pruefen', 'test', 'umzug', 'freigeben'];
+	/** statistik: nur mit Opt-in des Admins (Statistik.php), sonst nie */
+	public const ENDPUNKTE = ['pruefen', 'test', 'umzug', 'freigeben', 'statistik'];
 
 	public function __construct(
 		private IClientService $clientService,
@@ -51,7 +52,7 @@ class Client {
 	}
 
 	/**
-	 * @param array<string, int|string> $felder
+	 * @param array<string, mixed> $felder
 	 * @return array<array-key, mixed> dekodiertes JSON einer HTTP-200-Antwort
 	 * @throws LizenzFehler netz, server_429, server_5xx, server_antwort
 	 */

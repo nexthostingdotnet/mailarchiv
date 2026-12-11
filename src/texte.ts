@@ -28,6 +28,22 @@ export function datum(s: number | null | undefined): string {
 	return new Intl.DateTimeFormat(getCanonicalLocale(), { dateStyle: 'medium' }).format(new Date(s * 1000))
 }
 
+/** Tag „JJJJ-MM-TT“ (z. B. der Tag eines Siegels) als Datum in der Sprache des Nutzers; Unlesbares bleibt, wie es ist. */
+export function tagDatum(tag: string | null | undefined): string {
+	if (!tag) {
+		return '–'
+	}
+	const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tag)
+	if (m === null) {
+		return tag
+	}
+	const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])))
+	if (d.getUTCMonth() !== Number(m[2]) - 1) {
+		return tag
+	}
+	return new Intl.DateTimeFormat(getCanonicalLocale(), { dateStyle: 'medium', timeZone: 'UTC' }).format(d)
+}
+
 /** Unix-Sekunden als Datum mit Uhrzeit. */
 export function datumZeit(s: number | null | undefined): string {
 	if (!s) {

@@ -61,6 +61,8 @@ export interface PlusStand {
 	gesendet: Gesendet
 	links: { shop: string, kundenbereich: string }
 	jetzt: string
+	/** echter Nextcloud-Admin (nicht nur delegiert): sieht Diagnose und Statistik */
+	echter_admin?: boolean
 }
 
 /** Antwort jeder Aktion: fehler = lokaler/technischer Grund, abgelehnt = Grund des Lizenzservers (signiert). */

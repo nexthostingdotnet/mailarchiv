@@ -16,7 +16,7 @@
 		"_The trial runs for %n more day (until {datum})._::_The trial runs for %n more days (until {datum})._": {
 			"plural": true,
 			"fundstellen": [
-				"ui/PlusSeite.vue:244"
+				"ui/PlusSeite.vue:246"
 			]
 		},
 		"(active)": {
@@ -91,10 +91,22 @@
 				"ui/plusTexte.ts:21"
 			]
 		},
+		"a random identifier that is created only for this purpose (not derived from this Nextcloud, its address or a license key)": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:65"
+			]
+		},
 		"A random number": {
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusWasGesendetWird.vue:72"
+			]
+		},
+		"A text report for our support: versions, settings, background jobs and recent errors of this app. It contains no names, email or web addresses, contents, passwords or keys. Nothing is sent automatically: you read the report and send it to us yourself if you want.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:13"
 			]
 		},
 		"All data stays readable and exportable. Only new Plus actions are paused.": {
@@ -121,6 +133,12 @@
 				"ui/plusTexte.ts:82"
 			]
 		},
+		"Anonymous usage statistics": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:49"
+			]
+		},
 		"App and version": {
 			"plural": false,
 			"fundstellen": [
@@ -142,13 +160,37 @@
 		"Cancel": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:278"
+				"ui/PlusSeite.vue:280"
 			]
 		},
 		"Check now": {
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusSeite.vue:151"
+			]
+		},
+		"Copied to the clipboard.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:44"
+			]
+		},
+		"Copy": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:37"
+			]
+		},
+		"Create new identifier": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:82"
+			]
+		},
+		"Create report": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:19"
 			]
 		},
 		"Customer area": {
@@ -158,16 +200,40 @@
 				"ui/PlusSeite.vue:162"
 			]
 		},
+		"Diagnostic report": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:12"
+			]
+		},
+		"Download": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:40"
+			]
+		},
 		"Ends on": {
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusStand.vue:29"
 			]
 		},
+		"Exactly these data would be sent now:": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:93"
+			]
+		},
 		"Free trial": {
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusStand.vue:22"
+			]
+		},
+		"Helps us to see which versions and functions are in use. Off unless you switch it on.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:50"
 			]
 		},
 		"If our server cannot be reached, Plus keeps running for 14 days. If Plus ends, all data stays readable and exportable.": {
@@ -204,6 +270,12 @@
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusStand.vue:40"
+			]
+		},
+		"Last sent: {zeit}": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:86"
 			]
 		},
 		"License key": {
@@ -255,6 +327,12 @@
 				"ui/PlusWasGesendetWird.vue:87"
 			]
 		},
+		"Never sent: names, email addresses, the address of this Nextcloud, contents, files or exact numbers. Our server does not store the IP address of the request. Data is deleted after 13 months. Switching off stops the sending at once and deletes the identifier.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:71"
+			]
+		},
 		"new for every request": {
 			"plural": false,
 			"fundstellen": [
@@ -279,6 +357,12 @@
 				"ui/plusTexte.ts:19"
 			]
 		},
+		"Not sent yet. The first sending happens with one of the next background jobs.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:86"
+			]
+		},
 		"Only the Plus features are switched off. All data stays readable and exportable.": {
 			"plural": false,
 			"fundstellen": [
@@ -300,7 +384,7 @@
 		"Our license server could not be reached for 14 days, so Plus was paused. It starts again with the next successful check.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:266"
+				"ui/PlusSeite.vue:268"
 			]
 		},
 		"Our license server could not be reached.": {
@@ -324,7 +408,7 @@
 		"Our license server has not been reachable since {zeit}. Plus keeps running unchanged until {frist}.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:247"
+				"ui/PlusSeite.vue:249"
 			]
 		},
 		"Our license server reported an internal error.": {
@@ -410,13 +494,19 @@
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusSeite.vue:157",
-				"ui/PlusSeite.vue:279"
+				"ui/PlusSeite.vue:281"
 			]
 		},
 		"Remove license key?": {
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusSeite.vue:184"
+			]
+		},
+		"Report": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:26"
 			]
 		},
 		"Requests currently go to: {ziel}": {
@@ -429,6 +519,18 @@
 			"plural": false,
 			"fundstellen": [
 				"ui/PlusSeite.vue:140"
+			]
+		},
+		"Send anonymous usage statistics": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:60"
+			]
+		},
+		"Show example": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:75"
 			]
 		},
 		"So that the answer belongs to this request. The random number of the previous answer is sent along, so that we notice if two installations share one key.": {
@@ -494,7 +596,7 @@
 		"The free trial has ended.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:261"
+				"ui/PlusSeite.vue:263"
 			]
 		},
 		"The free version keeps working without a license. Plus adds the functions listed below.": {
@@ -506,13 +608,19 @@
 		"The key was removed.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:274"
+				"ui/PlusSeite.vue:276"
 			]
 		},
 		"The key was saved.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:270"
+				"ui/PlusSeite.vue:272"
+			]
+		},
+		"The last attempt failed and will be repeated later.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:88"
 			]
 		},
 		"The license is being checked. Plus starts again as soon as our license server has answered.": {
@@ -530,7 +638,7 @@
 		"The license now belongs to this Nextcloud.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:273"
+				"ui/PlusSeite.vue:275"
 			]
 		},
 		"The license server did not send a trial key. Nothing was changed.": {
@@ -548,7 +656,13 @@
 		"The license was checked.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:272"
+				"ui/PlusSeite.vue:274"
+			]
+		},
+		"the number of users and of objects of this app only as a rough range, for example 11-50": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:68"
 			]
 		},
 		"The PHP extension sodium is missing on this server, so license answers cannot be verified.": {
@@ -556,6 +670,18 @@
 			"fundstellen": [
 				"ui/PlusSeite.vue:24",
 				"ui/plusTexte.ts:26"
+			]
+		},
+		"The report could not be created. Please try again later.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:23"
+			]
+		},
+		"The setting could not be loaded or saved. Please reload the page.": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:52"
 			]
 		},
 		"The stored license answer could not be verified. Please check the license again.": {
@@ -567,7 +693,13 @@
 		"The subscription ended on {datum}.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:264"
+				"ui/PlusSeite.vue:266"
+			]
+		},
+		"this app and its version, the main versions of Nextcloud and PHP, the database type and the default language": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:66"
 			]
 		},
 		"This does not look like a license key. Please copy it again from your customer area.": {
@@ -673,6 +805,24 @@
 				"ui/PlusWasGesendetWird.vue:12"
 			]
 		},
+		"When switched on, this Nextcloud sends the following to {ziel} at most once a week:": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:63"
+			]
+		},
+		"whether Plus is active": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:67"
+			]
+		},
+		"which functions of this app are set up (yes or no)": {
+			"plural": false,
+			"fundstellen": [
+				"ui/DiagnoseSeite.vue:69"
+			]
+		},
 		"With a key or a trial it asks {server} (servers in Germany) once a day and sends only:": {
 			"plural": false,
 			"fundstellen": [
@@ -700,7 +850,7 @@
 		"Your free trial has started.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:271"
+				"ui/PlusSeite.vue:273"
 			]
 		}
 	}
