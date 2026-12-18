@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/ui/plusTexte.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/ui/plusTexte.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Ein Satz je Fehler- bzw. Ablehnungsgrund (Quelltexte Englisch, übersetzt über l10n-quelle). Gründe siehe
 // docs/SCHNITTSTELLE.md (grund) und LizenzFehler im PHP-Teil.
@@ -56,6 +56,9 @@ export function ablehnungText(grund: string): string {
 		return t('mailarchiv', 'This key belongs to a different app.')
 	case 'test_verbraucht':
 		return t('mailarchiv', 'The free trial has already been used for this Nextcloud.')
+	case 'test_fortsetzen_max':
+		// Lizenzserver: test_verbraucht mit Hinweis fortsetzen_max (nur für die eigene Nextcloud)
+		return t('mailarchiv', 'The free trial was paused and continued 5 times already, so it cannot be continued again. You can buy Plus in our shop.')
 	default:
 		return t('mailarchiv', 'Our license server did not accept this key.')
 	}
@@ -93,6 +96,7 @@ export function inhaltName(paket: string): string {
 	case 'laenderprofile': return t('mailarchiv', 'Country profiles')
 	case 'codelisten': return t('mailarchiv', 'Code lists')
 	case 'aufbewahrung': return t('mailarchiv', 'Retention suggestions')
+	case 'cra_fristen': return t('mailarchiv', 'CRA reporting deadlines')
 	default: return paket
 	}
 }

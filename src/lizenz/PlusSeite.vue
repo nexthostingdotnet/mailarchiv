@@ -1,7 +1,7 @@
 <!--
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
-  - Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/ui/PlusSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+  - Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/ui/PlusSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
   -
   - Einstellungsabschnitt „Plus“ (PLAN-0 6.3) mit allen Zuständen. Bekommt den Admin-Stand als Initial State „plus“
   - (AdminSettings::getForm → Uebersicht::fuerAdmin). Der Klartext-Schlüssel steht nur im Eingabefeld und wird nach
@@ -86,6 +86,18 @@
 						<a :href="stand.links.kundenbereich" target="_blank" rel="noreferrer noopener">{{ t('mailarchiv', 'Customer area') }}<span aria-hidden="true"> ↗</span><span class="hidden-visually"> {{ t('mailarchiv', '(opens in a new tab)') }}</span></a>
 					</p>
 				</NcNoteCard>
+			</div>
+
+			<!-- Ergebnis der letzten Aktion: gleich unter dem Zustand, nicht unten nach den gepflegten Inhalten -->
+			<div ref="meldungRef"
+				class="plus-seite__meldung"
+				tabindex="-1"
+				data-test="meldung">
+				<div :role="meldung?.typ === 'error' ? 'alert' : 'status'" aria-live="polite">
+					<NcNoteCard v-if="meldung" :type="meldung.typ">
+						{{ meldung.text }}
+					</NcNoteCard>
+				</div>
 			</div>
 
 			<PlusStand v-if="stand.zustand !== 'keine'" :stand="stand" />
@@ -189,18 +201,6 @@
 				</NcButton>
 			</div>
 
-			<!-- Ergebnis der letzten Aktion -->
-			<div ref="meldungRef"
-				class="plus-seite__meldung"
-				tabindex="-1"
-				data-test="meldung">
-				<div :role="meldung?.typ === 'error' ? 'alert' : 'status'" aria-live="polite">
-					<NcNoteCard v-if="meldung" :type="meldung.typ">
-						{{ meldung.text }}
-					</NcNoteCard>
-				</div>
-			</div>
-
 			<PlusWasGesendetWird :gesendet="stand.gesendet"
 				:inhalte="(stand.inhalte?.length ?? 0) > 0"
 				:anker="stand.funktionen.some(f => f.name === 'anker')"
@@ -291,7 +291,7 @@ const leadText = computed(() => {
 const dialogText = computed(() => {
 	const s = stand.value
 	if (s.schluessel_art === 'T' && s.gueltig_bis !== null && Date.parse(s.gueltig_bis) > Date.parse(s.jetzt)) {
-		return t('mailarchiv', 'Plus stops on this Nextcloud at once. Your data stays. You can continue your free trial here until {datum}.', { datum: datum(s.gueltig_bis) })
+		return t('mailarchiv', 'Plus stops on this Nextcloud at once. Your data stays. You can continue your free trial here until {datum}. A trial can be paused at most 5 times.', { datum: datum(s.gueltig_bis) })
 	}
 	if (s.schluessel_art === 'T') {
 		return t('mailarchiv', 'Plus stops on this Nextcloud at once. Your data stays.')

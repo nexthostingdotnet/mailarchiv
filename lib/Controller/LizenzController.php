@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/php/Controller/LizenzController.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/php/Controller/LizenzController.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Controller;
 
@@ -145,9 +145,17 @@ class LizenzController extends Controller {
 		return new JSONResponse([
 			'fehler' => null,
 			// Ablehnung durch den Server (test_verbraucht …), ohne dass sich der Stand ändert
-			'abgelehnt' => $antwort instanceof Antwort && !$antwort->gueltig ? $antwort->grund : null,
+			'abgelehnt' => $antwort instanceof Antwort && !$antwort->gueltig ? self::ablehnung($antwort) : null,
 			'stand' => $this->uebersicht->fuerAdmin(),
 		]);
+	}
+
+	/** Grund fürs UI; „test_verbraucht“ mit Hinweis „fortsetzen_max“ heißt: nur die Grenze fürs Fortsetzen ist erreicht. */
+	public static function ablehnung(Antwort $antwort): ?string {
+		if ($antwort->grund === 'test_verbraucht' && $antwort->hinweis === 'fortsetzen_max') {
+			return 'test_fortsetzen_max';
+		}
+		return $antwort->grund;
 	}
 
 	/** @psalm-return 400|409|429|502|503 */

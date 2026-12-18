@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/tests/LizenzDienstTest.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/tests/LizenzDienstTest.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Tests\Unit\Lizenz;
 
+use OCA\MailArchiv\Controller\LizenzController;
 use OCA\MailArchiv\Lizenz\Instanz;
 use OCA\MailArchiv\Lizenz\LizenzFehler;
 use OCA\MailArchiv\Lizenz\Paket;
@@ -291,6 +292,28 @@ class LizenzDienstTest extends LizenzTestCase {
 		sort($k);
 		$this->assertSame([Speicher::GESENDET, Speicher::TEST_GENUTZT], $k, 'nur die gesendete Nonce (Sicherheit-3, Befund 59) und der Test-Merker');
 		$this->assertSame(Zustand::Keine, $lizenz->zustand());
+	}
+
+	/** Erik 18.12.: Grenze fürs Fortsetzen erreicht → das UI bekommt einen eigenen Grund; ohne Hinweis bleibt es „test_verbraucht“. */
+	public function testFortsetzenGrenzeEigenerGrundFuersUi(): void {
+		$this->server = function (string $endpunkt, array $felder): array {
+			$d = $this->daten($endpunkt, $felder);
+			$d['gueltig'] = false;
+			$d['grund'] = 'test_verbraucht';
+			$d['hinweis'] = 'fortsetzen_max';
+			$d['schluessel'] = null;
+			$d['schluessel_fp'] = null;
+			return $this->umschlag($d);
+		};
+		[$dienst] = $this->dienst();
+		$a = $dienst->testStarten();
+		$this->assertSame('test_verbraucht', $a->grund);
+		$this->assertSame('test_fortsetzen_max', LizenzController::ablehnung($a));
+		$this->assertArrayHasKey(Speicher::TEST_GENUTZT, $this->ablage);
+
+		$this->serverLehntAb('test_verbraucht');
+		[$dienst] = $this->dienst();
+		$this->assertSame('test_verbraucht', LizenzController::ablehnung($dienst->testStarten()));
 	}
 
 	/** Erik 18.12.: laufender Test entfernt → „fortsetzen bis“ gemerkt; neuer Start löscht die Merker. */

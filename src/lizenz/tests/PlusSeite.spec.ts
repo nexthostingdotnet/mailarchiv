@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/ui/tests/PlusSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/ui/tests/PlusSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Plus-Seite: jeder Zustand aus PLAN-0 6.3 einmal, dazu die Aktionen (Passwortabfrage, Fehler, Ablehnung).
 import type { PlusStand } from '../lizenzApi.ts'
@@ -243,7 +243,27 @@ describe('Aktionen', () => {
 		await knopf(w, 'entfernen').trigger('click')
 		await flushPromises()
 		expect(document.body.textContent).toContain('You can continue your free trial here until')
+		expect(document.body.textContent).toContain('A trial can be paused at most 5 times.')
 		expect(document.body.textContent).not.toContain('can be used on another Nextcloud')
+	})
+
+	it('Fortsetzen-Grenze erreicht: eigene Meldung statt „schon genutzt“', async () => {
+		axiosMock.request.mockResolvedValue({ data: { fehler: null, abgelehnt: 'test_fortsetzen_max', stand: standFuer('keine', { test_genutzt: true }) } })
+		const w = seite(standFuer('keine', { test_fortsetzen_bis: plus(20), test_genutzt: true }))
+		await knopf(w, 'test').trigger('click')
+		await flushPromises()
+		expect(knopf(w, 'meldung').text()).toContain('paused and continued 5 times already')
+		expect(knopf(w, 'kaufen').exists()).toBe(true)
+	})
+
+	it('Meldung steht direkt unter dem Zustand, vor den Plus-Funktionen', async () => {
+		axiosMock.request.mockResolvedValue({ data: { fehler: null, abgelehnt: 'test_verbraucht', stand: standFuer('keine') } })
+		const w = seite(standFuer('keine'))
+		await knopf(w, 'test').trigger('click')
+		await flushPromises()
+		const html = w.html()
+		expect(html.indexOf('data-test="meldung"')).toBeLessThan(html.indexOf('data-test="funktionen"'))
+		expect(html.indexOf('data-test="zustand"')).toBeLessThan(html.indexOf('data-test="meldung"'))
 	})
 
 	it('Passwortabfrage abgebrochen: keine Anfrage, keine Meldung', async () => {
@@ -333,5 +353,11 @@ describe('Gepflegte Inhalte', () => {
 		const ohne = seite(standFuer('keine', { inhalte: [inhalt('ohne_plus')] }))
 		expect(knopf(ohne, 'inhalte').text()).toContain('built-in content')
 		expect(knopf(ohne, 'inhalte-holen').exists()).toBe(false)
+	})
+
+	it('CRA-Paket der Meldestelle mit lesbarem Namen, nie roh', () => {
+		const w = seite(standFuer('aktiv', { inhalte: [{ ...inhalt('aktuell'), paket: 'cra_fristen' }] }))
+		expect(knopf(w, 'inhalte').text()).toContain('CRA reporting deadlines')
+		expect(knopf(w, 'inhalte').text()).not.toContain('cra_fristen')
 	})
 })

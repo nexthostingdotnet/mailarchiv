@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.2 – 2026-12-18
+
+- Plus page: the result of an action (for example starting the trial) appears right below the status, no longer at the bottom of the page.
+- Plus page: a free trial can be paused at most 5 times. The dialog for removing the key says so, and after the 5th time the page explains why the trial cannot be continued again.
+
 ## 0.6.1 – 2026-12-18
 
 - Plus page: if you remove the key of a running free trial, you can continue the trial on the same Nextcloud until its original end date (button "Continue free trial"). The confirmation dialog says so.
