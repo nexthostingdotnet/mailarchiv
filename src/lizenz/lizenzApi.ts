@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/lizenzApi.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/ui/lizenzApi.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Aufrufe der Plus-Routen (lib/Controller/LizenzController.php). Alle Routen sind nur für Admins; @nextcloud/axios
 // schickt das CSRF-Token selbst mit. Schreibende Aktionen fragen vorher nach dem Passwort (Nextcloud-Dialog, 30 Minuten
@@ -69,6 +69,10 @@ export interface PlusStand {
 	letzter_erfolg: string | null
 	letzter_versuch: string | null
 	letzter_fehler: string | null
+	/** Lizenzserver hat „test_verbraucht“ gemeldet: kein Test-Knopf mehr */
+	test_genutzt?: boolean
+	/** laufender Test wurde entfernt; bis dahin lässt er sich hier fortsetzen */
+	test_fortsetzen_bis?: string | null
 	testmodus: boolean
 	sodium: boolean
 	gesendet: Gesendet

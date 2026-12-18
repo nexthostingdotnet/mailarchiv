@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/LizenzDienst.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/php/LizenzDienst.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -122,6 +122,9 @@ class LizenzDienst {
 			if ($antwort->gueltig) {
 				throw new LizenzFehler('test_ohne_schluessel');
 			}
+			if ($antwort->grund === 'test_verbraucht') {
+				$this->speicher->testGenutztMerken($this->zeit->getTime());
+			}
 			$this->logger->info('Teststart abgelehnt: {grund}', ['app' => Paket::APP_ID, 'grund' => (string)$antwort->grund]);
 			return $antwort;
 		}
@@ -130,6 +133,7 @@ class LizenzDienst {
 		}
 		$this->speicher->speichern($antwort->schluessel, $antwort, $instanz->instanz, $this->zeit->getTime());
 		$this->lizenz->vergessen();
+		$this->speicher->testMerkerLoeschen();
 		$this->logger->info('Test gestartet ({fp})', ['app' => Paket::APP_ID, 'fp' => Schluessel::fingerabdruck($antwort->schluessel)]);
 		return $antwort;
 	}
@@ -250,6 +254,10 @@ class LizenzDienst {
 	/** Schlüssel entfernen: Bindung beim Server lösen (Fehler egal), danach alles lokal löschen. */
 	public function entfernen(): void {
 		$schluessel = $this->speicher->schluessel();
+		// Erik 18.12.: ein laufender Test lässt sich auf dieser Nextcloud bis zu seinem Ende fortsetzen. Der Server gibt ihn
+		// derselben Kennung zurück, auch wenn die Freigabe hier nicht ankam (dann löst er die alte Bindung selbst).
+		$istTest = $schluessel !== null && Schluessel::art($schluessel) === 'T';
+		$testBis = $istTest ? ($this->lizenz->gueltigBis() ?? 0) : 0;
 		if ($schluessel !== null && $this->lizenz->sodiumVorhanden()) {
 			try {
 				$nonce = self::nonce();
@@ -261,6 +269,11 @@ class LizenzDienst {
 		}
 		$this->speicher->allesLoeschen();
 		$this->lizenz->vergessen();
+		if ($istTest && $testBis > $this->zeit->getTime()) {
+			$this->speicher->testFortsetzenMerken($testBis);
+		} elseif ($istTest) {
+			$this->speicher->testGenutztMerken($this->zeit->getTime());
+		}
 		if ($schluessel !== null) {
 			$this->logger->info('Lizenzschlüssel entfernt ({fp})', ['app' => Paket::APP_ID, 'fp' => Schluessel::fingerabdruck($schluessel)]);
 		}

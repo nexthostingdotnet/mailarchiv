@@ -1,7 +1,7 @@
 <!--
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
-  - Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/PlusSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+  - Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/ui/PlusSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
   -
   - Einstellungsabschnitt „Plus“ (PLAN-0 6.3) mit allen Zuständen. Bekommt den Admin-Stand als Initial State „plus“
   - (AdminSettings::getForm → Uebersicht::fuerAdmin). Der Klartext-Schlüssel steht nur im Eingabefeld und wird nach
@@ -31,8 +31,8 @@
 			<!-- Zustand -->
 			<div class="plus-seite__zustand" data-test="zustand" :data-zustand="stand.zustand">
 				<template v-if="stand.zustand === 'keine'">
-					<p class="plus-seite__lead">
-						{{ t('mailarchiv', 'Plus is not active. You can test it for 30 days for free, without payment details.') }}
+					<p class="plus-seite__lead" data-test="lead">
+						{{ leadText }}
 					</p>
 				</template>
 
@@ -101,20 +101,28 @@
 					<span class="hidden-visually">{{ f.an ? t('mailarchiv', '(active)') : t('mailarchiv', '(not active)') }}</span>
 				</li>
 			</ul>
-			<p v-if="stand.zustand === 'keine'">
+			<p v-if="stand.zustand === 'keine' && !testGenutzt">
 				<a :href="stand.links.shop" target="_blank" rel="noreferrer noopener">{{ t('mailarchiv', 'Prices and plans') }}<span aria-hidden="true"> ↗</span><span class="hidden-visually"> {{ t('mailarchiv', '(opens in a new tab)') }}</span></a>
 			</p>
 
 			<!-- Aktionen -->
 			<div v-if="stand.zustand === 'keine'" class="plus-seite__knoepfe">
-				<NcButton variant="primary"
+				<NcButton v-if="!testGenutzt"
+					variant="primary"
 					:disabled="gesperrt"
 					data-test="test"
 					@click="ausfuehrenUnd('test')">
 					<template v-if="laeuft === 'test'" #icon>
 						<NcLoadingIcon :size="20" />
 					</template>
-					{{ t('mailarchiv', 'Test for 30 days for free') }}
+					{{ testFortsetzbar ? t('mailarchiv', 'Continue free trial') : t('mailarchiv', 'Test for 30 days for free') }}
+				</NcButton>
+				<NcButton v-else
+					variant="primary"
+					:href="stand.links.shop"
+					target="_blank"
+					data-test="kaufen">
+					{{ t('mailarchiv', 'Buy Plus') }}<span aria-hidden="true">&nbsp;&#x2197;&#xFE0E;</span><span class="hidden-visually"> {{ t('mailarchiv', '(opens in a new tab)') }}</span>
 				</NcButton>
 			</div>
 
@@ -203,7 +211,7 @@
 		<NcDialog v-if="dialogOffen"
 			v-model:open="dialogOffen"
 			:name="t('mailarchiv', 'Remove license key?')"
-			:message="t('mailarchiv', 'Plus stops on this Nextcloud at once. Your data stays. The key is released and can be used on another Nextcloud.')"
+			:message="dialogText"
 			:buttons="dialogKnoepfe" />
 	</NcSettingsSection>
 	<DiagnoseSeite v-if="bereit && stand.echter_admin === true" />
@@ -262,6 +270,35 @@ const gesperrt = computed(() => laeuft.value !== null || !stand.value.sodium)
 const hinweis = computed(() => (stand.value.hinweis && stand.value.hinweis !== 'wird_geprueft' ? hinweisText(stand.value.hinweis) : ''))
 const schluesselFeld = computed(() => ['keine', 'test', 'abgelaufen', 'gesperrt', 'belegt'].includes(stand.value.zustand))
 
+/** laufender Test wurde entfernt und lässt sich hier fortsetzen (Erik 18.12.) */
+const testFortsetzbar = computed(() => {
+	const bis = stand.value.test_fortsetzen_bis
+	return typeof bis === 'string' && Date.parse(bis) > Date.parse(stand.value.jetzt)
+})
+/** Lizenzserver hat „test_verbraucht“ gemeldet: statt des Test-Knopfs „Plus kaufen“ */
+const testGenutzt = computed(() => stand.value.test_genutzt === true && !testFortsetzbar.value)
+
+const leadText = computed(() => {
+	if (testFortsetzbar.value) {
+		return t('mailarchiv', 'Plus is not active. Your free trial is paused. You can continue it here until {datum}.', { datum: datum(stand.value.test_fortsetzen_bis ?? null) })
+	}
+	if (testGenutzt.value) {
+		return t('mailarchiv', 'Plus is not active. The free trial has already been used on this Nextcloud. You can buy Plus in our shop.')
+	}
+	return t('mailarchiv', 'Plus is not active. You can test it for 30 days for free, without payment details.')
+})
+
+const dialogText = computed(() => {
+	const s = stand.value
+	if (s.schluessel_art === 'T' && s.gueltig_bis !== null && Date.parse(s.gueltig_bis) > Date.parse(s.jetzt)) {
+		return t('mailarchiv', 'Plus stops on this Nextcloud at once. Your data stays. You can continue your free trial here until {datum}.', { datum: datum(s.gueltig_bis) })
+	}
+	if (s.schluessel_art === 'T') {
+		return t('mailarchiv', 'Plus stops on this Nextcloud at once. Your data stays.')
+	}
+	return t('mailarchiv', 'Plus stops on this Nextcloud at once. Your data stays. The key is released and can be used on another Nextcloud.')
+})
+
 const testText = computed(() => {
 	const tage = tageBis(stand.value.gueltig_bis, stand.value.jetzt)
 	return n('mailarchiv', 'The trial runs for %n more day (until {datum}).', 'The trial runs for %n more days (until {datum}).', tage, { datum: datum(stand.value.gueltig_bis) })
@@ -315,6 +352,7 @@ async function ausfuehrenUnd(aktion: Aktion): Promise<void> {
 	}
 	laeuft.value = aktion
 	meldung.value = null
+	const fortsetzen = aktion === 'test' && testFortsetzbar.value
 	try {
 		const ergebnis = await ausfuehren(aktion, aktion === 'speichern' ? eingabe.value : undefined)
 		stand.value = ergebnis.stand
@@ -324,7 +362,7 @@ async function ausfuehrenUnd(aktion: Aktion): Promise<void> {
 		} else if (ergebnis.abgelehnt) {
 			meldung.value = { typ: 'warning', text: ablehnungText(ergebnis.abgelehnt) }
 		} else {
-			meldung.value = { typ: 'success', text: ERFOLG[aktion]() }
+			meldung.value = { typ: 'success', text: fortsetzen ? t('mailarchiv', 'Your free trial is running again.') : ERFOLG[aktion]() }
 		}
 		if (aktion === 'speichern' && !ergebnis.fehler) {
 			eingabe.value = ''
@@ -429,6 +467,11 @@ async function ausfuehrenUnd(aktion: Aktion): Promise<void> {
 
 .plus-seite a {
 	text-decoration: underline;
+}
+
+/* NcButton mit href (z. B. „Plus kaufen“) ist ein <a>, aber ein Knopf: ohne Unterstrich */
+.plus-seite a.button-vue {
+	text-decoration: none;
 }
 
 .plus-seite p {

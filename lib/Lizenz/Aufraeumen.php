@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/Aufraeumen.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/php/Aufraeumen.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -47,6 +47,7 @@ class Aufraeumen implements IRepairStep {
 			return;
 		}
 		$this->speicher->allesLoeschen();
+		$this->speicher->testMerkerLoeschen();
 		$this->jobList->remove(LizenzPruefJob::class);
 		$this->meldungen->alleZurueckziehen();
 		// gepflegte Inhaltspakete (SCHNITTSTELLE 3.15): Dateien in nh-inhalte und inhalt_*-Werte; kommen nach dem

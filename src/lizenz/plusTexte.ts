@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/plusTexte.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/ui/plusTexte.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Ein Satz je Fehler- bzw. Ablehnungsgrund (Quelltexte Englisch, übersetzt über l10n-quelle). Gründe siehe
 // docs/SCHNITTSTELLE.md (grund) und LizenzFehler im PHP-Teil.
@@ -21,7 +21,7 @@ export function fehlerText(grund: string): string {
 		return t('mailarchiv', 'A license key is already stored. A trial is only possible without a key.')
 	case 'gedrosselt':
 	case 'server_429':
-		return t('mailarchiv', 'Please wait a minute before trying again.')
+		return t('mailarchiv', 'Too many attempts right now. Please try again later.')
 	case 'sodium_fehlt':
 		return t('mailarchiv', 'The PHP extension sodium is missing on this server, so license answers cannot be verified.')
 	case 'netz':

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/tests/LizenzDienstTest.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/tests/LizenzDienstTest.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Tests\Unit\Lizenz;
 
@@ -287,8 +287,59 @@ class LizenzDienstTest extends LizenzTestCase {
 		$a = $dienst->testStarten();
 		$this->assertFalse($a->gueltig);
 		$this->assertSame('test_verbraucht', $a->grund);
-		$this->assertSame([Speicher::GESENDET], array_keys($this->ablage), 'nur die gesendete Nonce (Sicherheit-3, Befund 59)');
+		$k = array_keys($this->ablage);
+		sort($k);
+		$this->assertSame([Speicher::GESENDET, Speicher::TEST_GENUTZT], $k, 'nur die gesendete Nonce (Sicherheit-3, Befund 59) und der Test-Merker');
 		$this->assertSame(Zustand::Keine, $lizenz->zustand());
+	}
+
+	/** Erik 18.12.: laufender Test entfernt → „fortsetzen bis“ gemerkt; neuer Start löscht die Merker. */
+	public function testEntfernterTestLaesstSichFortsetzen(): void {
+		[$dienst, $lizenz] = $this->dienst();
+		$a = $dienst->testStarten();
+		$bis = $lizenz->gueltigBis();
+		$this->assertNotNull($bis);
+		$dienst->entfernen();
+		$this->assertSame('freigeben', end($this->aufrufe)['endpunkt']);
+		$this->assertSame([Speicher::TEST_FORTSETZEN_BIS], array_keys($this->ablage));
+		$this->assertSame($bis, $this->ablage[Speicher::TEST_FORTSETZEN_BIS][0]);
+		[$dienst, $lizenz] = $this->dienst();
+		$dienst->testStarten();
+		$this->assertSame(Zustand::Test, $lizenz->zustand());
+		$this->assertArrayNotHasKey(Speicher::TEST_FORTSETZEN_BIS, $this->ablage);
+		$this->assertArrayNotHasKey(Speicher::TEST_GENUTZT, $this->ablage);
+		$this->assertKeinSchluesselImLog($a->schluessel);
+	}
+
+	/** Freigabe nicht erreicht: Fortsetzen trotzdem (der Server löst die alte Bindung derselben Kennung selbst). */
+	public function testEntfernterTestOhneServerTrotzdemFortsetzbar(): void {
+		[$dienst] = $this->dienst();
+		$dienst->testStarten();
+		$this->serverWirft('netz');
+		[$dienst] = $this->dienst();
+		$dienst->entfernen();
+		$this->assertSame([Speicher::TEST_FORTSETZEN_BIS], array_keys($this->ablage));
+	}
+
+	/** Abgelaufener Test entfernt: als genutzt merken, 7 Tage lang. */
+	public function testAbgelaufenerTestGiltAlsGenutzt(): void {
+		[$dienst] = $this->dienst();
+		$dienst->testStarten();
+		$this->jetzt += 31 * 86400;
+		[$dienst] = $this->dienst();
+		$dienst->entfernen();
+		$this->assertSame([Speicher::TEST_GENUTZT], array_keys($this->ablage));
+		$speicher = $this->speicher();
+		$this->assertTrue($speicher->testGenutzt($this->jetzt));
+		$this->assertFalse($speicher->testGenutzt($this->jetzt + 8 * 86400));
+	}
+
+	/** Kaufschlüssel entfernen setzt keinen Test-Merker. */
+	public function testEntfernterKaufschluesselKeinFortsetzen(): void {
+		[$dienst] = $this->dienst();
+		$dienst->schluesselSetzen($this->kaufSchluessel());
+		$dienst->entfernen();
+		$this->assertSame([], $this->ablage);
 	}
 
 	public function testTestAntwortMitKaufschluesselAbgelehnt(): void {

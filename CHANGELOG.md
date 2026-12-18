@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1 – 2026-12-18
+
+- Plus page: if you remove the key of a running free trial, you can continue the trial on the same Nextcloud until its original end date (button "Continue free trial"). The confirmation dialog says so.
+- Plus page: when the free trial has already been used, the page says so and shows "Buy Plus" instead of the trial button.
+- Plus page: the links "Buy Plus" and "Prices and plans" open the right shop page. The message after too many attempts no longer says "wait a minute".
+
 ## 0.6.0 – 2026-12-11
 
 - New: file archive for receipts, contracts, e-invoices (XRechnung, ZUGFeRD), business letters and annual accounts, as a Plus add-on (50, 250 or 1,000 GB). Files are copied into the app's own storage and protected against unnoticed changes: every file gets an entry in the signed log chain, and the daily check reports changed, missing or added files. Files are not deleted automatically; a deletion needs a reason and the approval of a second person, and is blocked while a legal hold is active. It supports you with retention duties (for example GoBD); it does not replace your own procedure documentation.

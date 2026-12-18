@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/Uebersicht.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/php/Uebersicht.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -97,13 +97,18 @@ class Uebersicht {
 			'letzter_erfolg' => self::iso($this->speicher->letzterErfolg() ?: null),
 			'letzter_versuch' => self::iso($this->speicher->letzterVersuch() ?: null),
 			'letzter_fehler' => $this->speicher->letzterFehler(),
+			// kostenloser Test (Erik 18.12.): schon genutzt bzw. bis wann er sich fortsetzen lässt
+			// abgelaufenes Fortsetzen zählt als genutzt: ein neuer Test käme ohnehin als „test_verbraucht“ zurück
+			'test_genutzt' => $this->speicher->testGenutzt($this->zeit->getTime())
+				|| ($this->speicher->testFortsetzenBis() > 0 && $this->speicher->testFortsetzenBis() <= $this->zeit->getTime()),
+			'test_fortsetzen_bis' => $this->speicher->testFortsetzenBis() > $this->zeit->getTime() ? self::iso($this->speicher->testFortsetzenBis()) : null,
 			'testmodus' => $this->schluessel->testModus(),
 			'sodium' => $this->lizenz->sodiumVorhanden(),
 			'gesendet' => $this->dienst->gesendeteWerte(),
 			// gepflegte Inhaltspakete vom Lizenzserver (SCHNITTSTELLE 3.15)
 			'inhalte' => $this->inhalte?->alleStaende() ?? [],
 			'links' => [
-				'shop' => Paket::SHOP . '/' . Paket::APP_ID,
+				'shop' => Paket::shopSeite(),
 				'kundenbereich' => Paket::KUNDENBEREICH,
 			],
 			'jetzt' => self::iso($this->zeit->getTime()),

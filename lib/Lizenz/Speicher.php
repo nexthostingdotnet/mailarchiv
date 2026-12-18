@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/Speicher.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/php/Speicher.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -39,6 +39,15 @@ class Speicher {
 	public const KETTE = 'lizenz_kette';
 	/** Sicherheit-5, Befund 119: Zeitpunkt der letzten Nachprüfung nach „instanz_belegt“ (höchstens eine am Tag) */
 	public const BELEGT_NACHGEPRUEFT = 'lizenz_belegt_nachgeprueft';
+	/**
+	 * Erik 18.12.: Merker zum kostenlosen Test, überleben „Schlüssel entfernen“ (nicht in ALLE), nur die Deinstallation
+	 * löscht sie. GENUTZT: der Lizenzserver hat „test_verbraucht“ gemeldet. FORTSETZEN_BIS: ein laufender Test wurde
+	 * entfernt; bis zu diesem Zeitpunkt gibt der Server ihn derselben Nextcloud zurück.
+	 */
+	public const TEST_GENUTZT = 'lizenz_test_genutzt';
+	public const TEST_FORTSETZEN_BIS = 'lizenz_test_fortsetzen_bis';
+	public const TEST_GENUTZT_TAGE = 7;
+	public const TEST_MERKER = [self::TEST_GENUTZT, self::TEST_FORTSETZEN_BIS];
 	public const ALLE = [
 		self::SCHLUESSEL, self::UMSCHLAG, self::INSTANZ, self::LETZTER_ERFOLG, self::LETZTER_VERSUCH,
 		self::LETZTER_FEHLER, self::LETZTE_SOFORT, self::GEMELDET, self::ZEIT_MAX, self::GESENDET, self::KETTE,
@@ -186,6 +195,33 @@ class Speicher {
 
 	public function belegtNachgeprueftMerken(int $jetzt): void {
 		$this->appConfig->setValueInt(Paket::APP_ID, self::BELEGT_NACHGEPRUEFT, $jetzt, true);
+	}
+
+	/** Gilt 7 Tage: danach darf die Seite den Test wieder anbieten (z. B. nachdem der Support ihn freigegeben hat). */
+	public function testGenutzt(int $jetzt): bool {
+		return $this->appConfig->getValueInt(Paket::APP_ID, self::TEST_GENUTZT, 0, true) > $jetzt - self::TEST_GENUTZT_TAGE * 86400;
+	}
+
+	public function testFortsetzenBis(): int {
+		return $this->appConfig->getValueInt(Paket::APP_ID, self::TEST_FORTSETZEN_BIS, 0, true);
+	}
+
+	/** Server sagt „test_verbraucht“: kein Fortsetzen mehr anbieten. */
+	public function testGenutztMerken(int $jetzt): void {
+		$this->appConfig->setValueInt(Paket::APP_ID, self::TEST_GENUTZT, $jetzt, true);
+		$this->appConfig->deleteKey(Paket::APP_ID, self::TEST_FORTSETZEN_BIS);
+	}
+
+	public function testFortsetzenMerken(int $bis): void {
+		$this->appConfig->setValueInt(Paket::APP_ID, self::TEST_FORTSETZEN_BIS, $bis, true);
+		$this->appConfig->deleteKey(Paket::APP_ID, self::TEST_GENUTZT);
+	}
+
+	/** Test (wieder) gestartet: beide Merker weg. */
+	public function testMerkerLoeschen(): void {
+		foreach (self::TEST_MERKER as $k) {
+			$this->appConfig->deleteKey(Paket::APP_ID, $k);
+		}
 	}
 
 	public function letzteSofort(): int {

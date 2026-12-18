@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/php/Paket.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/php/Paket.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -18,9 +18,17 @@ namespace OCA\MailArchiv\Lizenz;
  */
 final class Paket {
 	public const APP_ID = 'mailarchiv';
-	public const VERSION = '1.1.0';
+	public const VERSION = '1.2.0';
 	public const SERVER = 'https://lizenz.nexthosting.net/api/v1/';
 	public const SHOP = 'https://nexthosting.net/apps';
+	/** Adresse der Shop-Seite je App, wenn sie von der App-ID abweicht (Erik 18.12.: /apps/erechnung war 404) */
+	public const SHOP_SEITEN = ['erechnung' => 'e-rechnung', 'mailarchiv' => 'mail-archiv', 'nis2cockpit' => 'nis2-cockpit', 'unterweisung' => 'unterweisungen'];
+
+	public static function shopSeite(): string {
+		/** @var array<string, string> $seiten */
+		$seiten = self::SHOP_SEITEN;
+		return self::SHOP . '/' . ($seiten[self::APP_ID] ?? self::APP_ID);
+	}
 	public const KUNDENBEREICH = 'https://nexthosting.net/account';
 	public const ZWECK_ANTWORT = 'nh-lizenz-antwort-v1';
 	/** Server-Leistungen (SCHNITTSTELLE 3.13, 3.15): eigene Zweckzeilen */

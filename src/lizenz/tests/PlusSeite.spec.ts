@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.1.0 – erzeugt aus pakete/lizenz/ui/tests/PlusSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.2.0 – erzeugt aus pakete/lizenz/ui/tests/PlusSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Plus-Seite: jeder Zustand aus PLAN-0 6.3 einmal, dazu die Aktionen (Passwortabfrage, Fehler, Ablehnung).
 import type { PlusStand } from '../lizenzApi.ts'
@@ -209,6 +209,43 @@ describe('Aktionen', () => {
 		expect(w.text()).toContain('The free trial has already been used')
 	})
 
+	it('Test verbraucht (Stand meldet test_genutzt): statt des Test-Knopfs „Plus kaufen“ mit Shop-Link', async () => {
+		axiosMock.request.mockResolvedValue({ data: { fehler: null, abgelehnt: 'test_verbraucht', stand: standFuer('keine', { test_genutzt: true }) } })
+		const w = seite(standFuer('keine'))
+		await knopf(w, 'test').trigger('click')
+		await flushPromises()
+		expect(knopf(w, 'test').exists()).toBe(false)
+		expect(knopf(w, 'kaufen').exists()).toBe(true)
+		expect(knopf(w, 'kaufen').attributes('href')).toBe('https://nexthosting.net/nextcloud-apps/mailarchiv')
+		expect(knopf(w, 'lead').text()).toContain('The free trial has already been used on this Nextcloud')
+		expect(knopf(w, 'formular').exists()).toBe(true)
+	})
+
+	it('Test pausiert: „Test fortsetzen“ mit Datum, danach eigene Erfolgsmeldung', async () => {
+		axiosMock.request.mockResolvedValue({ data: { fehler: null, abgelehnt: null, stand: standFuer('test') } })
+		const w = seite(standFuer('keine', { test_fortsetzen_bis: plus(20), test_genutzt: true }))
+		expect(knopf(w, 'lead').text()).toContain('Your free trial is paused')
+		expect(knopf(w, 'test').text()).toBe('Continue free trial')
+		expect(knopf(w, 'kaufen').exists()).toBe(false)
+		await knopf(w, 'test').trigger('click')
+		await flushPromises()
+		expect(w.text()).toContain('Your free trial is running again.')
+	})
+
+	it('Fortsetzen abgelaufen: wieder normaler Test-Knopf', () => {
+		const w = seite(standFuer('keine', { test_fortsetzen_bis: plus(-1) }))
+		expect(knopf(w, 'test').text()).toBe('Test for 30 days for free')
+		expect(knopf(w, 'lead').text()).toContain('You can test it for 30 days')
+	})
+
+	it('Entfernen im Test: Rückfrage sagt, dass der Test sich fortsetzen lässt', async () => {
+		const w = seite(standFuer('test', { schluessel_art: 'T', gueltig_bis: plus(20) }))
+		await knopf(w, 'entfernen').trigger('click')
+		await flushPromises()
+		expect(document.body.textContent).toContain('You can continue your free trial here until')
+		expect(document.body.textContent).not.toContain('can be used on another Nextcloud')
+	})
+
 	it('Passwortabfrage abgebrochen: keine Anfrage, keine Meldung', async () => {
 		const { PasswordConfirmationCancelledError } = await import('@nextcloud/password-confirmation')
 		passwortMock.confirmPassword.mockRejectedValue(new PasswordConfirmationCancelledError())
@@ -226,7 +263,7 @@ describe('Aktionen', () => {
 		await knopf(w, 'pruefen').trigger('click')
 		await flushPromises()
 		expect(passwortMock.confirmPassword).not.toHaveBeenCalled()
-		expect(w.text()).toContain('Please wait a minute')
+		expect(w.text()).toContain('Too many attempts right now')
 	})
 
 	it('Umziehen bei belegt', async () => {
