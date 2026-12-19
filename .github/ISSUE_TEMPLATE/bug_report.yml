@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: Bug report
+description: Something in Mail Archive does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+        Please never include real e-mails, addresses or mailbox contents.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. See …
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      placeholder: e.g. 0.4.0
+    validations:
+      required: true
+  - type: input
+    id: nextcloud-version
+    attributes:
+      label: Nextcloud version
+      placeholder: e.g. 34.0.1
+    validations:
+      required: true
+  - type: input
+    id: php-version
+    attributes:
+      label: PHP version
+      placeholder: e.g. 8.3
+  - type: dropdown
+    id: plus
+    attributes:
+      label: Plus
+      options:
+        - Free version only
+        - Plus trial
+        - Plus licence
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      description: Relevant lines from the Nextcloud log (Administration settings → Logging). Remove personal data first.
+      render: text

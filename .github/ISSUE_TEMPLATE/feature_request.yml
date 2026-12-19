@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: Feature request
+description: Suggest an improvement for Mail Archive
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: Describe the task or problem in your daily work, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could the app help?
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you handle this today?

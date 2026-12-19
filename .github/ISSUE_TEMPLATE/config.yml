@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
+# SPDX-License-Identifier: AGPL-3.0-or-later
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: mailto:support@nexthosting.net
+    about: Please report security issues privately by e-mail, not as a public issue.
+  - name: Questions and ideas
+    url: https://github.com/nexthostingdotnet/mailarchiv/discussions
+    about: Ask questions and share how you use the app.
