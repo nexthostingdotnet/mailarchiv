@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/ui/lizenzApi.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/ui/lizenzApi.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Aufrufe der Plus-Routen (lib/Controller/LizenzController.php). Alle Routen sind nur für Admins; @nextcloud/axios
 // schickt das CSRF-Token selbst mit. Schreibende Aktionen fragen vorher nach dem Passwort (Nextcloud-Dialog, 30 Minuten
@@ -82,6 +82,10 @@ export interface PlusStand {
 	inhalte?: InhaltStand[]
 	/** echter Nextcloud-Admin (nicht nur delegiert): sieht Diagnose und Statistik */
 	echter_admin?: boolean
+	/** Test- und Bewertungshinweise in der Startansicht an (appconfig „hinweise“) */
+	hinweise_an?: boolean
+	/** Zahlen für „Im Test …“: n = Plätze der Stufe test, dazu je App z. B. gb */
+	im_test?: Record<string, number>
 }
 
 /** Antwort jeder Aktion: fehler = lokaler/technischer Grund, abgelehnt = Grund des Lizenzservers (signiert). */
@@ -142,4 +146,18 @@ export async function ausfuehren(aktion: Aktion, schluessel?: string): Promise<E
 
 function istErgebnis(d: unknown): d is Ergebnis {
 	return typeof d === 'object' && d !== null && 'stand' in d && 'fehler' in d
+}
+
+export type HinweisArt = 'test' | 'bewertung'
+export type HinweisAktion = 'spaeter' | 'nie' | 'geklickt'
+
+/** Knopf der Test- oder Bewertungskarte melden (HinweisController, nur Admins). Fehler bleiben still: die Karte ist weg. */
+export async function hinweisMelden(art: HinweisArt, aktion: HinweisAktion): Promise<void> {
+	await axios.post(generateUrl('/apps/mailarchiv/hinweis/{art}/{aktion}', { art, aktion }))
+}
+
+/** Schalter „Hinweise in dieser App“ auf der Plus-Seite; gibt den neuen Stand zurück. */
+export async function hinweiseSchalten(an: boolean): Promise<boolean> {
+	const antwort = await axios.post<{ an: boolean }>(lizenzUrl('/hinweise'), { an })
+	return antwort.data.an
 }

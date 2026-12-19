@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/tests/MeldungenTest.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/tests/MeldungenTest.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Tests\Unit\Lizenz;
 
@@ -162,7 +162,8 @@ class MeldungenTest extends LizenzTestCase {
 		$this->assertStringNotContainsString(str_replace('-', '', $k), $admin);
 		$this->assertStringContainsString(substr($k, -4), $admin, 'verdeckte Form zeigt das Prüfzeichen');
 		$alle = $u->fuerAlle();
-		$this->assertSame(['zustand', 'art', 'stufe', 'plaetze', 'funktionen', 'frist_bis'], array_keys($alle));
+		$this->assertSame(['zustand', 'art', 'stufe', 'plaetze', 'funktionen', 'frist_bis', 'test_moeglich', 'admin'], array_keys($alle));
+		$this->assertFalse($alle['test_moeglich'], 'mit Schlüssel kein Testangebot');
 		$this->assertSame('aktiv', $alle['zustand']);
 		$this->assertSame(['f1', 'f2'], $alle['funktionen']);
 		$this->assertTrue($u->fuerAdmin()['testmodus']);

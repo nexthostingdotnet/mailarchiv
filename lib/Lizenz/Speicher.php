@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/php/Speicher.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/php/Speicher.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -48,6 +48,16 @@ class Speicher {
 	public const TEST_FORTSETZEN_BIS = 'lizenz_test_fortsetzen_bis';
 	public const TEST_GENUTZT_TAGE = 7;
 	public const TEST_MERKER = [self::TEST_GENUTZT, self::TEST_FORTSETZEN_BIS];
+	/**
+	 * Test- und Bewertungshinweis in der Startansicht (Beschluss Reichweite 19.12., 1.2). Bewusst NICHT in ALLE: weder
+	 * „Schlüssel entfernen“ noch ein Update setzt sie zurück. HINWEISE_SEIT = Startdatum (erster Aufruf der Startansicht),
+	 * HINWEISE = „an“/„aus“ (occ config:app:set <app> hinweise --value=aus), HINWEIS_* = JSON-Zustand je Karte.
+	 */
+	public const HINWEISE_SEIT = 'hinweise_seit';
+	public const HINWEISE = 'hinweise';
+	public const HINWEIS_TEST = 'hinweis_test';
+	public const HINWEIS_BEWERTUNG = 'hinweis_bewertung';
+	public const HINWEIS_SCHLUESSEL = [self::HINWEISE_SEIT, self::HINWEISE, self::HINWEIS_TEST, self::HINWEIS_BEWERTUNG];
 	public const ALLE = [
 		self::SCHLUESSEL, self::UMSCHLAG, self::INSTANZ, self::LETZTER_ERFOLG, self::LETZTER_VERSUCH,
 		self::LETZTER_FEHLER, self::LETZTE_SOFORT, self::GEMELDET, self::ZEIT_MAX, self::GESENDET, self::KETTE,
@@ -215,6 +225,62 @@ class Speicher {
 	public function testFortsetzenMerken(int $bis): void {
 		$this->appConfig->setValueInt(Paket::APP_ID, self::TEST_FORTSETZEN_BIS, $bis, true);
 		$this->appConfig->deleteKey(Paket::APP_ID, self::TEST_GENUTZT);
+	}
+
+	/**
+	 * Lief auf dieser Nextcloud schon einmal ein Test (Merker gesetzt, ohne die 7-Tage-Frist von testGenutzt())? Dann
+	 * bieten Testkarte und Plus-Hinweise keinen Test mehr an.
+	 */
+	public function testJeGenutzt(): bool {
+		return $this->appConfig->getValueInt(Paket::APP_ID, self::TEST_GENUTZT, 0, true) > 0
+			|| $this->testFortsetzenBis() > 0;
+	}
+
+	public function hinweiseSeit(): int {
+		return $this->appConfig->getValueInt(Paket::APP_ID, self::HINWEISE_SEIT, 0, true);
+	}
+
+	public function hinweiseSeitSetzen(int $t): void {
+		$this->appConfig->setValueInt(Paket::APP_ID, self::HINWEISE_SEIT, $t, true);
+	}
+
+	/** Standard „an“; nur genau „aus“ schaltet ab (auch per occ gesetzt). */
+	public function hinweiseAn(): bool {
+		return trim($this->appConfig->getValueString(Paket::APP_ID, self::HINWEISE, 'an', true)) !== 'aus';
+	}
+
+	public function hinweiseSchalten(bool $an): void {
+		$this->appConfig->setValueString(Paket::APP_ID, self::HINWEISE, $an ? 'an' : 'aus', true);
+	}
+
+	/**
+	 * Zustand einer Karte. gezeigt = zuletzt gezeigt, spaeter = wie oft „Später“, spaeter_am = Zeitpunkt des letzten
+	 * „Später“, ende = „Nicht mehr zeigen“ oder geklickt.
+	 *
+	 * @return array{gezeigt: int, spaeter: int, spaeter_am: int, ende: bool}
+	 */
+	public function hinweis(string $art): array {
+		/** @var mixed $j */
+		$j = json_decode($this->appConfig->getValueString(Paket::APP_ID, self::hinweisSchluessel($art), '', true), true);
+		$j = is_array($j) ? $j : [];
+		$zahl = static function (mixed $w): int {
+			return is_int($w) ? $w : 0;
+		};
+		return [
+			'gezeigt' => $zahl($j['gezeigt'] ?? null),
+			'spaeter' => $zahl($j['spaeter'] ?? null),
+			'spaeter_am' => $zahl($j['spaeter_am'] ?? null),
+			'ende' => ($j['ende'] ?? false) === true,
+		];
+	}
+
+	/** @param array{gezeigt: int, spaeter: int, spaeter_am: int, ende: bool} $zustand */
+	public function hinweisSetzen(string $art, array $zustand): void {
+		$this->appConfig->setValueString(Paket::APP_ID, self::hinweisSchluessel($art), json_encode($zustand, JSON_THROW_ON_ERROR), true);
+	}
+
+	private static function hinweisSchluessel(string $art): string {
+		return $art === 'bewertung' ? self::HINWEIS_BEWERTUNG : self::HINWEIS_TEST;
 	}
 
 	/** Test (wieder) gestartet: beide Merker weg. */

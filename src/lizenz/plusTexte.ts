@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/ui/plusTexte.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/ui/plusTexte.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Ein Satz je Fehler- bzw. Ablehnungsgrund (Quelltexte Englisch, übersetzt über l10n-quelle). Gründe siehe
 // docs/SCHNITTSTELLE.md (grund) und LizenzFehler im PHP-Teil.
@@ -134,4 +134,55 @@ export function tageBis(iso: string | null, jetzt: string): number {
 		return 0
 	}
 	return Math.max(0, Math.ceil((Date.parse(iso) - Date.parse(jetzt)) / 86400000))
+}
+
+/** Store-Seite der App mit Anker auf die Bewertungen (am 19.12. geprüft; bewerten geht dort nur angemeldet). */
+export const STORE_BEWERTUNG = 'https://apps.nextcloud.com/apps/mailarchiv#comments'
+/** Fehler melden: Issues im öffentlichen Repository der App */
+export const GITHUB_ISSUES = 'https://github.com/nexthostingdotnet/mailarchiv/issues'
+/** Öffentliche Änderungsliste der gepflegten Inhalte (CHANGELOG-INHALTE.md im Repository der App) */
+export const INHALTE_AENDERUNGEN = 'https://github.com/nexthostingdotnet/mailarchiv/blob/HEAD/CHANGELOG-INHALTE.md'
+
+type Werte = Record<string, number>
+
+const zahl = (w: Werte, k: string): string => String(w[k] ?? 0)
+
+/**
+ * Satz „Im Test …“ je App (Beschluss Reichweite 19.12., 1.5). Die Zahlen kommen vom Server (Stufe „test“ aus dem
+ * Lizenzkatalog der App), nie fest im Text. E-Rechnung: Prüfdienst nur mit Freigabe des Lizenzservers (J1).
+ */
+const IM_TEST: Record<string, (w: Werte) => string> = {
+	meldestelle: (w) => t('mailarchiv', 'In the trial: all Plus functions, up to {n} active reporting channels.', { n: zahl(w, 'n') }),
+	// Prüfdienst nur, wenn der Lizenzserver ihn im Test freigibt (J1, Wert pruefungen nur dann gesetzt)
+	erechnung: (w) => w.pruefungen
+		? t('mailarchiv', 'In the trial: filing, approval, export, EN 16931 check up to {n} a day.', { n: zahl(w, 'pruefungen') })
+		: t('mailarchiv', 'In the trial: filing, approval, export.'),
+	mailarchiv: (w) => t('mailarchiv', 'In the trial: up to {n} mailboxes and {gb} GB file archive.', { n: zahl(w, 'n'), gb: zahl(w, 'gb') }),
+	nis2cockpit: (w) => t('mailarchiv', 'In the trial: all content packages, up to {n} people with a role.', { n: zahl(w, 'n') }),
+	unterweisung: (w) => t('mailarchiv', 'In the trial: up to {n} employees and the content packages.', { n: zahl(w, 'n') }),
+}
+
+export function imTestTextFuer(app: string, werte: Werte | undefined): string {
+	const f = IM_TEST[app]
+	return f ? f(werte ?? {}) : ''
+}
+
+export function imTestText(werte: Werte | undefined): string {
+	return imTestTextFuer('mailarchiv', werte)
+}
+
+/** Name der App für die Bewertungskarte (wie im App Store) */
+const APP_ID = 'mailarchiv'
+
+const APP_NAMEN: Record<string, () => string> = {
+	meldestelle: () => t('mailarchiv', 'Whistleblowing Channel'),
+	erechnung: () => t('mailarchiv', 'E-Invoice Inbox'),
+	mailarchiv: () => t('mailarchiv', 'Mail Archive'),
+	nis2cockpit: () => t('mailarchiv', 'NIS2 Cockpit'),
+	unterweisung: () => t('mailarchiv', 'Staff Briefings & Policies'),
+}
+
+export function appAnzeigename(): string {
+	const f = APP_NAMEN[APP_ID]
+	return f ? f() : 'mailarchiv'
 }

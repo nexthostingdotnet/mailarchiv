@@ -342,13 +342,13 @@
 		"Access is granted by a second person and ends automatically. Everything you open is logged.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:248"
+				"src/App.vue:251"
 			]
 		},
 		"Access requested. A second person has to approve it.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:528"
+				"src/App.vue:532"
 			]
 		},
 		"Accounting vouchers, e.g. invoices (8 years)": {
@@ -783,8 +783,8 @@
 		"Cancel": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:486",
-				"src/App.vue:515",
+				"src/App.vue:490",
+				"src/App.vue:519",
 				"src/dateien/DateiArchiv.vue:263",
 				"src/verwaltung/PostfachDialog.vue:273",
 				"src/verwaltung/Postfaecher.vue:208"
@@ -1012,7 +1012,7 @@
 		"Days (1–14)": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:250"
+				"src/App.vue:253"
 			]
 		},
 		"Delete": {
@@ -1195,7 +1195,7 @@
 		"Email addresses (comma separated)": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:252",
+				"src/App.vue:255",
 				"src/verwaltung/Aufbewahrung.vue:202"
 			]
 		},
@@ -1228,7 +1228,7 @@
 		"ended": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:508",
+				"src/App.vue:512",
 				"src/verwaltung/Zugaenge.vue:126"
 			]
 		},
@@ -1296,7 +1296,7 @@
 		"expired": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:509",
+				"src/App.vue:513",
 				"src/verwaltung/Zugaenge.vue:17",
 				"src/verwaltung/Zugaenge.vue:127"
 			]
@@ -1462,7 +1462,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:123",
-				"src/App.vue:254",
+				"src/App.vue:257",
 				"src/PrueferApp.vue:108",
 				"src/verwaltung/Aufbewahrung.vue:205"
 			]
@@ -1823,7 +1823,7 @@
 		"Limit the access to addresses and/or a period (at least one).": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:251"
+				"src/App.vue:254"
 			]
 		},
 		"Link": {
@@ -2066,7 +2066,7 @@
 		"Mails under a retention period are normally kept. A second person in the administration decides on the request, for example for a GDPR erasure request.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:240"
+				"src/App.vue:243"
 			]
 		},
 		"Mails until": {
@@ -2157,7 +2157,7 @@
 		"Name of the search": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:464"
+				"src/App.vue:468"
 			]
 		},
 		"Name, e.g. case number": {
@@ -2181,7 +2181,7 @@
 		"Needs Plus ({funktion}).": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PlusHinweis.vue:8"
+				"src/verwaltung/PlusHinweis.vue:9"
 			]
 		},
 		"New auditor access": {
@@ -2266,7 +2266,7 @@
 		"No mail selected": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:229"
+				"src/App.vue:231"
 			]
 		},
 		"No mailbox assigned": {
@@ -2626,8 +2626,8 @@
 		"Reason": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:241",
-				"src/App.vue:249",
+				"src/App.vue:244",
+				"src/App.vue:252",
 				"src/verwaltung/Aufbewahrung.vue:201",
 				"src/verwaltung/Dateiarchiv.vue:90"
 			]
@@ -2680,7 +2680,7 @@
 		"rejected": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:507",
+				"src/App.vue:511",
 				"src/verwaltung/Zugaenge.vue:125"
 			]
 		},
@@ -2705,7 +2705,7 @@
 		"Request": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:517"
+				"src/App.vue:521"
 			]
 		},
 		"Request access": {
@@ -2730,19 +2730,19 @@
 		"Request early deletion": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:237"
+				"src/App.vue:240"
 			]
 		},
 		"Request revision access": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:245"
+				"src/App.vue:248"
 			]
 		},
 		"requested": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:505",
+				"src/App.vue:509",
 				"src/verwaltung/Zugaenge.vue:123"
 			]
 		},
@@ -2991,7 +2991,7 @@
 		"Send request": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:488",
+				"src/App.vue:492",
 				"src/dateien/DateiArchiv.vue:265"
 			]
 		},
@@ -3216,7 +3216,7 @@
 		"The checksum does not match! The administration has been informed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:448",
+				"src/App.vue:452",
 				"src/dateien/DateiArchiv.vue:290"
 			]
 		},
@@ -3235,7 +3235,7 @@
 		"The checksum matches. The mail is unchanged since archiving.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:446"
+				"src/App.vue:450"
 			]
 		},
 		"The daily check stops when its time is up and continues the next day. Run “occ mailarchiv:pruefen --voll” or give background jobs more time.": {
@@ -3376,7 +3376,7 @@
 		"The request was sent to the administration.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:494",
+				"src/App.vue:498",
 				"src/dateien/DateiArchiv.vue:271"
 			]
 		},
@@ -3593,7 +3593,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:127",
-				"src/App.vue:258",
+				"src/App.vue:261",
 				"src/PrueferApp.vue:112",
 				"src/verwaltung/Aufbewahrung.vue:209"
 			]
@@ -3667,7 +3667,7 @@
 		"until {datum}": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:506"
+				"src/App.vue:510"
 			]
 		},
 		"up to entry #{seq}": {

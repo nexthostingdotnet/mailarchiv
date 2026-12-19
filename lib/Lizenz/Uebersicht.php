@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/php/Uebersicht.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/php/Uebersicht.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -31,6 +31,7 @@ class Uebersicht {
 		private ?IUserSession $session = null,
 		private ?IGroupManager $gruppen = null,
 		private ?Inhalte $inhalte = null,
+		private ?Hinweise $hinweise = null,
 	) {
 	}
 
@@ -48,7 +49,7 @@ class Uebersicht {
 		$initialState->provideLazyInitialState('lizenz', fn (): array => $this->fuerAlle());
 	}
 
-	/** @return array{zustand: string, art: ?string, stufe: ?string, plaetze: ?int, funktionen: list<string>, frist_bis: ?string} */
+	/** @return array{zustand: string, art: ?string, stufe: ?string, plaetze: ?int, funktionen: list<string>, frist_bis: ?string, test_moeglich: bool, admin: bool} */
 	public function fuerAlle(): array {
 		$this->nachUpdate();
 		$an = $this->lizenz->zustand()->plusAn();
@@ -59,6 +60,10 @@ class Uebersicht {
 			'plaetze' => $this->lizenz->plaetze(),
 			'funktionen' => $this->lizenz->funktionen(),
 			'frist_bis' => $an ? self::iso($this->lizenz->fristBis()) : null,
+			// Plus-Hinweise an gesperrten Stellen: einen Test nur anbieten ohne Schlüssel und wenn hier nie einer lief
+			'test_moeglich' => $this->speicher->schluessel() === null && !$this->speicher->testJeGenutzt(),
+			// nur Anzeige (Link zur Plus-Seite oder Bitte an die Administration); Rechte prüft jede Route selbst
+			'admin' => $this->echterAdmin(),
 		];
 	}
 
@@ -113,6 +118,9 @@ class Uebersicht {
 			],
 			'jetzt' => self::iso($this->zeit->getTime()),
 			'echter_admin' => $this->echterAdmin(),
+			// Test- und Bewertungshinweise (Beschluss Reichweite 19.12., 1.7): Schalter und Zahlen für „Im Test …“
+			'hinweise_an' => $this->speicher->hinweiseAn(),
+			'im_test' => $this->hinweise?->imTest() ?? ['n' => $this->quelle->plaetzeAusStufe('test') ?? 0],
 		];
 	}
 

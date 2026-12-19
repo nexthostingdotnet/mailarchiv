@@ -226,11 +226,14 @@
 					</NcButton>
 				</template>
 			</MailAnsicht>
-			<NcEmptyContent v-else :name="t('mailarchiv', 'No mail selected')">
-				<template #icon>
-					<IconMail />
-				</template>
-			</NcEmptyContent>
+			<template v-else>
+				<HinweisKarte />
+				<NcEmptyContent :name="t('mailarchiv', 'No mail selected')">
+					<template #icon>
+						<IconMail />
+					</template>
+				</NcEmptyContent>
+			</template>
 		</NcAppContent>
 
 		<NcDialog v-if="loeschDialog"
@@ -301,6 +304,7 @@ import DateiArchiv from './dateien/DateiArchiv.vue'
 import { api, appUrl, filterFuerApi, formularSenden } from './api.ts'
 import { seitenApi } from './dateien/dateiApi.ts'
 import { datum, fehlerText, listenDatum } from './texte.ts'
+import HinweisKarte from './lizenz/HinweisKarte.vue'
 
 const LEER: Filter = { q: '', postfach: '', ordner: '', richtung: '', von: '', bis: '', anhang: false, absender: '', empfaenger: '' }
 

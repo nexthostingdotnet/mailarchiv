@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/php/Schluessel.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/php/Schluessel.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Diese Datei ist in App, Lizenzserver und Shop-Modul GLEICH (nur die namespace-Zeile unterscheidet sich).
 // Sie hängt von nichts ab außer PHP selbst. Format siehe docs/SCHNITTSTELLE.md, Abschnitt 3.4.

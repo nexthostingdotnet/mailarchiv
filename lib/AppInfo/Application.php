@@ -13,12 +13,14 @@ use OCA\MailArchiv\Listener\KontoGeloeschtListener;
 use OCA\MailArchiv\Listener\WorkflowListener;
 use OCA\MailArchiv\Lizenz\DiagnoseQuelle;
 use OCA\MailArchiv\Lizenz\FunktionenQuelle;
+use OCA\MailArchiv\Lizenz\HinweisQuelle;
 use OCA\MailArchiv\Lizenz\InhaltQuelle;
 use OCA\MailArchiv\Lizenz\Notifier;
 use OCA\MailArchiv\Lizenz\PlusMiddleware;
 use OCA\MailArchiv\Notification\Notifier as ArchivNotifier;
 use OCA\MailArchiv\Plus\Funktionen;
 use OCA\MailArchiv\Plus\GepflegteInhalte;
+use OCA\MailArchiv\Plus\Hinweise;
 use OCA\MailArchiv\Search\SuchAnbieter;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
@@ -48,6 +50,7 @@ class Application extends App implements IBootstrap {
 		}
 		// Lizenzpaket (lib/Lizenz, erzeugt aus pakete/lizenz): Plus-Funktionen der App und Benachrichtigungen
 		$context->registerServiceAlias(FunktionenQuelle::class, Funktionen::class);
+		$context->registerServiceAlias(HinweisQuelle::class, Hinweise::class);
 		$context->registerServiceAlias(DiagnoseQuelle::class, AppDiagnose::class);
 		// gepflegte Aufbewahrungssätze vom Lizenzserver (SCHNITTSTELLE 3.15)
 		$context->registerServiceAlias(InhaltQuelle::class, GepflegteInhalte::class);

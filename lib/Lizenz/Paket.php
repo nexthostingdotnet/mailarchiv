@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/php/Paket.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/php/Paket.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -18,7 +18,7 @@ namespace OCA\MailArchiv\Lizenz;
  */
 final class Paket {
 	public const APP_ID = 'mailarchiv';
-	public const VERSION = '1.3.0';
+	public const VERSION = '1.4.0';
 	public const SERVER = 'https://lizenz.nexthosting.net/api/v1/';
 	public const SHOP = 'https://nexthosting.net/apps';
 	/** Adresse der Shop-Seite je App, wenn sie von der App-ID abweicht (Erik 18.12.: /apps/erechnung war 404) */

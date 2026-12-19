@@ -12,6 +12,10 @@
 	<summary lang="de">E-Mail-Archivierung für Aufbewahrungspflichten: Postfächer in deiner Nextcloud archivieren</summary>
 	<description><![CDATA[**Archive business email in your own Nextcloud – complete and searchable.**
 
+- Free version: works fully without any connection to us.
+- Plus: optional subscription, 30-day trial in the app, no account needed.
+- Provider: Friedl & Friedl GbR (Nexthosting), Germany · [Imprint](https://nexthosting.net/en/impressum)
+
 Keep the mails you are required to retain, find them again in seconds, and show an auditor that nothing was changed.
 
 - 📨 **Archive a mailbox** automatically via IMAP – also Microsoft 365 and Google Workspace
@@ -37,6 +41,10 @@ Disabling or removing the app keeps the archive and the stored (encrypted) mailb
 [Prices and ordering](https://nexthosting.net/en/apps/mail-archive) · [Documentation](https://docs.nexthosting.net/en/nextcloud-apps/mailarchiv/) · support@nexthosting.net]]></description>
 	<description lang="de"><![CDATA[**Geschäftliche E-Mails in deiner eigenen Nextcloud archivieren – vollständig und durchsuchbar.**
 
+- Gratis-Version: läuft vollständig ohne Verbindung zu uns.
+- Plus: freiwilliges Abo, 30 Tage Test in der App, ohne Konto.
+- Anbieter: Friedl & Friedl GbR (Nexthosting), Deutschland · [Impressum](https://nexthosting.net/impressum)
+
 Bewahre die Mails auf, die du aufbewahren musst, finde sie in Sekunden wieder und zeige einer prüfenden Person, dass nichts verändert wurde.
 
 - 📨 **Ein Postfach automatisch archivieren** per IMAP – auch Microsoft 365 und Google Workspace
@@ -60,7 +68,7 @@ Wenn du die App deaktivierst oder entfernst, bleiben das Archiv und die gespeich
 **Datenschutz:** Ohne Schlüssel und ohne Test sendet diese App nichts an uns. Mit Schlüssel oder Test prüft sie einmal am Tag die Lizenz bei lizenz.nexthosting.net (Server in Deutschland) – nie Mails, Dateien, Benutzernamen oder die Zahl der Postfächer. Zeitstempel senden nur einen Hashwert, beim Dateiarchiv außerdem die Zahl der Dateien und ihre Gesamtgröße. [Details](https://docs.nexthosting.net/nextcloud-apps/mailarchiv/)
 
 [Preise und Bestellung](https://nexthosting.net/apps/mail-archiv) · [Anleitung](https://docs.nexthosting.net/nextcloud-apps/mailarchiv/) · support@nexthosting.net]]></description>
-	<version>0.6.2</version>
+	<version>0.7.0</version>
 	<licence>agpl</licence>
 	<author mail="support@nexthosting.net" homepage="https://nexthosting.net">Nexthosting (Friedl &amp; Friedl GbR)</author>
 	<namespace>MailArchiv</namespace>

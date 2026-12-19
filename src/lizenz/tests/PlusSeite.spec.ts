@@ -1,16 +1,17 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/ui/tests/PlusSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/ui/tests/PlusSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Plus-Seite: jeder Zustand aus PLAN-0 6.3 einmal, dazu die Aktionen (Passwortabfrage, Fehler, Ablehnung).
 import type { PlusStand } from '../lizenzApi.ts'
 
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
 import PlusSeite from '../PlusSeite.vue'
 import { INSTANZ, ORT, plus, standFuer } from './plusStand.ts'
 
-const axiosMock = vi.hoisted(() => ({ request: vi.fn(), get: vi.fn() }))
+const axiosMock = vi.hoisted(() => ({ request: vi.fn(), get: vi.fn(), post: vi.fn() }))
 const passwortMock = vi.hoisted(() => ({ confirmPassword: vi.fn() }))
 
 vi.mock('@nextcloud/axios', () => ({
@@ -32,6 +33,7 @@ const knopf = (w: ReturnType<typeof seite>, test: string) => w.find(`[data-test=
 beforeEach(() => {
 	axiosMock.request.mockReset()
 	axiosMock.get.mockReset()
+	axiosMock.post.mockReset()
 	passwortMock.confirmPassword.mockReset().mockResolvedValue(undefined)
 })
 afterEach(() => {
@@ -359,5 +361,56 @@ describe('Gepflegte Inhalte', () => {
 		const w = seite(standFuer('aktiv', { inhalte: [{ ...inhalt('aktuell'), paket: 'cra_fristen' }] }))
 		expect(knopf(w, 'inhalte').text()).toContain('CRA reporting deadlines')
 		expect(knopf(w, 'inhalte').text()).not.toContain('cra_fristen')
+	})
+})
+
+describe('Test und Hinweise (Beschluss Reichweite 1.7)', () => {
+	afterEach(() => {
+		window.location.hash = ''
+	})
+
+	it('ohne Schlüssel: Was steckt im Test über dem Testknopf, Anker #plus-test', () => {
+		const w = seite(standFuer('keine', { im_test: { n: 3, gb: 5 } }))
+		expect(knopf(w, 'im-test').text()).toContain('No account, no payment details. The trial ends by itself, no costs.')
+		expect(knopf(w, 'im-test').text()).toContain('In the trial:')
+		expect(knopf(w, 'im-test').text()).not.toMatch(/\{n\}|\{gb\}/)
+		expect(w.find('#plus-test').exists()).toBe(true)
+		expect(w.find('#plus-test [data-test="test"]').exists()).toBe(true)
+	})
+
+	it('Test schon genutzt oder Schlüssel da: keine Zeile „Im Test“', () => {
+		expect(knopf(seite(standFuer('keine', { test_genutzt: true })), 'im-test').exists()).toBe(false)
+		expect(knopf(seite(standFuer('aktiv')), 'im-test').exists()).toBe(false)
+	})
+
+	it('Link aus einem Plus-Hinweis (#plus-test) setzt den Fokus auf den Testknopf', async () => {
+		window.location.hash = '#plus-test'
+		const w = seite(standFuer('keine'))
+		await flushPromises()
+		expect(document.activeElement).toBe(knopf(w, 'test').element)
+	})
+
+	it('Schalter „Hinweise in dieser App“ ganz unten, schreibt appconfig über POST /lizenz/hinweise', async () => {
+		axiosMock.post.mockResolvedValue({ data: { fehler: null, an: false } })
+		const w = seite(standFuer('aktiv', { hinweise_an: true }))
+		const schalter = w.findComponent(NcCheckboxRadioSwitch)
+		expect(schalter.text()).toContain('Hints in this app (trial, rating)')
+		schalter.vm.$emit('update:modelValue', false)
+		await flushPromises()
+		expect(axiosMock.post).toHaveBeenCalledWith('/index.php/apps/mailarchiv/lizenz/hinweise', { an: false })
+		expect(w.findComponent(NcCheckboxRadioSwitch).props('modelValue')).toBe(false)
+		expect(passwortMock.confirmPassword).not.toHaveBeenCalled()
+	})
+
+	it('ohne Stand des Schalters (alter Server-Stand) kein Schalter', () => {
+		expect(knopf(seite(standFuer('aktiv')), 'hinweise-schalter').exists()).toBe(false)
+	})
+
+	it('gepflegte Inhalte: Link auf die öffentliche Änderungsliste', () => {
+		const w = seite(standFuer('aktiv', { inhalte: [{ paket: 'codelisten', funktion: 'f1', zustand: 'aktuell', version: 1, stand: '2026-12-11', pruefen_bis: null, nutzbar_bis: null, letzter_abruf: null, letzter_fehler: null }] }))
+		const link = knopf(w, 'inhalte-aenderungen')
+		expect(link.text()).toContain('What has changed?')
+		expect(link.attributes('href')).toBe('https://github.com/nexthostingdotnet/mailarchiv/blob/HEAD/CHANGELOG-INHALTE.md')
+		expect(link.attributes('rel')).toBe('noreferrer noopener')
 	})
 })

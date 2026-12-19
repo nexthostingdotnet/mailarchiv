@@ -1,7 +1,7 @@
 <!--
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
-  - Lizenzpaket 1.3.0 – erzeugt aus pakete/lizenz/ui/PlusSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+  - Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/ui/PlusSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
   -
   - Einstellungsabschnitt „Plus“ (PLAN-0 6.3) mit allen Zuständen. Bekommt den Admin-Stand als Initial State „plus“
   - (AdminSettings::getForm → Uebersicht::fuerAdmin). Der Klartext-Schlüssel steht nur im Eingabefeld und wird nach
@@ -117,8 +117,18 @@
 				<a :href="stand.links.shop" target="_blank" rel="noreferrer noopener">{{ t('mailarchiv', 'Prices and plans') }}<span aria-hidden="true"> ↗</span><span class="hidden-visually"> {{ t('mailarchiv', '(opens in a new tab)') }}</span></a>
 			</p>
 
-			<!-- Aktionen -->
-			<div v-if="stand.zustand === 'keine'" class="plus-seite__knoepfe">
+			<!-- Was steckt im Test (gleiche Sätze wie die Testkarte der Startansicht) -->
+			<p v-if="stand.zustand === 'keine' && !testGenutzt" class="plus-seite__im-test" data-test="im-test">
+				{{ t('mailarchiv', 'No account, no payment details. The trial ends by itself, no costs.') }}
+				{{ imTestText(stand.im_test) }}
+			</p>
+
+			<!-- Aktionen; #plus-test ist das Ziel der Plus-Hinweise an gesperrten Stellen („Try now“) -->
+			<div v-if="stand.zustand === 'keine'"
+				id="plus-test"
+				ref="testRef"
+				class="plus-seite__knoepfe"
+				data-test="plus-test">
 				<NcButton v-if="!testGenutzt"
 					variant="primary"
 					:disabled="gesperrt"
@@ -190,6 +200,12 @@
 						<strong>{{ inhaltName(i.paket) }}</strong>: {{ inhaltZustand(i) }}
 					</li>
 				</ul>
+				<p>
+					<a :href="INHALTE_AENDERUNGEN"
+						target="_blank"
+						rel="noreferrer noopener"
+						data-test="inhalte-aenderungen">{{ t('mailarchiv', 'What has changed?') }}<span aria-hidden="true"> ↗</span><span class="hidden-visually"> {{ t('mailarchiv', '(opens in a new tab)') }}</span></a>
+				</p>
 				<NcButton v-if="stand.plus_an"
 					:disabled="gesperrt"
 					data-test="inhalte-holen"
@@ -206,6 +222,18 @@
 				:anker="stand.funktionen.some(f => f.name === 'anker')"
 				:schluessel="stand.schluessel_verdeckt"
 				:anfangs-offen="stand.zustand === 'keine'" />
+
+			<!-- Test- und Bewertungshinweise der Startansicht (appconfig „hinweise“), ganz unten -->
+			<NcCheckboxRadioSwitch v-if="stand.hinweise_an !== undefined"
+				:model-value="stand.hinweise_an"
+				:loading="hinweiseSchaltet"
+				:disabled="hinweiseSchaltet"
+				type="switch"
+				class="plus-seite__hinweise"
+				data-test="hinweise-schalter"
+				@update:model-value="hinweiseUmschalten">
+				{{ t('mailarchiv', 'Hints in this app (trial, rating)') }}
+			</NcCheckboxRadioSwitch>
 		</div>
 
 		<NcDialog v-if="dialogOffen"
@@ -223,8 +251,9 @@ import type { Aktion, PlusStand as Stand } from './lizenzApi.ts'
 import { loadState } from '@nextcloud/initial-state'
 import { n, t } from '@nextcloud/l10n'
 import { PasswordConfirmationCancelledError } from '@nextcloud/password-confirmation'
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
+import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
 import NcDialog from '@nextcloud/vue/components/NcDialog'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
@@ -233,8 +262,8 @@ import NcPasswordField from '@nextcloud/vue/components/NcPasswordField'
 import DiagnoseSeite from './DiagnoseSeite.vue'
 import PlusStand from './PlusStand.vue'
 import PlusWasGesendetWird from './PlusWasGesendetWird.vue'
-import { ausfuehren, standLaden } from './lizenzApi.ts'
-import { ablehnungText, datum, datumZeit, fehlerText, hinweisText, inhaltName, inhaltZustand, tageBis } from './plusTexte.ts'
+import { ausfuehren, hinweiseSchalten, standLaden } from './lizenzApi.ts'
+import { ablehnungText, datum, datumZeit, fehlerText, hinweisText, imTestText, INHALTE_AENDERUNGEN, inhaltName, inhaltZustand, tageBis } from './plusTexte.ts'
 import { plusAktualisieren } from './usePlus.ts'
 
 const SODIUM_DOKU = 'https://docs.nextcloud.com/server/latest/admin_manual/installation/php_configuration.html'
@@ -264,6 +293,37 @@ const laeuft = ref<Aktion | null>(null)
 const dialogOffen = ref(false)
 const meldung = ref<{ typ: 'success' | 'warning' | 'error', text: string } | null>(null)
 const meldungRef = ref<HTMLElement | null>(null)
+const testRef = ref<HTMLElement | null>(null)
+const hinweiseSchaltet = ref(false)
+
+/**
+ * Link „Try now“ der Plus-Hinweise (…/settings/admin/<app>#plus-test): Die Seite lädt den Abschnitt erst nach dem
+ * Sprung des Browsers, darum selbst zum Testknopf scrollen und ihn fokussieren.
+ */
+async function zumTestknopf(): Promise<void> {
+	if (typeof window === 'undefined' || window.location.hash !== '#plus-test' || !bereit.value) {
+		return
+	}
+	await nextTick()
+	testRef.value?.scrollIntoView?.({ block: 'center' })
+	testRef.value?.querySelector<HTMLElement>('button, a')?.focus()
+}
+onMounted(zumTestknopf)
+watch(bereit, zumTestknopf)
+
+async function hinweiseUmschalten(an: boolean): Promise<void> {
+	if (hinweiseSchaltet.value) {
+		return
+	}
+	hinweiseSchaltet.value = true
+	try {
+		stand.value = { ...stand.value, hinweise_an: await hinweiseSchalten(an) }
+	} catch {
+		meldung.value = { typ: 'error', text: fehlerText('') }
+	} finally {
+		hinweiseSchaltet.value = false
+	}
+}
 
 const gesperrt = computed(() => laeuft.value !== null || !stand.value.sodium)
 // „wird_geprueft“ steht als eigener Zustandskasten da (statt „abgelaufen“), nicht doppelt als Warnung
@@ -454,6 +514,14 @@ async function ausfuehrenUnd(aktion: Aktion): Promise<void> {
 
 .plus-seite__eingabe :deep(input) {
 	font-family: var(--font-face-monospace, monospace);
+}
+
+.plus-seite__im-test {
+	max-width: 60em;
+}
+
+.plus-seite__hinweise {
+	margin-top: calc(var(--default-grid-baseline) * 4);
 }
 
 .plus-seite__meldung:focus {

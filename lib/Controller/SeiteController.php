@@ -9,6 +9,7 @@ namespace OCA\MailArchiv\Controller;
 
 use OCA\MailArchiv\AppInfo\Application;
 use OCA\MailArchiv\Lizenz\Gratis;
+use OCA\MailArchiv\Lizenz\Hinweise;
 use OCA\MailArchiv\Lizenz\Uebersicht;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
@@ -31,6 +32,7 @@ class SeiteController extends Controller {
 		IRequest $request,
 		private IInitialState $initialState,
 		private Uebersicht $uebersicht,
+		private Hinweise $hinweise,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -41,6 +43,8 @@ class SeiteController extends Controller {
 	#[FrontpageRoute(verb: 'GET', url: '/')]
 	public function index(): TemplateResponse {
 		$this->uebersicht->bereitstellen($this->initialState);
+		// Test- oder Bewertungskarte (nur Admins, höchstens eine je Aufruf; Beschluss Reichweite 19.12.)
+		$this->hinweise->bereitstellen($this->initialState);
 		Util::addScript(Application::APP_ID, Application::APP_ID . '-main');
 		Util::addStyle(Application::APP_ID, Application::APP_ID . '-main');
 		$r = new TemplateResponse(Application::APP_ID, 'main');
