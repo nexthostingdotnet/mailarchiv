@@ -27,8 +27,19 @@ use OCP\IDBConnection;
  */
 class OAuthService {
 	public const MS_SCOPE_APP = 'https://outlook.office365.com/.default';
-	public const MS_SCOPE_NUTZER = 'https://outlook.office365.com/IMAP.AccessAsUser.All offline_access';
+	/**
+	 * Delegierter Bereich für IMAP, so wie ihn Microsoft dokumentiert (gilt auch für Outlook.com; learn.microsoft.com,
+	 * „Authenticate an IMAP, POP or SMTP connection using OAuth“). Bis 0.7.x stand hier outlook.office365.com: Tokens aus
+	 * diesen Anmeldungen werden mit ihrem alten Bereich erneuert (MS_SCOPE_NUTZER_BIS_07), damit sie weiterlaufen.
+	 */
+	public const MS_SCOPE_NUTZER = 'https://outlook.office.com/IMAP.AccessAsUser.All offline_access';
+	public const MS_SCOPE_NUTZER_BIS_07 = 'https://outlook.office365.com/IMAP.AccessAsUser.All offline_access';
 	public const GOOGLE_SCOPE = 'https://mail.google.com/';
+	/**
+	 * Fehlercodes des Token-Endpunkts (RFC 6749 5.2, OpenID Connect), bei denen das Refresh-Token nicht mehr gilt und
+	 * nur eine neue Anmeldung hilft. Google und Microsoft melden ein abgelaufenes oder widerrufenes Token als invalid_grant.
+	 */
+	public const NEU_ANMELDEN = ['invalid_grant', 'interaction_required', 'consent_required', 'login_required'];
 
 	public function __construct(
 		private IDBConnection $db,
@@ -190,15 +201,30 @@ class OAuthService {
 				'client_secret' => $this->clientGeheimnis($v),
 				'refresh_token' => $refresh,
 			];
+			$scope = $g['scope'] ?? null;
+			$scope = is_string($scope) && in_array($scope, [self::MS_SCOPE_NUTZER, self::MS_SCOPE_NUTZER_BIS_07], true) ? $scope : self::MS_SCOPE_NUTZER_BIS_07;
 			if ($ms) {
-				$parameter['scope'] = self::MS_SCOPE_NUTZER;
+				$parameter['scope'] = $scope;
 			}
-			$antwort = $this->tokenAnfrage($ms ? $this->msBasis() . '/' . rawurlencode(Zeile::str($v, 'mandant')) . '/oauth2/v2.0/token' : $this->googleToken(), $parameter);
-			$this->postfaecher->geheimnisSetzen($postfachId, [
+			try {
+				$antwort = $this->tokenAnfrage($ms ? $this->msBasis() . '/' . rawurlencode(Zeile::str($v, 'mandant')) . '/oauth2/v2.0/token' : $this->googleToken(), $parameter);
+			} catch (OAuthFehler $e) {
+				// Abgelaufen, widerrufen, Passwort geändert, neue Zustimmung nötig: heilt nicht von selbst, jemand muss
+				// sich neu anmelden (Meldung am Postfach und Benachrichtigung an die Verwalter, AbholJob)
+				if ($e->getMessage() === 'token' && in_array($e->anbieterCode, self::NEU_ANMELDEN, true)) {
+					throw new OAuthFehler('anmeldung_noetig', $e->anbieterCode);
+				}
+				throw $e;
+			}
+			$neu = [
 				'access' => $antwort['access_token'],
 				'ablauf' => $jetzt + $antwort['expires_in'],
 				'refresh' => $antwort['refresh_token'] ?? $refresh,
-			]);
+			];
+			if ($ms) {
+				$neu['scope'] = $scope;
+			}
+			$this->postfaecher->geheimnisSetzen($postfachId, $neu);
 			return $antwort['access_token'];
 		}
 		throw new OAuthFehler('auth_art');
@@ -252,11 +278,15 @@ class OAuthService {
 		if (!isset($a['refresh_token'])) {
 			throw new OAuthFehler('kein_refresh_token');
 		}
-		$this->postfaecher->geheimnisSetzen($postfachId, [
+		$neu = [
 			'access' => $a['access_token'],
 			'ablauf' => $this->zeit->getTime() + $a['expires_in'],
 			'refresh' => $a['refresh_token'],
-		]);
+		];
+		if ($ms) {
+			$neu['scope'] = self::MS_SCOPE_NUTZER;
+		}
+		$this->postfaecher->geheimnisSetzen($postfachId, $neu);
 	}
 
 	// ----- Hilfen -----

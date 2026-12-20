@@ -18,13 +18,14 @@
 
 Keep the mails you are required to retain, find them again in seconds, and show an auditor that nothing was changed.
 
-- 📨 **Archive a mailbox** automatically via IMAP – also Microsoft 365 and Google Workspace
+- 📨 **Archive a mailbox** automatically via IMAP with password
 - 🔎 **Search the archive** and download any mail as the original .eml
 - ✔️ **Checksum for every mail** to verify it is unchanged
 - 🏠 **Your mails stay on your server** – Nexthosting never reads them
 
 **Plus** – subscription from Nexthosting, 30-day free trial in the app:
 - 📬 All booked mailboxes and journal import
+- 🔑 Sign-in with Google or Microsoft (Gmail, Google Workspace, Microsoft 365) – mails are retrieved automatically
 - 🔗 Protection against changes with a verification chain and daily signed timestamps
 - 📎 Full-text search, also in attachments
 - ⏳ Retention periods and legal hold, suggestions for several countries kept up to date
@@ -47,13 +48,14 @@ Disabling or removing the app keeps the archive and the stored (encrypted) mailb
 
 Bewahre die Mails auf, die du aufbewahren musst, finde sie in Sekunden wieder und zeige einer prüfenden Person, dass nichts verändert wurde.
 
-- 📨 **Ein Postfach automatisch archivieren** per IMAP – auch Microsoft 365 und Google Workspace
+- 📨 **Ein Postfach automatisch archivieren** per IMAP mit Passwort
 - 🔎 **Das Archiv durchsuchen** und jede Mail als Original-.eml herunterladen
 - ✔️ **Prüfsumme für jede Mail**, um zu prüfen, dass sie unverändert ist
 - 🏠 **Deine Mails bleiben auf deinem Server** – Nexthosting liest sie nie
 
 **Plus** – Abo von Nexthosting, 30 Tage kostenlos testen in der App:
 - 📬 Alle gebuchten Postfächer und Journalimport
+- 🔑 Anmeldung mit Google oder Microsoft (Gmail, Google Workspace, Microsoft 365) – die Mails werden automatisch abgeholt
 - 🔗 Schutz vor Änderungen mit Prüfkette und täglichen signierten Zeitstempeln
 - 📎 Volltextsuche, auch in Anhängen
 - ⏳ Aufbewahrungsfristen und Legal Hold, Vorschläge für mehrere Länder, aktuell gehalten
@@ -68,7 +70,7 @@ Wenn du die App deaktivierst oder entfernst, bleiben das Archiv und die gespeich
 **Datenschutz:** Ohne Schlüssel und ohne Test sendet diese App nichts an uns. Mit Schlüssel oder Test prüft sie einmal am Tag die Lizenz bei lizenz.nexthosting.net (Server in Deutschland) – nie Mails, Dateien, Benutzernamen oder die Zahl der Postfächer. Zeitstempel senden nur einen Hashwert, beim Dateiarchiv außerdem die Zahl der Dateien und ihre Gesamtgröße. [Details](https://docs.nexthosting.net/nextcloud-apps/mailarchiv/)
 
 [Preise und Bestellung](https://nexthosting.net/apps/mail-archiv) · [Anleitung](https://docs.nexthosting.net/nextcloud-apps/mailarchiv/) · support@nexthosting.net]]></description>
-	<version>0.7.1</version>
+	<version>0.8.0</version>
 	<licence>agpl</licence>
 	<author mail="support@nexthosting.net" homepage="https://nexthosting.net">Nexthosting (Friedl &amp; Friedl GbR)</author>
 	<namespace>MailArchiv</namespace>

@@ -28,6 +28,13 @@ class PostfachService {
 	public const SPERRE_SEK = 900;
 	/** Fehlercodes der Abholung, die fehlende Zugangsdaten bedeuten */
 	public const ZUGANG_FEHLER = ['kein_passwort', 'anmeldung_noetig', 'zugang_fehlt'];
+	/**
+	 * Anmeldearten, die Plus „konto_anmeldung“ brauchen: Einzelanmeldung bei Google oder Microsoft und der
+	 * Microsoft-App-Zugang. Das Google-Dienstkonto hat sein eigenes Merkmal („google_dienstkonto“), das Passwort ist frei.
+	 */
+	public const KONTO_ANMELDUNG = ['ms_app', 'ms_nutzer', 'google_nutzer'];
+	/** Einzelanmeldungen: das Token kommt aus einer Anmeldung im Browser; läuft es ab, muss jemand neu anmelden. */
+	public const EINZELANMELDUNG = ['ms_nutzer', 'google_nutzer'];
 
 	public function __construct(
 		private IDBConnection $db,
@@ -80,7 +87,12 @@ class PostfachService {
 			'fehler_seit' => Zeile::intOderNull($z, 'fehler_seit'),
 			'takt_min' => Zeile::int($z, 'takt_min'),
 			'letzter_lauf' => Zeile::intOderNull($z, 'letzter_lauf'),
+			'letzter_erfolg' => Zeile::intOderNull($z, 'letzter_erfolg'),
 			'naechster_lauf' => Zeile::int($z, 'naechster_lauf'),
+			'oauth_bestand' => Zeile::int($z, 'oauth_bestand') === 1,
+			// Ohne Plus pausiert (Anmeldung mit Google oder Microsoft) bzw. Anmeldung abgelaufen oder widerrufen
+			'plus_pause' => $this->anmeldungErlaubt($z) ? null : 'konto_anmeldung',
+			'neu_anmelden' => self::neuAnmeldenIn($z),
 			'ordner_aus' => ZugriffService::strListe(Zeile::json($z, 'ordner_aus')),
 			'klasse_id' => Zeile::intOderNull($z, 'klasse_id'),
 			'server_loeschen_tage' => Zeile::intOderNull($z, 'server_loeschen_tage'),
@@ -132,6 +144,41 @@ class PostfachService {
 		};
 	}
 
+	/**
+	 * Darf dieses Postfach mit seiner Anmeldeart abgeholt werden und sich beim Anbieter anmelden? Passwort, Dienstkonto
+	 * und Import immer; Google- und Microsoft-Anmeldung nur mit Plus „konto_anmeldung“ oder mit Bestandsschutz.
+	 *
+	 * @param array<string, mixed> $z Zeile aus ma_postfach
+	 */
+	public function anmeldungErlaubt(array $z): bool {
+		return self::anmeldungErlaubtIn($z, $this->lizenz->hat('konto_anmeldung'));
+	}
+
+	/**
+	 * Rein (für den Test): siehe anmeldungErlaubt().
+	 *
+	 * @param array<string, mixed> $z Zeile aus ma_postfach
+	 */
+	public static function anmeldungErlaubtIn(array $z, bool $plus): bool {
+		if (Zeile::str($z, 'art') === 'import' || !in_array(Zeile::str($z, 'auth_art'), self::KONTO_ANMELDUNG, true)) {
+			return true;
+		}
+		return $plus || Zeile::int($z, 'oauth_bestand') === 1;
+	}
+
+	/**
+	 * Muss jemand sich beim Anbieter neu anmelden? Einzelanmeldung ohne Token, oder der Anbieter hat das Token
+	 * abgelehnt (abgelaufen, widerrufen, Passwort geändert).
+	 *
+	 * @param array<string, mixed> $z Zeile aus ma_postfach
+	 */
+	public static function neuAnmeldenIn(array $z): bool {
+		if (Zeile::str($z, 'art') === 'import' || !in_array(Zeile::str($z, 'auth_art'), self::EINZELANMELDUNG, true)) {
+			return false;
+		}
+		return Zeile::str($z, 'geheimnis') === '' || str_starts_with(Zeile::str($z, 'fehler_text'), 'anmeldung_noetig');
+	}
+
 	/** @return array{genutzt: int, erlaubt: ?int, plus: bool} erlaubt null = unbegrenzt */
 	public function kontingent(): array {
 		$plus = $this->lizenz->hat('postfaecher');
@@ -163,8 +210,11 @@ class PostfachService {
 	public function genutzt(): int {
 		$imap = 0;
 		$journal = 0;
+		$kontoPlus = $this->lizenz->hat('konto_anmeldung');
 		foreach ($this->alleRoh() as $z) {
-			if (!$this->belegtPlatz($z)) {
+			// Ohne Plus pausierte Google-/Microsoft-Postfächer belegen keinen Platz: das eine freie Postfach per Passwort
+			// bleibt möglich. Mit Plus zählen sie wieder.
+			if (!$this->belegtPlatz($z) || !self::anmeldungErlaubtIn($z, $kontoPlus)) {
 				continue;
 			}
 			$art = Zeile::str($z, 'art');
@@ -244,6 +294,8 @@ class PostfachService {
 		}
 		// Nach geänderten Zugangsdaten: Fehler zurücksetzen und bald neu versuchen
 		$qb->set('fehler_zahl', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT));
+		$qb->set('fehler_text', $qb->createNamedParameter(null));
+		$qb->set('fehler_seit', $qb->createNamedParameter(null));
 		$qb->set('naechster_lauf', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT));
 		if (Zeile::str($alt, 'zustand') === 'fehler') {
 			$qb->set('zustand', $qb->createNamedParameter('aktiv'));
@@ -300,6 +352,16 @@ class PostfachService {
 			}
 			if ($auth === 'google_dienst' && !$this->lizenz->hat('google_dienstkonto') && ($alt === null || Zeile::str($alt, 'auth_art') !== 'google_dienst')) {
 				throw new PlusNoetig('google_dienstkonto');
+			}
+			// Neu mit Google oder Microsoft anmelden braucht Plus. Ein Postfach, das seine Anmeldeart behält, darf man
+			// weiter bearbeiten; ohne Plus und ohne Bestandsschutz bleibt dann die Abholung pausiert (kontingentDurchsetzen).
+			$authNeu = $alt === null || $auth !== Zeile::str($alt, 'auth_art');
+			if ($authNeu && in_array($auth, self::KONTO_ANMELDUNG, true) && !$this->lizenz->hat('konto_anmeldung')) {
+				throw new PlusNoetig('konto_anmeldung');
+			}
+			if ($alt !== null && $authNeu) {
+				// Bestandsschutz gilt nur für die Anmeldeart, mit der das Postfach vor 0.8.0 lief
+				$w['oauth_bestand'] = 0;
 			}
 			$benutzer = is_string($d['benutzer'] ?? null) ? trim($d['benutzer']) : ($alt === null ? '' : Zeile::str($alt, 'benutzer'));
 			if ($benutzer === '' || mb_strlen($benutzer) > 255) {
@@ -379,6 +441,9 @@ class PostfachService {
 		if ($zaehlt && $vorher === 'pausiert_lizenz' && !$this->platzFrei(0)) {
 			throw new PlusNoetig('postfaecher');
 		}
+		if ($zustand === 'aktiv' && !$this->anmeldungErlaubt($alt)) {
+			throw new PlusNoetig('konto_anmeldung');
+		}
 		$qb = $this->db->getQueryBuilder();
 		$qb->update('ma_postfach')->set('zustand', $qb->createNamedParameter($zustand))
 			->set('naechster_lauf', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT))
@@ -392,17 +457,22 @@ class PostfachService {
 
 	/**
 	 * Kontingent durchsetzen: die ältesten K Postfächer laufen, alle weiteren „pausiert (Lizenz)“. Journal braucht
-	 * zusätzlich die Funktion „journal“. Nichts wird gelöscht; Bestand bleibt lesbar.
+	 * zusätzlich die Funktion „journal“, Google- und Microsoft-Anmeldung die Funktion „konto_anmeldung“ (außer mit
+	 * Bestandsschutz). Ein so pausiertes Postfach belegt keinen Platz. Nichts wird gelöscht; Bestand bleibt lesbar.
+	 * Kommt Plus zurück, laufen die Postfächer beim nächsten Durchlauf von selbst wieder an.
 	 *
-	 * @return array{aktiv: int, pausiert: int, neu_pausiert: int}
+	 * @return array{aktiv: int, pausiert: int, neu_pausiert: int, neu_pausiert_anmeldung: int, pausiert_anmeldung: int}
 	 */
 	public function kontingentDurchsetzen(): array {
 		$k = $this->kontingent();
 		$erlaubt = $k['erlaubt'];
 		$journalErlaubt = $this->lizenz->hat('journal');
+		$kontoPlus = $this->lizenz->hat('konto_anmeldung');
 		$platz = 0;
 		$pausiert = 0;
 		$neu = 0;
+		$neuAnmeldung = 0;
+		$pausiertAnmeldung = 0;
 		$aktiv = 0;
 		foreach ($this->alleRoh() as $z) {
 			$art = Zeile::str($z, 'art');
@@ -418,14 +488,22 @@ class PostfachService {
 				continue;
 			}
 			$gewicht = $art === 'journal' ? max(1, $this->kennungPersonen()) : 1;
-			$darf = ($erlaubt === null || $platz + $gewicht <= $erlaubt) && ($art !== 'journal' || $journalErlaubt);
+			$anmeldung = self::anmeldungErlaubtIn($z, $kontoPlus);
+			if (!$anmeldung) {
+				$pausiertAnmeldung++;
+			}
+			$darf = $anmeldung && ($erlaubt === null || $platz + $gewicht <= $erlaubt) && ($art !== 'journal' || $journalErlaubt);
 			if ($darf) {
 				$platz += $gewicht;
 			}
 			$id = Zeile::int($z, 'id');
 			if (!$darf && $zustand !== 'pausiert_lizenz' && $zustand !== 'pausiert') {
 				$this->zustandRoh($id, 'pausiert_lizenz');
-				$neu++;
+				if ($anmeldung) {
+					$neu++;
+				} else {
+					$neuAnmeldung++;
+				}
 				$this->protokoll->schreiben('postfach_zustand', 'system', null, ['postfach' => $id, 'von' => $zustand, 'nach' => 'pausiert_lizenz']);
 			} elseif ($darf && $zustand === 'pausiert_lizenz') {
 				$this->zustandRoh($id, 'aktiv');
@@ -437,10 +515,11 @@ class PostfachService {
 				$pausiert++;
 			}
 		}
-		return ['aktiv' => $aktiv, 'pausiert' => $pausiert, 'neu_pausiert' => $neu];
+		return ['aktiv' => $aktiv, 'pausiert' => $pausiert, 'neu_pausiert' => $neu, 'neu_pausiert_anmeldung' => $neuAnmeldung, 'pausiert_anmeldung' => $pausiertAnmeldung];
 	}
 
-	private function zustandRoh(int $id, string $zustand): void {
+	/** protected nur für den Test (KontoAnmeldungTest) */
+	protected function zustandRoh(int $id, string $zustand): void {
 		$qb = $this->db->getQueryBuilder();
 		$qb->update('ma_postfach')->set('zustand', $qb->createNamedParameter($zustand))
 			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))->executeStatement();
@@ -509,6 +588,7 @@ class PostfachService {
 			$qb->set('fehler_zahl', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT))
 				->set('fehler_text', $qb->createNamedParameter(null))
 				->set('fehler_seit', $qb->createNamedParameter(null))
+				->set('letzter_erfolg', $qb->createNamedParameter($jetzt, IQueryBuilder::PARAM_INT))
 				->set('naechster_lauf', $qb->createNamedParameter($jetzt + 60 * max(5, Zeile::int($z, 'takt_min')) - 30, IQueryBuilder::PARAM_INT));
 			if (Zeile::str($z, 'zustand') === 'fehler') {
 				$qb->set('zustand', $qb->createNamedParameter('aktiv'));

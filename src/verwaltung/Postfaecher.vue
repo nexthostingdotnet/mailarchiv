@@ -58,8 +58,24 @@
 						<div v-if="p.zugang_fehlt" class="postfaecher__fehler">
 							{{ t('mailarchiv', 'Access data missing') }}
 						</div>
-						<div v-if="p.zustand === 'fehler' && p.fehler_text" class="postfaecher__fehler">
+						<div v-if="p.neu_anmelden && p.zustand !== 'stillgelegt' && !p.zugang_fehlt" class="postfaecher__fehler">
+							{{ t('mailarchiv', 'Sign-in expired or revoked.') }}
+							<NcButton v-if="!p.plus_pause"
+								variant="tertiary"
+								size="small"
+								@click="anmelden(p.id)">
+								{{ t('mailarchiv', 'Sign in again') }}
+							</NcButton>
+						</div>
+						<div v-else-if="p.zustand === 'fehler' && p.fehler_text" class="postfaecher__fehler">
 							{{ p.fehler_text }}
+						</div>
+						<div v-if="p.plus_pause" class="postfaecher__klein">
+							{{ t('mailarchiv', 'Paused: sign-in with Google or Microsoft is part of Plus. Nothing was deleted.') }}
+						</div>
+						<div v-if="p.art !== 'import'" class="postfaecher__klein">
+							{{ t('mailarchiv', 'Last retrieved: {zeit}', { zeit: datumZeit(p.letzter_erfolg) }) }}
+							· {{ t('mailarchiv', 'Next retrieval: {zeit}', { zeit: naechste(p) }) }}
 						</div>
 					</th>
 					<td>{{ artText(p.art) }}</td>
@@ -75,7 +91,7 @@
 							<NcActionButton v-if="p.art === 'imap' && p.zustand !== 'stillgelegt'" close-after-click @click="abholen(p)">
 								{{ t('mailarchiv', 'Retrieve now') }}
 							</NcActionButton>
-							<NcActionButton v-if="p.auth_art === 'ms_nutzer' || p.auth_art === 'google_nutzer'" close-after-click @click="anmelden(p.id)">
+							<NcActionButton v-if="(p.auth_art === 'ms_nutzer' || p.auth_art === 'google_nutzer') && !p.plus_pause" close-after-click @click="anmelden(p.id)">
 								{{ t('mailarchiv', 'Sign in with provider') }}
 							</NcActionButton>
 							<NcActionButton v-if="p.zustand === 'aktiv' || p.zustand === 'fehler'" close-after-click @click="zustand(p, 'pausiert')">
@@ -95,10 +111,10 @@
 
 		<!-- Microsoft 365 / Google -->
 		<h3>{{ t('mailarchiv', 'Microsoft 365 and Google connections') }}</h3>
-		<p class="postfaecher__klein">
-			{{ t('mailarchiv', 'Redirect address for the app registration:') }}
-			<code>{{ stand.oauth_rueckleitung }}</code>
+		<p v-if="!plus.konto_anmeldung" class="postfaecher__klein">
+			<PlusHinweis funktion="konto_anmeldung" />
 		</p>
+		<Rueckleitung class="postfaecher__rueckleitung" :adresse="stand.oauth_rueckleitung" />
 		<ul class="postfaecher__liste">
 			<li v-for="v in stand.oauth" :key="v.id">
 				<strong>{{ v.name }}</strong> – {{ v.anbieter === 'microsoft' ? 'Microsoft 365' : 'Google' }}
@@ -164,7 +180,7 @@
 						<span>{{ t('mailarchiv', 'Login') }}</span>
 						<select v-model="sammel.auth_art">
 							<option value="passwort">{{ t('mailarchiv', 'Password') }}</option>
-							<option value="ms_app">{{ t('mailarchiv', 'Microsoft 365 app access (no passwords)') }}</option>
+							<option v-if="plus.konto_anmeldung" value="ms_app">{{ t('mailarchiv', 'Microsoft 365 app access (no passwords)') }}</option>
 							<option v-if="plus.google_dienstkonto" value="google_dienst">{{ t('mailarchiv', 'Google service account (no passwords)') }}</option>
 						</select>
 					</label>
@@ -234,10 +250,12 @@ import NcPasswordField from '@nextcloud/vue/components/NcPasswordField'
 import NcTextArea from '@nextcloud/vue/components/NcTextArea'
 import NcTextField from '@nextcloud/vue/components/NcTextField'
 import IconPlus from 'vue-material-design-icons/Plus.vue'
+import PlusHinweis from './PlusHinweis.vue'
 import PostfachDialog from './PostfachDialog.vue'
+import Rueckleitung from './Rueckleitung.vue'
 import ZustandMarke from './ZustandMarke.vue'
 import { api, oauthStart } from '../api.ts'
-import { fehlerText, zahl } from '../texte.ts'
+import { datumZeit, fehlerText, zahl } from '../texte.ts'
 import { auftragInfo } from './auftrag.ts'
 import type { Auftrag } from './auftrag.ts'
 
@@ -264,6 +282,9 @@ const oauthMeldung = computed(() => {
 	if (o === 'abgebrochen') {
 		return { typ: 'warning' as const, text: t('mailarchiv', 'The sign-in with the provider was cancelled.') }
 	}
+	if (o === 'plus') {
+		return { typ: 'warning' as const, text: t('mailarchiv', 'Sign-in with Google or Microsoft is part of Plus. Nothing was changed.') }
+	}
 	if (o === 'fehler') {
 		return { typ: 'error' as const, text: t('mailarchiv', 'The sign-in with the provider failed. Please try again.') }
 	}
@@ -279,6 +300,17 @@ const kontingentText = computed(() => {
 		? t('mailarchiv', '{genutzt} mailboxes archived.', { genutzt: k.genutzt })
 		: t('mailarchiv', '{genutzt} of {erlaubt} mailboxes of your plan in use.', { genutzt: k.genutzt, erlaubt: k.erlaubt })
 })
+
+/** Nächste Abholung: der Hintergrundjob läuft alle 5 Minuten und nimmt dann alle fälligen Postfächer. */
+function naechste(p: Postfach): string {
+	if (p.plus_pause || (p.zustand !== 'aktiv' && p.zustand !== 'fehler')) {
+		return t('mailarchiv', 'paused')
+	}
+	if (p.neu_anmelden || p.zugang_fehlt) {
+		return t('mailarchiv', 'after signing in again')
+	}
+	return p.naechster_lauf <= Date.now() / 1000 ? t('mailarchiv', 'within 5 minutes') : datumZeit(p.naechster_lauf)
+}
 
 function artText(art: string): string {
 	return ({ imap: 'IMAP', journal: t('mailarchiv', 'Journal'), import: t('mailarchiv', 'Import only') } as Record<string, string>)[art] ?? art
@@ -468,6 +500,12 @@ onMounted(() => {
 	vertical-align: top;
 }
 
+/* Nextcloud setzt th auf nowrap; Name, Hinweise und Abholzeiten sollen umbrechen statt die Tabelle zu verbreitern */
+.postfaecher__tabelle tbody th {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
 .postfaecher__tabelle .zahl {
 	text-align: end;
 }
@@ -479,6 +517,10 @@ onMounted(() => {
 .postfaecher__klein {
 	color: var(--color-text-maxcontrast);
 	font-weight: normal;
+}
+
+.postfaecher__rueckleitung {
+	margin-block: 4px 12px;
 }
 
 .postfaecher__fehler {

@@ -49,6 +49,18 @@ class Melder {
 		$this->senden('abholfehler', (string)$postfachId, ['postfach' => $postfachId, 'name' => mb_substr($name, 0, 128)]);
 	}
 
+	/** Einzelanmeldung abgelaufen oder widerrufen: jemand muss sich beim Anbieter neu anmelden. */
+	public function neuAnmelden(int $postfachId, string $name): void {
+		$this->zurueckziehen('neu_anmelden', (string)$postfachId);
+		$this->senden('neu_anmelden', (string)$postfachId, ['postfach' => $postfachId, 'name' => mb_substr($name, 0, 128)]);
+	}
+
+	/** Plus beendet: Postfächer mit Google- oder Microsoft-Anmeldung pausiert (ohne Bestandsschutz). */
+	public function kontoAnmeldungPausiert(int $pausiert): void {
+		$this->zurueckziehen('konto_anmeldung', 'stand');
+		$this->senden('konto_anmeldung', 'stand', ['pausiert' => $pausiert]);
+	}
+
 	/** @param int $abgleich Mails, deren Zeile, Löschung oder Frist nicht zum Protokoll passt */
 	public function abweichung(int $dateien, bool $kette, int $siegel, int $abgleich = 0): void {
 		$this->senden('abweichung', gmdate('Y-m-d', $this->zeit->getTime()), ['dateien' => $dateien, 'kette' => $kette, 'siegel' => $siegel, 'abgleich' => $abgleich]);

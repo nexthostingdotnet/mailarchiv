@@ -204,6 +204,7 @@ class SicherheitSechsTest extends TestCase {
 		$postfaecher = $this->createMock(PostfachService::class);
 		$postfaecher->method('sperren')->willReturn(true);
 		$postfaecher->method('sperreVerlaengern')->willReturn(true);
+		$postfaecher->method('anmeldungErlaubt')->willReturn(true);
 		$postfaecher->method('roh')->willReturn(['id' => 3, 'zustand' => 'aktiv', 'art' => 'imap', 'adresse' => 'buchhaltung@firma.example',
 			'klasse_id' => null, 'ordner_aus' => null, 'server_loeschen_tage' => null]);
 		$postfaecher->method('ordner')->willReturn(['id' => 11, 'uidvalidity' => $uidvalidityAlt, 'letzte_uid' => $uidvalidityAlt === $uidvalidityNeu ? 0 : 2]);

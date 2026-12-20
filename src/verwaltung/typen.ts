@@ -35,7 +35,15 @@ export interface Postfach {
 	fehler_seit: number | null
 	takt_min: number
 	letzter_lauf: number | null
+	/** letzte erfolgreiche Abholung */
+	letzter_erfolg: number | null
 	naechster_lauf: number
+	/** vor 0.8.0 mit Google- oder Microsoft-Anmeldung angelegt: läuft ohne Plus weiter */
+	oauth_bestand: boolean
+	/** ohne Plus pausiert, weil die Anmeldeart Plus braucht */
+	plus_pause: string | null
+	/** Einzelanmeldung abgelaufen oder widerrufen */
+	neu_anmelden: boolean
 	ordner_aus: string[]
 	klasse_id: number | null
 	server_loeschen_tage: number | null

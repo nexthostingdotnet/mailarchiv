@@ -23,16 +23,32 @@
 			<NcTextField v-model="f.adresse" type="email" :label="t('mailarchiv', 'Email address')" />
 
 			<template v-if="f.art !== 'import'">
+				<div class="pdialog__anbieter">
+					<NcButton :disabled="!darf('google_nutzer')"
+						:pressed="f.auth_art === 'google_nutzer'"
+						@click="anmeldeartWaehlen('google_nutzer')">
+						{{ t('mailarchiv', 'Sign in with Google') }}
+					</NcButton>
+					<NcButton :disabled="!darf('ms_nutzer')"
+						:pressed="f.auth_art === 'ms_nutzer'"
+						@click="anmeldeartWaehlen('ms_nutzer')">
+						{{ t('mailarchiv', 'Sign in with Microsoft') }}
+					</NcButton>
+				</div>
+				<PlusHinweis v-if="!plus.konto_anmeldung" funktion="konto_anmeldung" />
 				<label class="pdialog__feld">
 					<span>{{ t('mailarchiv', 'Login') }}</span>
 					<select v-model="f.auth_art" @change="anmeldeartGewechselt">
 						<option value="passwort">{{ t('mailarchiv', 'Password') }}</option>
-						<option value="ms_app">{{ t('mailarchiv', 'Microsoft 365 app access') }}</option>
-						<option value="ms_nutzer">{{ t('mailarchiv', 'Microsoft 365 sign-in per mailbox') }}</option>
+						<option value="ms_app" :disabled="!darf('ms_app')">{{ plusText(t('mailarchiv', 'Microsoft 365 app access'), 'ms_app') }}</option>
+						<option value="ms_nutzer" :disabled="!darf('ms_nutzer')">{{ plusText(t('mailarchiv', 'Microsoft 365 sign-in per mailbox'), 'ms_nutzer') }}</option>
 						<option value="google_dienst" :disabled="!plus.google_dienstkonto">{{ t('mailarchiv', 'Google service account (Plus)') }}</option>
-						<option value="google_nutzer">{{ t('mailarchiv', 'Google sign-in per mailbox') }}</option>
+						<option value="google_nutzer" :disabled="!darf('google_nutzer')">{{ plusText(t('mailarchiv', 'Google sign-in per mailbox'), 'google_nutzer') }}</option>
 					</select>
 				</label>
+				<NcNoteCard v-if="postfach?.plus_pause" type="info">
+					{{ t('mailarchiv', 'Retrieval of this mailbox is paused: sign-in with Google or Microsoft is part of Plus. Nothing was deleted. It resumes automatically when Plus is active again.') }}
+				</NcNoteCard>
 				<label v-if="f.auth_art !== 'passwort'" class="pdialog__feld">
 					<span>{{ t('mailarchiv', 'Connection') }}</span>
 					<select v-model="f.oauth_id">
@@ -40,6 +56,7 @@
 					</select>
 					<small v-if="passendeVerbindungen.length === 0" class="pdialog__hinweis">{{ t('mailarchiv', 'First add a connection for this provider below the list.') }}</small>
 				</label>
+				<Rueckleitung v-if="f.auth_art !== 'passwort'" :adresse="stand.oauth_rueckleitung" :anbieter="f.auth_art.startsWith('ms_') ? 'microsoft' : 'google'" />
 
 				<div class="pdialog__zeile">
 					<NcTextField v-model="f.host" class="pdialog__breit" :label="t('mailarchiv', 'IMAP server')" />
@@ -133,7 +150,9 @@ import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import NcPasswordField from '@nextcloud/vue/components/NcPasswordField'
 import NcTextField from '@nextcloud/vue/components/NcTextField'
-import { api } from '../api.ts'
+import PlusHinweis from './PlusHinweis.vue'
+import Rueckleitung from './Rueckleitung.vue'
+import { api, oauthStart } from '../api.ts'
 import { fehlerText, zahl } from '../texte.ts'
 
 const props = defineProps<{
@@ -179,12 +198,40 @@ const speichertGerade = ref(false)
 
 const passendeVerbindungen = computed(() => props.stand.oauth.filter(v => (f.auth_art.startsWith('ms_') ? v.anbieter === 'microsoft' : v.anbieter === 'google')))
 
+/** Anmeldearten mit Google oder Microsoft brauchen Plus; ein Postfach mit Bestandsschutz behält seine eigene. */
+const KONTO_ANMELDUNG = ['ms_app', 'ms_nutzer', 'google_nutzer']
+
+function darf(auth: string): boolean {
+	return !KONTO_ANMELDUNG.includes(auth) || props.plus.konto_anmeldung === true || (p !== null && p.auth_art === auth && (p.oauth_bestand || p.plus_pause === null))
+}
+
+function plusText(text: string, auth: string): string {
+	return props.plus.konto_anmeldung || darf(auth) ? text : t('mailarchiv', '{art} (Plus)', { art: text })
+}
+
+function anmeldeartWaehlen(auth: string): void {
+	if (!darf(auth)) {
+		return
+	}
+	f.auth_art = auth
+	f.host = ''
+	anmeldeartGewechselt()
+}
+
+/** Nach dem Speichern gleich zur Anmeldung beim Anbieter, wenn das Postfach (noch) keine gültige Anmeldung hat. */
+const anmeldenNachSpeichern = computed(() => (f.auth_art === 'ms_nutzer' || f.auth_art === 'google_nutzer') && darf(f.auth_art)
+	&& (p === null || p.auth_art !== f.auth_art || p.neu_anmelden || f.oauth_id !== p.oauth_id))
+
 function anmeldeartGewechselt(): void {
 	if (f.auth_art.startsWith('ms_') && !f.host) {
 		f.host = 'outlook.office365.com'
 	}
 	if (f.auth_art.startsWith('google_') && !f.host) {
 		f.host = 'imap.gmail.com'
+	}
+	// bei Google und Microsoft ist der Benutzername die E-Mail-Adresse des Postfachs
+	if (f.auth_art !== 'passwort' && !f.benutzer) {
+		f.benutzer = f.adresse
 	}
 	f.oauth_id = passendeVerbindungen.value[0]?.id ?? null
 }
@@ -234,7 +281,7 @@ async function speichern(): Promise<void> {
 		host: f.host,
 		port: f.port,
 		sicherheit: f.sicherheit,
-		benutzer: f.benutzer,
+		benutzer: f.benutzer || (f.auth_art !== 'passwort' ? f.adresse : ''),
 		takt_min: f.takt_min,
 		server_loeschen_tage: f.server_loeschen_tage === '' ? null : Number(f.server_loeschen_tage),
 	}
@@ -251,16 +298,29 @@ async function speichern(): Promise<void> {
 		d.klasse_id = f.klasse_id
 	}
 	try {
+		let id: number
 		if (props.postfach) {
-			await api('put', 'verwaltung/postfaecher/' + props.postfach.id, { postfach: d })
+			id = props.postfach.id
+			await api('put', 'verwaltung/postfaecher/' + id, { postfach: d })
 			if (admin) {
-				await api('put', 'verwaltung/postfaecher/' + props.postfach.id + '/zugriffe', { zugriffe: zugriffListe() })
+				await api('put', 'verwaltung/postfaecher/' + id + '/zugriffe', { zugriffe: zugriffListe() })
 			}
 		} else {
 			d.art = f.art
-			await api('post', 'verwaltung/postfaecher', { postfach: d, zugriffe: admin ? zugriffListe() : [] })
+			id = (await api<{ id: number }>('post', 'verwaltung/postfaecher', { postfach: d, zugriffe: admin ? zugriffListe() : [] })).id
 		}
 		f.passwort = ''
+		if (anmeldenNachSpeichern.value) {
+			// Gespeichert ist es schon; scheitert der Start, kann man sich später über „Neu anmelden“ anmelden
+			try {
+				window.location.assign(await oauthStart(id))
+				return
+			} catch (e) {
+				fehler.value = fehlerText(e)
+				emit('gespeichert')
+				return
+			}
+		}
 		showSuccess(t('mailarchiv', 'Mailbox saved.'))
 		emit('gespeichert')
 	} catch (e) {
@@ -273,7 +333,7 @@ async function speichern(): Promise<void> {
 const knoepfe = computed(() => [
 	{ label: t('mailarchiv', 'Cancel'), callback: (): undefined => undefined },
 	{
-		label: t('mailarchiv', 'Save'),
+		label: anmeldenNachSpeichern.value ? t('mailarchiv', 'Save and sign in') : t('mailarchiv', 'Save'),
 		variant: 'primary' as const,
 		disabled: f.name.trim() === '' || speichertGerade.value,
 		// Dialog offen lassen, bis gespeichert ist (Fehler sollen sichtbar bleiben)
@@ -318,6 +378,12 @@ const knoepfe = computed(() => [
 
 .pdialog__breit {
 	flex: 1 1 200px;
+}
+
+.pdialog__anbieter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
 }
 
 .pdialog__ordner {

@@ -50,6 +50,14 @@ class Notifier implements INotifier {
 				$notification->setParsedSubject($l->t('Mail archive: mailbox "%s" cannot be fetched', [(string)($p['name'] ?? '')]));
 				$notification->setParsedMessage($l->t('The archive retries automatically. Check the access data on the mailbox page.'));
 				break;
+			case 'neu_anmelden':
+				$notification->setParsedSubject($l->t('Mail archive: sign in again for mailbox "%s"', [(string)($p['name'] ?? '')]));
+				$notification->setParsedMessage($l->t('The provider no longer accepts the sign-in (expired or revoked). Nothing is retrieved until someone signs in again: open the mailbox page and choose “Sign in again”. Nothing was deleted.'));
+				break;
+			case 'konto_anmeldung':
+				$notification->setParsedSubject($l->n('Mail archive: %n mailbox with Google or Microsoft sign-in paused', 'Mail archive: %n mailboxes with Google or Microsoft sign-in paused', (int)($p['pausiert'] ?? 0)));
+				$notification->setParsedMessage($l->t('Sign-in with Google or Microsoft is part of Plus. Nothing was deleted and everything archived stays readable. Retrieval resumes automatically when Plus is active again.'));
+				break;
 			case 'abweichung':
 				$notification->setParsedSubject($l->t('Mail archive: the integrity check found a deviation'));
 				$notification->setParsedMessage($l->t('Files with a different checksum: %1$s. Log chain broken: %2$s. Seals that do not match: %3$s. Mails that do not match the log (missing, added, deleted or retention changed): %4$s. Open the integrity page for details.', [

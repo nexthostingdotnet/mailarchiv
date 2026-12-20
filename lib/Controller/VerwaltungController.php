@@ -26,6 +26,7 @@ use OCA\MailArchiv\Service\EinsichtService;
 use OCA\MailArchiv\Service\HaltService;
 use OCA\MailArchiv\Service\Konfig;
 use OCA\MailArchiv\Service\LoeschService;
+use OCA\MailArchiv\Service\PlusNoetig;
 use OCA\MailArchiv\Service\PlusSchalter;
 use OCA\MailArchiv\Service\PostfachService;
 use OCA\MailArchiv\Service\ProtokollService;
@@ -163,7 +164,10 @@ class VerwaltungController extends OCSController {
 				$warnungen[] = ['art' => 'fehler_24h', 'postfach' => $p['name']];
 			}
 			if ($p['zustand'] === 'pausiert_lizenz') {
-				$warnungen[] = ['art' => 'pausiert_lizenz', 'postfach' => $p['name']];
+				$warnungen[] = ['art' => $p['plus_pause'] === 'konto_anmeldung' ? 'pausiert_konto' : 'pausiert_lizenz', 'postfach' => $p['name']];
+			}
+			if ($p['neu_anmelden'] === true && $p['zustand'] !== 'stillgelegt') {
+				$warnungen[] = ['art' => 'neu_anmelden', 'postfach' => $p['name']];
 			}
 		}
 		if (!$this->konfig->cronAktiv()) {
@@ -233,6 +237,9 @@ class VerwaltungController extends OCSController {
 			return $r;
 		}
 		if (($postfach['auth_art'] ?? '') === 'google_dienst' && ($r = $this->ohnePlus('google_dienstkonto'))) {
+			return $r;
+		}
+		if ($art !== 'import' && in_array($postfach['auth_art'] ?? '', PostfachService::KONTO_ANMELDUNG, true) && ($r = $this->ohnePlus('konto_anmeldung'))) {
 			return $r;
 		}
 		return $this->ausfuehren(function () use ($postfach, $zugriffe) {
@@ -339,8 +346,12 @@ class VerwaltungController extends OCSController {
 	#[UserRateLimit(limit: 20, period: 600)]
 	#[ApiRoute(verb: 'POST', url: '/api/v1/verwaltung/postfaecher/{id}/abholen', requirements: ['id' => '\d+'])]
 	public function postfachAbholen(int $id): DataResponse {
-		if ($this->postfaecher->roh($id) === null) {
+		$p = $this->postfaecher->roh($id);
+		if ($p === null) {
 			return self::nichtGefunden();
+		}
+		if (!$this->postfaecher->anmeldungErlaubt($p)) {
+			return self::plusNoetig('konto_anmeldung');
 		}
 		$this->postfaecher->kontingentDurchsetzen();
 		$r = $this->abholer->lauf($id, new Zeitbudget(25), true, $this->uid());
@@ -359,8 +370,9 @@ class VerwaltungController extends OCSController {
 	public function postfachTesten(string $host = '', int $port = 993, string $sicherheit = 'ssl', string $benutzer = '', #[\SensitiveParameter] string $passwort = '', ?int $id = null): DataResponse {
 		return $this->ausfuehren(function () use ($host, $port, $sicherheit, $benutzer, $passwort, $id) {
 			if ($id !== null && $passwort === '') {
-				if ($this->postfaecher->roh($id) === null) {
-					throw new \InvalidArgumentException('unbekannt');
+				$p = $this->postfaecher->roh($id) ?? throw new \InvalidArgumentException('unbekannt');
+				if (!$this->postfaecher->anmeldungErlaubt($p)) {
+					throw new PlusNoetig('konto_anmeldung');
 				}
 				return ['ordner' => $this->imap->ordnerMitZahl($this->imap->fuerPostfach($id))];
 			}

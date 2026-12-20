@@ -76,6 +76,7 @@ export function listenDatum(s: number): string {
 
 const PLUS_NAMEN: Record<string, () => string> = {
 	postfaecher: () => t('mailarchiv', 'more mailboxes'),
+	konto_anmeldung: () => t('mailarchiv', 'sign-in with Google or Microsoft'),
 	google_dienstkonto: () => t('mailarchiv', 'Google service account'),
 	journal: () => t('mailarchiv', 'journaling'),
 	anhang_volltext: () => t('mailarchiv', 'search in attachments'),
@@ -130,6 +131,7 @@ export function fehlerText(e: unknown): string {
 		art: () => t('mailarchiv', 'Unknown type.'),
 		adresse: () => t('mailarchiv', 'Please enter a valid email address.'),
 		name: () => t('mailarchiv', 'Please enter a name.'),
+		benutzer: () => t('mailarchiv', 'Please enter the user name for the mail server.'),
 		grund: () => t('mailarchiv', 'Please enter a reason.'),
 		geprueft_von: () => t('mailarchiv', 'Please enter who checked the deletion list.'),
 		selbst: () => t('mailarchiv', 'A second person has to decide this.'),

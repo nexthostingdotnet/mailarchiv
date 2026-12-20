@@ -63,6 +63,12 @@ class Abholer {
 				$ergebnis['fehler'] = 'nicht_aktiv';
 				return $ergebnis;
 			}
+			// Google- oder Microsoft-Anmeldung ohne Plus und ohne Bestandsschutz: nichts abholen (kontingentDurchsetzen
+			// pausiert das Postfach; hier greift die Sperre auch für „Jetzt abholen“ und occ)
+			if (!$this->postfaecher->anmeldungErlaubt($p)) {
+				$ergebnis['fehler'] = 'plus_konto_anmeldung';
+				return $ergebnis;
+			}
 			$grenze = $tagesgrenze ? max(0, $this->konfig->tagesgrenze() - $this->postfaecher->heuteGeholt($postfachId)) : PHP_INT_MAX;
 			$postfach = [
 				'id' => $postfachId,

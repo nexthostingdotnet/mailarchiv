@@ -10,6 +10,7 @@ namespace OCA\MailArchiv\Controller;
 use OCA\MailArchiv\AppInfo\Application;
 use OCA\MailArchiv\Db\Zeile;
 use OCA\MailArchiv\Lizenz\Gratis;
+use OCA\MailArchiv\Notification\Melder;
 use OCA\MailArchiv\OAuth\OAuthFehler;
 use OCA\MailArchiv\OAuth\OAuthService;
 use OCA\MailArchiv\Service\PostfachService;
@@ -34,6 +35,8 @@ use OCP\Security\ISecureRandom;
  * Sitzung des Verwalters; die Rückkehr wird nur mit passendem state angenommen. Nur für Archivverwalter.
  * Start nur per POST mit Requesttoken. Die Rückkehr ist ein GET ohne CSRF-Token, weil der Anbieter per Weiterleitung
  * zurückkommt; Schutz über state (zufällig, einmalig).
+ * Plus „konto_anmeldung“ (ab 0.8.0): ohne Plus nur für Postfächer mit Bestandsschutz (vor 0.8.0 so angelegt), damit
+ * eine abgelaufene Anmeldung erneuert werden kann. Die Prüfung sitzt in beiden Schritten.
  *
  * @psalm-api
  */
@@ -49,6 +52,7 @@ class OAuthController extends Controller {
 		private IUserSession $nutzer,
 		private IURLGenerator $url,
 		private ISecureRandom $zufall,
+		private Melder $melder,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -70,6 +74,9 @@ class OAuthController extends Controller {
 		$p = $this->postfaecher->roh($id);
 		if ($p === null || !in_array(Zeile::str($p, 'auth_art'), ['ms_nutzer', 'google_nutzer'], true)) {
 			return new JSONResponse(['fehler' => 'auth_art'], Http::STATUS_BAD_REQUEST);
+		}
+		if (!$this->postfaecher->anmeldungErlaubt($p)) {
+			return new JSONResponse(['fehler' => 'plus_noetig', 'funktion' => 'konto_anmeldung'], Http::STATUS_FORBIDDEN);
 		}
 		$state = $this->zufall->generate(32, ISecureRandom::CHAR_ALPHANUMERIC);
 		$verifier = $this->zufall->generate(64, ISecureRandom::CHAR_ALPHANUMERIC);
@@ -102,6 +109,14 @@ class OAuthController extends Controller {
 			return $this->zurueck('abgebrochen');
 		}
 		$id = (int)($s['postfach'] ?? 0);
+		$p = $this->postfaecher->roh($id);
+		if ($p === null || !in_array(Zeile::str($p, 'auth_art'), ['ms_nutzer', 'google_nutzer'], true)) {
+			return $this->zurueck('fehler');
+		}
+		// Plus kann zwischen Start und Rückkehr geendet haben
+		if (!$this->postfaecher->anmeldungErlaubt($p)) {
+			return $this->zurueck('plus');
+		}
 		try {
 			$this->oauth->codeEinloesen($id, $code, $this->rueckleitung(), (string)($s['verifier'] ?? ''));
 		} catch (OAuthFehler) {
@@ -109,6 +124,9 @@ class OAuthController extends Controller {
 		}
 		$this->protokoll->schreiben('oauth_anmeldung', $this->nutzer->getUser()?->getUID() ?? '', null, ['postfach' => $id]);
 		$this->postfaecher->aendern($id, [], $this->nutzer->getUser()?->getUID() ?? '');
+		// „Neu anmelden“ ist erledigt: Benachrichtigungen dazu zurückziehen
+		$this->melder->zurueckziehen('neu_anmelden', (string)$id);
+		$this->melder->zurueckziehen('abholfehler', (string)$id);
 		return $this->zurueck('ok');
 	}
 }

@@ -30,6 +30,7 @@ class Funktionen implements FunktionenQuelle {
 	public function plusFunktionen(): array {
 		return [
 			'postfaecher' => $this->l->t('More mailboxes (IMAP)'),
+			'konto_anmeldung' => $this->l->t('Sign-in with Google or Microsoft instead of a password, retrieved automatically'),
 			'google_dienstkonto' => $this->l->t('Google service account for all mailboxes'),
 			'journal' => $this->l->t('Journal mailbox (all company mail)'),
 			'anhang_volltext' => $this->l->t('Search in attachments and saved searches'),

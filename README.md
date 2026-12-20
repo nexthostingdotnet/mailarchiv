@@ -23,6 +23,13 @@ App for Nextcloud by Nexthosting (nexthosting.net).
 The free features work without any connection to Nexthosting. Plus is a paid subscription and is unlocked
 with a key (Administration settings → Mail Archive → Plus). A 30-day trial can be started there as well.
 
+The free version archives one mailbox via IMAP with password. Signing in with Google or Microsoft (Gmail, Google
+Workspace, Microsoft 365, also the Microsoft 365 app access) is part of Plus since 0.8.0. Mailboxes that used such a
+sign-in before 0.8.0 keep working without Plus. When Plus ends, retrieval of the other Google and Microsoft mailboxes
+pauses; nothing is deleted, and retrieval resumes when Plus is active again. Step-by-step guides:
+[Gmail and Google Workspace](https://nexthosting.net/en/blog/gmail-google-workspace-mailarchiv-verbinden),
+[Microsoft 365 and Outlook](https://nexthosting.net/en/blog/microsoft-365-outlook-mailarchiv-verbinden).
+
 ### What the licence check sends
 
 Without a key and without a trial this app sends nothing to us. With a key or trial it checks once a day with

@@ -120,6 +120,10 @@ function warnText(w: { art: string, postfach?: string, bis?: string | null }): s
 		return t('mailarchiv', 'The mailbox {name} has not been retrieved for more than 24 hours because of an error.', { name: w.postfach ?? '' })
 	case 'pausiert_lizenz':
 		return t('mailarchiv', 'The mailbox {name} is paused because it is not covered by the plan. Archived mails stay readable.', { name: w.postfach ?? '' })
+	case 'pausiert_konto':
+		return t('mailarchiv', 'The mailbox {name} is paused: sign-in with Google or Microsoft is part of Plus. Nothing was deleted; retrieval resumes when Plus is active again.', { name: w.postfach ?? '' })
+	case 'neu_anmelden':
+		return t('mailarchiv', 'The sign-in for mailbox {name} expired or was revoked. Sign in again on the mailboxes page.', { name: w.postfach ?? '' })
 	case 'kein_cron':
 		return t('mailarchiv', 'Background jobs do not run via cron. Retrieval is slow and incomplete. Please switch to cron in the basic settings.')
 	case 'sqlite':

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0 – 2026-12-20
+
+- Sign-in with Google or Microsoft is now part of Plus: "Sign in with Google" and "Sign in with Microsoft" in the mailbox dialog, and the Microsoft 365 app access. The free version archives one mailbox via IMAP with password; the Google service account stays a Plus function as before. The server checks this for creating and changing mailboxes, for the sign-in and for every retrieval.
+- Mailboxes that already used a Google or Microsoft sign-in before this update keep working without Plus, including signing in again.
+- When Plus ends, retrieval of the other Google and Microsoft mailboxes pauses with a clear note at the mailbox and a notification to the archive administrators. Nothing is deleted, and archived mails stay readable. When Plus is active again, retrieval resumes by itself. Paused mailboxes do not take the free mailbox place.
+- New mailbox with Google or Microsoft: "Save and sign in" saves the mailbox and goes straight to the provider's sign-in page.
+- If the provider no longer accepts the sign-in (expired or revoked), the mailbox shows "Sign-in expired or revoked" with a button "Sign in again", and archive administrators get a Nextcloud notification. The notification disappears after signing in again.
+- Every mailbox shows "Last retrieved" (last successful retrieval) and "Next retrieval".
+- The redirect URI of your Nextcloud is shown in the mailbox dialog and above the connections, with a "Copy" button and links to step-by-step guides for Google and Microsoft.
+
 ## 0.7.1 – 2026-12-20
 
 - After starting the free trial (or entering a key or changing the plan) the administration updates by itself: the mailbox count, "Only for imports (Plus)" and other Plus choices unlock without reloading the page.

@@ -20,6 +20,8 @@ use OCP\BackgroundJob\TimedJob;
 /**
  * Alle 5 Minuten: Paketgrenze durchsetzen, dann fällige Postfächer abholen (Zeitbudget 240 s mit Cron, 20 s mit
  * Webcron/AJAX). Ein Postfach läuft nie doppelt (Leihsperre in ma_postfach), der Job selbst auch nicht.
+ * Tokens der Google- und Microsoft-Anmeldung erneuert OAuthService::token() bei jedem Lauf, wenn sie in weniger als
+ * 2 Minuten ablaufen; ein vom Anbieter abgelehntes Refresh-Token meldet die Verwaltung als „neu anmelden“.
  *
  * @psalm-api
  */
@@ -43,6 +45,12 @@ class AbholJob extends TimedJob {
 		if ($pausiert['neu_pausiert'] > 0) {
 			$this->melder->kontingent($pausiert['pausiert']);
 		}
+		if ($pausiert['neu_pausiert_anmeldung'] > 0) {
+			$this->melder->kontoAnmeldungPausiert($pausiert['neu_pausiert_anmeldung']);
+		} elseif ($pausiert['pausiert_anmeldung'] === 0) {
+			// Plus wieder da (oder Postfach umgestellt): der Hinweis auf pausierte Postfächer stimmt nicht mehr
+			$this->melder->zurueckziehen('konto_anmeldung', 'stand');
+		}
 		$budget = Zeitbudget::fuerJob($this->konfig->cronAktiv());
 		foreach ($this->postfaecher->faellige($this->time->getTime()) as $id) {
 			if ($budget->abgelaufen()) {
@@ -51,11 +59,20 @@ class AbholJob extends TimedJob {
 			$vorher = $this->postfaecher->roh($id);
 			$this->abholer->lauf($id, $budget, true, 'system');
 			$nachher = $this->postfaecher->roh($id);
-			if ($vorher !== null && $nachher !== null && Zeile::str($vorher, 'zustand') !== 'fehler' && Zeile::str($nachher, 'zustand') === 'fehler') {
+			if ($vorher === null || $nachher === null) {
+				continue;
+			}
+			// Anmeldung abgelaufen oder widerrufen: eigene Meldung „neu anmelden“ (auch wenn das Postfach schon aus
+			// einem anderen Grund im Fehler stand), sonst die allgemeine Fehlermeldung beim Wechsel in „fehler“
+			$neuAnmelden = !PostfachService::neuAnmeldenIn($vorher) && PostfachService::neuAnmeldenIn($nachher);
+			if ($neuAnmelden) {
+				$this->melder->neuAnmelden($id, Zeile::str($nachher, 'name'));
+			} elseif (Zeile::str($vorher, 'zustand') !== 'fehler' && Zeile::str($nachher, 'zustand') === 'fehler') {
 				$this->melder->abholFehler($id, Zeile::str($nachher, 'name'));
 			}
-			if ($vorher !== null && $nachher !== null && Zeile::str($vorher, 'zustand') === 'fehler' && Zeile::str($nachher, 'zustand') === 'aktiv') {
+			if (Zeile::str($vorher, 'zustand') === 'fehler' && Zeile::str($nachher, 'zustand') === 'aktiv') {
 				$this->melder->zurueckziehen('abholfehler', (string)$id);
+				$this->melder->zurueckziehen('neu_anmelden', (string)$id);
 			}
 		}
 	}
