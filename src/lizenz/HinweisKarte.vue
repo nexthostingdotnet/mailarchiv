@@ -1,7 +1,7 @@
 <!--
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
-  - Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/ui/HinweisKarte.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+  - Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/ui/HinweisKarte.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
   -
   - Test- oder Bewertungskarte oben in der Startansicht (Beschluss Reichweite 19.12., 1.5 und 1.6). Ob und welche Karte
   - kommt, entscheidet der Server (Initial State „hinweis“ = {karte, tage, werte}); hier nur Anzeige. Nur für Admins,

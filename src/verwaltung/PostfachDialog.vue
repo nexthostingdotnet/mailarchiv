@@ -93,8 +93,8 @@
 				</label>
 				<NcTextField v-model="f.server_loeschen_tage"
 					type="number"
-					:label="t('mailarchiv', 'Delete on the mail server after days (empty = never)')"
-					:helper-text="t('mailarchiv', 'Only mails that are verified in the archive are deleted on the server.')" />
+					:label="t('mailarchiv', 'Delete after days')"
+					:helper-text="t('mailarchiv', 'Leave empty to never delete. Only mails that are verified in the archive are deleted on the mail server.')" />
 			</template>
 
 			<label v-if="plus.fristen" class="pdialog__feld">
@@ -107,7 +107,8 @@
 
 			<NcTextField v-model="zugriffe"
 				:disabled="!admin"
-				:label="t('mailarchiv', 'Who may read it (users; groups as group:name; comma separated)')" />
+				:label="t('mailarchiv', 'Who may read it')"
+				:helper-text="t('mailarchiv', 'Separate entries with commas. Write groups as group:name, for example kim, group:pruefung')" />
 			<p v-if="!admin" class="pdialog__hinweis">
 				{{ t('mailarchiv', 'Only administrators decide who may read archived mails.') }}
 			</p>

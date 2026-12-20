@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.1 – 2026-12-20
+
+- After starting the free trial (or entering a key or changing the plan) the administration updates by itself: the mailbox count, "Only for imports (Plus)" and other Plus choices unlock without reloading the page.
+- First visit as an administrator without a mailbox: instead of the locked file archive you now see "No mailbox connected yet" with the button "Connect first mailbox". Users without access are told who can give it to them. The search and filter bar only appears once there is something to search, and the file archive only invites uploads when uploading is available.
+- Import: a finished import no longer shows "done (0 %)". Progress counts messages; while the total is unknown it says "1 message processed", and a finished import shows "added, already archived, skipped". A percentage appears only when both numbers use the same unit.
+- Mailbox dialog on narrow screens: shorter field names ("Delete after days", "Who may read it") with help text below that wraps, including an example for reading permissions.
+
 ## 0.7.0 – 2026-12-19
 
 - Start page (administrators only): after a few days of real use the app may show one quiet card offering the free 30-day trial of Plus, and later one asking for an honest rating in the Nextcloud App Store. At most one card per page view, each with "Later" and "Don't show again". No notification, no pop-up. They can be switched off on the Plus page ("Hints in this app (trial, rating)").

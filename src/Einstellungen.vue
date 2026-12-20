@@ -42,22 +42,22 @@
 				class="verwaltung__tafel">
 				<Uebersicht v-if="aktiv === 'uebersicht'"
 					:stand="stand"
-					:plus="verwaltung.plus"
+					:plus="plus"
 					@neu="laden" />
 				<Postfaecher v-else-if="aktiv === 'postfaecher'"
 					:stand="stand"
-					:plus="verwaltung.plus"
+					:plus="plus"
 					@neu="laden" />
 				<Aufbewahrung v-else-if="aktiv === 'aufbewahrung'"
 					:stand="stand"
-					:plus="verwaltung.plus"
+					:plus="plus"
 					@neu="laden" />
-				<Zugaenge v-else-if="aktiv === 'zugaenge'" :plus="verwaltung.plus" />
+				<Zugaenge v-else-if="aktiv === 'zugaenge'" :plus="plus" />
 				<Dateiarchiv v-else-if="aktiv === 'dateiarchiv'" />
 				<Integritaet v-else-if="aktiv === 'integritaet'" :stand="stand" @neu="laden" />
 				<Allgemein v-else-if="aktiv === 'allgemein'"
 					:stand="stand"
-					:plus="verwaltung.plus"
+					:plus="plus"
 					:admin="verwaltung.admin"
 					@neu="laden" />
 			</div>
@@ -73,11 +73,12 @@ import type { Stand, Verwaltung } from './verwaltung/typen.ts'
 
 import { loadState } from '@nextcloud/initial-state'
 import { t } from '@nextcloud/l10n'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import NcSettingsSection from '@nextcloud/vue/components/NcSettingsSection'
 import PlusSeite from './lizenz/PlusSeite.vue'
+import { beiPlusWechsel } from './lizenz/plusWechsel.ts'
 import Allgemein from './verwaltung/Allgemein.vue'
 import Aufbewahrung from './verwaltung/Aufbewahrung.vue'
 import Dateiarchiv from './verwaltung/Dateiarchiv.vue'
@@ -102,6 +103,8 @@ const verwaltung = loadState<Verwaltung>('mailarchiv', 'verwaltung', { admin: fa
 const aktiv = ref<string>(new URLSearchParams(window.location.search).get('reiter') ?? 'uebersicht')
 const reiterKnoepfe = ref<HTMLButtonElement[]>([])
 const stand = ref<Stand | null>(null)
+// Plus-Rechte: zuerst aus dem Seitenzustand, danach aus jeder Übersicht (Teststart, Schlüssel oder Planwechsel ohne Neuladen)
+const plus = computed(() => stand.value?.plus ?? verwaltung.plus)
 const fehler = ref('')
 
 async function laden(): Promise<void> {
@@ -132,6 +135,9 @@ function reiterTaste(e: KeyboardEvent): void {
 		reiterKnoepfe.value[neu]?.focus()
 	}
 }
+
+// Test gestartet, Schlüssel eingegeben oder Plan gewechselt: Einstellungen und Plus-Rechte neu laden (Prüfbericht W06)
+beiPlusWechsel(() => { laden() })
 
 onMounted(() => {
 	laden()

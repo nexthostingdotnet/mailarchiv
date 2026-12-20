@@ -101,7 +101,10 @@
 			:list-max-width="45"
 			@update:show-details="zurueckZurListe">
 			<template #list>
-				<form class="archiv__suche" role="search" @submit.prevent="suchen()">
+				<form v-if="durchsuchbar"
+					class="archiv__suche"
+					role="search"
+					@submit.prevent="suchen()">
 					<NcTextField v-model="filter.q"
 						:label="t('mailarchiv', 'Search')"
 						:placeholder="t('mailarchiv', 'Words, “exact phrase”, word*')"
@@ -156,7 +159,7 @@
 					</div>
 				</form>
 
-				<div class="archiv__stand" aria-live="polite">
+				<div v-if="durchsuchbar" class="archiv__stand" aria-live="polite">
 					<span v-if="seite">{{ n('mailarchiv', '%n mail', '%n mails', seite.gesamt) }}</span>
 					<NcButton v-if="seite && seite.gesamt > 0" variant="tertiary" @click="exportieren(false)">
 						<template #icon>
@@ -187,9 +190,21 @@
 						</template>
 					</NcListItem>
 				</ul>
+				<NcEmptyContent v-else-if="seite && !laedt && !durchsuchbar && start?.verwalter"
+					:name="t('mailarchiv', 'No mailbox connected yet')"
+					:description="t('mailarchiv', 'Connect the first mailbox and its mails are archived completely and searchably.')">
+					<template #icon>
+						<IconInbox />
+					</template>
+					<template #action>
+						<NcButton variant="primary" :href="ersterPostfachUrl">
+							{{ t('mailarchiv', 'Connect first mailbox') }}
+						</NcButton>
+					</template>
+				</NcEmptyContent>
 				<NcEmptyContent v-else-if="seite && !laedt"
-					:name="start && start.postfaecher.length === 0 && !einsichtAktiv ? t('mailarchiv', 'No mailbox assigned') : t('mailarchiv', 'No mails found')"
-					:description="start && start.postfaecher.length === 0 && !einsichtAktiv ? t('mailarchiv', 'An administrator can assign archived mailboxes to you.') : ''">
+					:name="!durchsuchbar ? t('mailarchiv', 'No mailbox assigned') : t('mailarchiv', 'No mails found')"
+					:description="!durchsuchbar ? t('mailarchiv', 'You do not have access to an archived mailbox yet. Ask an administrator or the person in charge of the mail archive to give you access.') : ''">
 					<template #icon>
 						<IconInbox />
 					</template>
@@ -327,6 +342,12 @@ const dateiStart = ref<DateiStart | null>(null)
 
 const einsichtAktiv = computed(() => einsicht.value !== null)
 const verwaltungUrl = generateUrl('/settings/admin/mailarchiv')
+const ersterPostfachUrl = generateUrl('/settings/admin/mailarchiv') + '?reiter=postfaecher'
+/** Such- und Filterleiste erst, wenn es etwas zu durchsuchen gibt (Postfach, Revisionszugang, Journal oder eine Suche läuft) */
+const durchsuchbar = computed(() => {
+	const s = start.value
+	return s === null || s.postfaecher.length > 0 || einsichtAktiv.value || s.revisor || s.journal
+})
 const ordnerListe = computed(() => {
 	const p = start.value?.postfaecher.find(x => x.id === filter.postfach)
 	return p ? p.ordner : []
@@ -553,8 +574,10 @@ async function einsichtBeenden(id: number): Promise<void> {
 
 onMounted(async () => {
 	await Promise.all([startLaden(), dateiStartLaden()])
-	// Nur Zugriff aufs Dateiarchiv (kein Postfach, keine Revision): gleich die Dateien zeigen
-	if (dateiStart.value?.zugriff && start.value && start.value.postfaecher.length === 0 && !start.value.revisor && !start.value.journal) {
+	// Nur Zugriff aufs Dateiarchiv (kein Postfach, keine Revision): gleich die Dateien zeigen. Verwalter ohne Postfach und
+	// ohne Dateien landen dagegen bei der Aufforderung, das erste Postfach anzubinden (Prüfbericht 20.12., W09).
+	if (dateiStart.value?.zugriff && start.value && start.value.postfaecher.length === 0 && !start.value.revisor && !start.value.journal
+		&& (!start.value.verwalter || (dateiStart.value.dateien ?? 0) > 0)) {
 		ansicht.value = 'dateien'
 	}
 	if (ansicht.value === 'dateien' && dateiStart.value?.zugriff) {

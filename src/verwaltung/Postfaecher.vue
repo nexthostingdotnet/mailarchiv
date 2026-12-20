@@ -202,7 +202,7 @@
 		<ul v-if="auftraege.length" class="postfaecher__liste">
 			<li v-for="a in auftraege" :key="a.id">
 				{{ a.name || ('#' + a.id) }} – {{ auftragZustand(a.zustand) }}
-				<span v-if="a.gesamt > 0">({{ Math.round(100 * a.fortschritt / a.gesamt) }} %)</span>
+				<span v-if="auftragInfo(a)" class="postfaecher__auftrag-info" :role="a.zustand === 'laeuft' ? 'status' : undefined">· {{ auftragInfo(a) }}</span>
 				<span v-if="a.fehler" class="postfaecher__fehler">{{ a.fehler }}</span>
 				<NcButton v-if="a.zustand === 'wartet' || a.zustand === 'laeuft'" variant="tertiary" @click="auftragAbbrechen(a.id)">
 					{{ t('mailarchiv', 'Cancel') }}
@@ -238,6 +238,8 @@ import PostfachDialog from './PostfachDialog.vue'
 import ZustandMarke from './ZustandMarke.vue'
 import { api, oauthStart } from '../api.ts'
 import { fehlerText, zahl } from '../texte.ts'
+import { auftragInfo } from './auftrag.ts'
+import type { Auftrag } from './auftrag.ts'
 
 const props = defineProps<{
 	stand: Stand
@@ -245,17 +247,6 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ neu: [] }>()
-
-interface Auftrag {
-	id: number
-	art: string
-	zustand: string
-	name: string
-	postfach: number
-	fortschritt: number
-	gesamt: number
-	fehler: string | null
-}
 
 const dialog = ref<{ postfach: Postfach | null } | null>(null)
 const oauthForm = reactive({ anbieter: 'microsoft', name: '', mandant: '', client_id: '', client_geheimnis: '', dienstkonto: '' })

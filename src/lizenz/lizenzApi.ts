@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/ui/lizenzApi.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/ui/lizenzApi.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Aufrufe der Plus-Routen (lib/Controller/LizenzController.php). Alle Routen sind nur für Admins; @nextcloud/axios
 // schickt das CSRF-Token selbst mit. Schreibende Aktionen fragen vorher nach dem Passwort (Nextcloud-Dialog, 30 Minuten
@@ -16,6 +16,8 @@ export interface PlusFunktion {
 	name: string
 	titel: string
 	an: boolean
+	/** freigeschaltet, aber gerade nur eingeschränkt nutzbar (z. B. im Test): kurze Erklärung; sonst null */
+	eingeschraenkt?: string | null
 }
 
 export interface Gesendet {

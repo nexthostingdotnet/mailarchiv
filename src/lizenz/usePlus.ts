@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/ui/usePlus.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/ui/usePlus.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Plus-Stand für den Rest der App (Plus-Markierungen, ausgegraute Knöpfe). Liest den Kurzstand „lizenz“, den jeder
 // Seiten-Controller der App mit Uebersicht::bereitstellen() mitgibt. NUR Anzeige: Ob eine Plus-Aktion erlaubt ist,
@@ -16,10 +16,14 @@ export interface PlusKurz {
 	plaetze: number | null
 	funktionen: string[]
 	frist_bis: string | null
+	/** Ende der Laufzeit (Test oder bezahlt), nur solange Plus läuft; für den Kurzstatus */
+	gueltig_bis?: string | null
 	/** kein Schlüssel und hier nie ein Test gelaufen: Plus-Hinweise bieten den kostenlosen Test an */
 	test_moeglich?: boolean
 	/** Nextcloud-Admin (nur Anzeige) */
 	admin?: boolean
+	/** Entwicklung: Testserver statt Lizenzserver (nur für Admins gesetzt) */
+	testserver?: boolean
 }
 
 const LEER: PlusKurz = { zustand: 'keine', art: null, stufe: null, plaetze: null, funktionen: [], frist_bis: null }
@@ -42,8 +46,10 @@ export function plusAktualisieren(neu: PlusStand): void {
 		plaetze: neu.plaetze,
 		funktionen: neu.funktionen.filter((f) => f.an).map((f) => f.name),
 		frist_bis: neu.plus_an ? neu.frist_bis : null,
+		gueltig_bis: neu.plus_an ? neu.gueltig_bis : null,
 		test_moeglich: neu.schluessel_verdeckt === null && neu.test_genutzt !== true && !neu.test_fortsetzen_bis,
 		admin: neu.echter_admin ?? stand.value?.admin,
+		testserver: neu.testmodus === true && (neu.echter_admin ?? stand.value?.admin) === true,
 	}
 }
 

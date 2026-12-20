@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/ui/tests/PlusSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/ui/tests/PlusSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Plus-Seite: jeder Zustand aus PLAN-0 6.3 einmal, dazu die Aktionen (Passwortabfrage, Fehler, Ablehnung).
 import type { PlusStand } from '../lizenzApi.ts'
@@ -412,5 +412,45 @@ describe('Test und Hinweise (Beschluss Reichweite 1.7)', () => {
 		expect(link.text()).toContain('What has changed?')
 		expect(link.attributes('href')).toBe('https://github.com/nexthostingdotnet/mailarchiv/blob/HEAD/CHANGELOG-INHALTE.md')
 		expect(link.attributes('rel')).toBe('noreferrer noopener')
+	})
+})
+
+describe('Funktionsliste mit drei Zuständen (W07) und Sprungziel #plus (K01)', () => {
+	afterEach(() => {
+		window.location.hash = ''
+	})
+
+	it('eingeschränkte Funktion: kein Haken, kein „(active)“, sichtbare Erklärung', () => {
+		const w = seite(standFuer('test', {
+			funktionen: [
+				{ name: 'f1', titel: 'First function', an: true, eingeschraenkt: null },
+				{ name: 'f2', titel: 'Second function', an: true, eingeschraenkt: 'In the free trial: quick check only' },
+				{ name: 'f3', titel: 'Third function', an: false },
+			],
+		}))
+		const zeile = (name: string) => w.find(`[data-test="funktionen"] li[data-funktion="${name}"]`)
+		expect(zeile('f1').text()).toContain('✓')
+		expect(zeile('f1').text()).toContain('(active)')
+		expect(zeile('f2').text()).not.toContain('✓')
+		expect(zeile('f2').text()).not.toContain('(active)')
+		expect(zeile('f2').text()).toContain('(limited)')
+		expect(zeile('f2').find('[data-test="eingeschraenkt"]').text()).toBe('In the free trial: quick check only')
+		expect(zeile('f2').classes()).toContain('plus-seite__funktion--eingeschraenkt')
+		expect(zeile('f3').text()).toContain('(not active)')
+		expect(zeile('f3').find('[data-test="eingeschraenkt"]').exists()).toBe(false)
+	})
+
+	it('Abschnitt trägt id="plus" und ist per Skript fokussierbar', () => {
+		const w = seite(standFuer('keine'))
+		const abschnitt = w.find('#plus')
+		expect(abschnitt.exists()).toBe(true)
+		expect(abschnitt.attributes('tabindex')).toBe('-1')
+	})
+
+	it('Aufruf mit #plus setzt den Fokus auf den Abschnitt', async () => {
+		window.location.hash = '#plus'
+		const w = seite(standFuer('aktiv'))
+		await flushPromises()
+		expect(document.activeElement).toBe(w.find('#plus').element)
 	})
 })

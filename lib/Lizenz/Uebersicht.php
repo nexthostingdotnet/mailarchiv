@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/php/Uebersicht.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/php/Uebersicht.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Lizenz;
 
@@ -16,7 +16,8 @@ use OCP\IUserSession;
 /**
  * Was die Oberfläche über die Lizenz erfährt.
  *  - fuerAdmin(): alles für die Plus-Seite, aber NIE der Schlüssel im Klartext (nur verdeckt und Fingerabdruck).
- *  - fuerAlle(): nur zustand, art, stufe, plaetze, funktionen, frist_bis (Initial State „lizenz“ für jeden Nutzer der App).
+ *  - fuerAlle(): nur zustand, art, stufe, plaetze, funktionen, Fristen, Testangebot, Admin- und Testserver-Kennzeichen
+ *    (Initial State „lizenz“ für jeden Nutzer der App).
  *
  * @psalm-api
  */
@@ -49,10 +50,11 @@ class Uebersicht {
 		$initialState->provideLazyInitialState('lizenz', fn (): array => $this->fuerAlle());
 	}
 
-	/** @return array{zustand: string, art: ?string, stufe: ?string, plaetze: ?int, funktionen: list<string>, frist_bis: ?string, test_moeglich: bool, admin: bool} */
+	/** @return array{zustand: string, art: ?string, stufe: ?string, plaetze: ?int, funktionen: list<string>, frist_bis: ?string, gueltig_bis: ?string, test_moeglich: bool, admin: bool, testserver: bool} */
 	public function fuerAlle(): array {
 		$this->nachUpdate();
 		$an = $this->lizenz->zustand()->plusAn();
+		$admin = $this->echterAdmin();
 		return [
 			'zustand' => $this->lizenz->zustand()->value,
 			'art' => $an ? $this->lizenz->art() : null,
@@ -60,10 +62,14 @@ class Uebersicht {
 			'plaetze' => $this->lizenz->plaetze(),
 			'funktionen' => $this->lizenz->funktionen(),
 			'frist_bis' => $an ? self::iso($this->lizenz->fristBis()) : null,
+			// Kurzstatus oben auf der Admin-Seite (PlusKurzstatus.vue: „Test bis 19. Januar 2027“)
+			'gueltig_bis' => $an ? self::iso($this->lizenz->gueltigBis()) : null,
 			// Plus-Hinweise an gesperrten Stellen: einen Test nur anbieten ohne Schlüssel und wenn hier nie einer lief
 			'test_moeglich' => $this->speicher->schluessel() === null && !$this->speicher->testJeGenutzt(),
 			// nur Anzeige (Link zur Plus-Seite oder Bitte an die Administration); Rechte prüft jede Route selbst
-			'admin' => $this->echterAdmin(),
+			'admin' => $admin,
+			// Entwicklung: Testserver statt Lizenzserver; nur Admins sehen den Hinweis im Kurzstatus
+			'testserver' => $admin && $this->schluessel->testModus(),
 		];
 	}
 
@@ -72,9 +78,12 @@ class Uebersicht {
 		$this->nachUpdate();
 		$schluessel = $this->speicher->schluessel();
 		$aktive = $this->lizenz->funktionen();
+		// dritter Zustand (W07): freigeschaltet, aber gerade nur eingeschränkt nutzbar (z. B. im Test), mit Erklärung
+		$einschraenkung = $this->quelle instanceof FunktionenEinschraenkung ? $this->quelle->eingeschraenkt($this->lizenz) : [];
 		$funktionen = [];
 		foreach ($this->quelle->plusFunktionen() as $name => $titel) {
-			$funktionen[] = ['name' => $name, 'titel' => $titel, 'an' => in_array($name, $aktive, true)];
+			$an = in_array($name, $aktive, true);
+			$funktionen[] = ['name' => $name, 'titel' => $titel, 'an' => $an, 'eingeschraenkt' => $an ? ($einschraenkung[$name] ?? null) : null];
 		}
 		$a = $this->lizenz->antwort();
 		return [

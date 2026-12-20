@@ -109,6 +109,8 @@ export interface Stand {
 	takte: number[]
 	ports: number[]
 	oauth_rueckleitung: string
+	/** Plus-Merkmale, bei jeder Übersicht frisch (nach Teststart ohne Neuladen) */
+	plus?: PlusSchalter
 	oauth: OAuthVerbindung[]
 	klassen: Klasse[]
 }

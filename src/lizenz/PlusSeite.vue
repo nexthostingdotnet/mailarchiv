@@ -1,14 +1,18 @@
 <!--
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
-  - Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/ui/PlusSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+  - Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/ui/PlusSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
   -
   - Einstellungsabschnitt „Plus“ (PLAN-0 6.3) mit allen Zuständen. Bekommt den Admin-Stand als Initial State „plus“
   - (AdminSettings::getForm → Uebersicht::fuerAdmin). Der Klartext-Schlüssel steht nur im Eingabefeld und wird nach
   - dem Speichern sofort geleert.
 -->
 <template>
-	<NcSettingsSection :name="t('mailarchiv', 'Plus')"
+	<!-- id="plus": Ziel des Kurzstatus oben auf der Admin-Seite (PlusKurzstatus.vue, Link „Plus and prices“) -->
+	<NcSettingsSection id="plus"
+		tabindex="-1"
+		class="plus-abschnitt"
+		:name="t('mailarchiv', 'Plus')"
 		:description="t('mailarchiv', 'The free version keeps working without a license. Plus adds the functions listed below.')">
 		<!-- Ohne Initial State „plus“ (z. B. Einstellungsseite für delegierte Admins) wird der Stand per GET /lizenz geladen -->
 		<NcLoadingIcon v-if="!bereit && !ladeFehler" :size="32" data-test="laden" />
@@ -107,10 +111,17 @@
 				{{ t('mailarchiv', 'Plus functions') }}
 			</h3>
 			<ul class="plus-seite__funktionen" data-test="funktionen">
-				<li v-for="f in stand.funktionen" :key="f.name" :class="{ 'plus-seite__funktion--an': f.an }">
-					<span class="plus-seite__marke" aria-hidden="true">{{ f.an ? '✓' : '·' }}</span>
-					{{ f.titel }}
-					<span class="hidden-visually">{{ f.an ? t('mailarchiv', '(active)') : t('mailarchiv', '(not active)') }}</span>
+				<!-- drei Zustände (W07): aktiv, eingeschränkt (z. B. im Test nur Schnellcheck), nicht aktiv -->
+				<li v-for="f in stand.funktionen"
+					:key="f.name"
+					:class="{ 'plus-seite__funktion--an': f.an && !f.eingeschraenkt, 'plus-seite__funktion--eingeschraenkt': f.an && !!f.eingeschraenkt }"
+					:data-funktion="f.name">
+					<span class="plus-seite__marke" aria-hidden="true">{{ f.an ? (f.eingeschraenkt ? '◐' : '✓') : '·' }}</span>
+					<span class="plus-seite__funktion-text">
+						{{ f.titel }}
+						<span class="hidden-visually">{{ !f.an ? t('mailarchiv', '(not active)') : (f.eingeschraenkt ? t('mailarchiv', '(limited)') : t('mailarchiv', '(active)')) }}</span>
+						<span v-if="f.an && f.eingeschraenkt" class="plus-seite__einschraenkung" data-test="eingeschraenkt">{{ f.eingeschraenkt }}</span>
+					</span>
 				</li>
 			</ul>
 			<p v-if="stand.zustand === 'keine' && !testGenutzt">
@@ -301,7 +312,18 @@ const hinweiseSchaltet = ref(false)
  * Sprung des Browsers, darum selbst zum Testknopf scrollen und ihn fokussieren.
  */
 async function zumTestknopf(): Promise<void> {
-	if (typeof window === 'undefined' || window.location.hash !== '#plus-test' || !bereit.value) {
+	if (typeof window === 'undefined' || !bereit.value) {
+		return
+	}
+	if (window.location.hash === '#plus') {
+		// Link „Plus and prices“ des Kurzstatus von einer anderen Seite: zum Abschnitt
+		await nextTick()
+		const abschnitt = document.getElementById('plus')
+		abschnitt?.scrollIntoView?.({ block: 'start' })
+		abschnitt?.focus({ preventScroll: true })
+		return
+	}
+	if (window.location.hash !== '#plus-test') {
 		return
 	}
 	await nextTick()
@@ -488,6 +510,35 @@ async function ausfuehrenUnd(aktion: Aktion): Promise<void> {
 .plus-seite__funktion--an .plus-seite__marke {
 	color: var(--color-success-text);
 	font-weight: bold;
+}
+
+/* eingeschränkt: Titel normal lesbar, Marke in Warnfarbe, Erklärung darunter */
+.plus-seite__funktionen li.plus-seite__funktion--eingeschraenkt {
+	color: var(--color-main-text);
+}
+
+.plus-seite__funktion--eingeschraenkt .plus-seite__marke {
+	color: var(--color-warning-text);
+	font-weight: bold;
+}
+
+.plus-seite__einschraenkung {
+	display: block;
+	color: var(--color-text-maxcontrast);
+}
+
+/* Sprungziel des Kurzstatus: Abstand zum Knopf der Navigation oben links, Fokus nur per Tastatur sichtbar */
+.plus-abschnitt {
+	scroll-margin-top: calc(var(--default-clickable-area, 44px) + 8px);
+}
+
+.plus-abschnitt:focus {
+	outline: none;
+}
+
+.plus-abschnitt:focus-visible {
+	outline: 2px solid var(--color-main-text);
+	outline-offset: -2px;
 }
 
 .plus-seite__knoepfe,

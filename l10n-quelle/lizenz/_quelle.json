@@ -16,7 +16,7 @@
 		"_The trial runs for %n more day (until {datum})._::_The trial runs for %n more days (until {datum})._": {
 			"plural": true,
 			"fundstellen": [
-				"ui/PlusSeite.vue:361"
+				"ui/PlusSeite.vue:386"
 			]
 		},
 		"_You have been using {app} for %n day._::_You have been using {app} for %n days._": {
@@ -28,7 +28,13 @@
 		"(active)": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:113"
+				"ui/PlusSeite.vue:122"
+			]
+		},
+		"(limited)": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusSeite.vue:122"
 			]
 		},
 		"(none stored)": {
@@ -40,7 +46,7 @@
 		"(not active)": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:113"
+				"ui/PlusSeite.vue:122"
 			]
 		},
 		"(opens in a new tab)": {
@@ -48,15 +54,15 @@
 			"fundstellen": [
 				"ui/HinweisKarte.vue:55",
 				"ui/HinweisKarte.vue:66",
-				"ui/PlusSeite.vue:25",
-				"ui/PlusSeite.vue:42",
-				"ui/PlusSeite.vue:65",
-				"ui/PlusSeite.vue:66",
-				"ui/PlusSeite.vue:86",
-				"ui/PlusSeite.vue:117",
-				"ui/PlusSeite.vue:147",
-				"ui/PlusSeite.vue:192",
-				"ui/PlusSeite.vue:204"
+				"ui/PlusSeite.vue:29",
+				"ui/PlusSeite.vue:46",
+				"ui/PlusSeite.vue:69",
+				"ui/PlusSeite.vue:70",
+				"ui/PlusSeite.vue:90",
+				"ui/PlusSeite.vue:128",
+				"ui/PlusSeite.vue:158",
+				"ui/PlusSeite.vue:203",
+				"ui/PlusSeite.vue:218"
 			]
 		},
 		"{genutzt} of {plaetze}": {
@@ -122,7 +128,7 @@
 		"All data stays readable and exportable. Only new Plus actions are paused.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:63"
+				"ui/PlusSeite.vue:67"
 			]
 		},
 		"An honest rating in the Nextcloud App Store helps other admins decide, whether positive or critical. You need a free App Store account for this.": {
@@ -170,8 +176,8 @@
 		"Buy Plus": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:42",
-				"ui/PlusSeite.vue:147"
+				"ui/PlusSeite.vue:46",
+				"ui/PlusSeite.vue:158"
 			]
 		},
 		"Buy Plus and enter the key on the Plus settings page. Your data and settings stay as they are.": {
@@ -184,13 +190,13 @@
 			"plural": false,
 			"fundstellen": [
 				"ui/HinweisKarte.vue:125",
-				"ui/PlusSeite.vue:396"
+				"ui/PlusSeite.vue:421"
 			]
 		},
 		"Check now": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:181"
+				"ui/PlusSeite.vue:192"
 			]
 		},
 		"Code lists": {
@@ -202,7 +208,7 @@
 		"Continue free trial": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:140"
+				"ui/PlusSeite.vue:151"
 			]
 		},
 		"Copied to the clipboard.": {
@@ -244,8 +250,8 @@
 		"Customer area": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:86",
-				"ui/PlusSeite.vue:192"
+				"ui/PlusSeite.vue:90",
+				"ui/PlusSeite.vue:203"
 			]
 		},
 		"Diagnostic report": {
@@ -275,7 +281,7 @@
 		"E-Invoice Inbox": {
 			"plural": false,
 			"fundstellen": [
-				"ui/plusTexte.ts:177"
+				"ui/plusTexte.ts:179"
 			]
 		},
 		"Ends on": {
@@ -299,7 +305,20 @@
 		"Free trial": {
 			"plural": false,
 			"fundstellen": [
+				"ui/PlusKurzstatus.vue:45",
 				"ui/PlusStand.vue:22"
+			]
+		},
+		"Free trial until {datum}": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusKurzstatus.vue:44"
+			]
+		},
+		"Free version": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusKurzstatus.vue:54"
 			]
 		},
 		"Helps us to see which versions and functions are in use. Off unless you switch it on.": {
@@ -311,7 +330,7 @@
 		"Hints in this app (trial, rating)": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:232"
+				"ui/PlusSeite.vue:246"
 			]
 		},
 		"If our server cannot be reached, Plus keeps running for 14 days. If Plus ends, all data stays readable and exportable.": {
@@ -377,7 +396,7 @@
 		"Invoices in the customer area": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:66"
+				"ui/PlusSeite.vue:70"
 			]
 		},
 		"Is {app} part of your setup?": {
@@ -427,7 +446,7 @@
 		"License key": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:157",
+				"ui/PlusSeite.vue:168",
 				"ui/PlusStand.vue:37"
 			]
 		},
@@ -452,19 +471,19 @@
 		"Mail Archive": {
 			"plural": false,
 			"fundstellen": [
-				"ui/plusTexte.ts:178"
+				"ui/plusTexte.ts:180"
 			]
 		},
 		"Maintained content": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:197"
+				"ui/PlusSeite.vue:208"
 			]
 		},
 		"Move to this Nextcloud": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:84"
+				"ui/PlusSeite.vue:88"
 			]
 		},
 		"Moving, Plus here until": {
@@ -506,7 +525,7 @@
 		"Nextcloud documentation on PHP modules": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:25"
+				"ui/PlusSeite.vue:29"
 			]
 		},
 		"Nextcloud version": {
@@ -518,7 +537,7 @@
 		"NIS2 Cockpit": {
 			"plural": false,
 			"fundstellen": [
-				"ui/plusTexte.ts:179"
+				"ui/plusTexte.ts:181"
 			]
 		},
 		"No account, no payment details. The trial ends by itself, no costs.": {
@@ -526,7 +545,7 @@
 			"fundstellen": [
 				"ui/HinweisKarte.vue:20",
 				"ui/HinweisKarte.vue:73",
-				"ui/PlusSeite.vue:122"
+				"ui/PlusSeite.vue:133"
 			]
 		},
 		"No license key is stored.": {
@@ -587,7 +606,7 @@
 		"Our license server could not be reached for 14 days, so Plus was paused. It starts again with the next successful check.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:383"
+				"ui/PlusSeite.vue:408"
 			]
 		},
 		"Our license server could not be reached.": {
@@ -611,7 +630,7 @@
 		"Our license server has not been reachable since {zeit}. Plus keeps running unchanged until {frist}.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:364"
+				"ui/PlusSeite.vue:389"
 			]
 		},
 		"Our license server reported an internal error.": {
@@ -641,37 +660,49 @@
 		"Plus": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:11"
+				"ui/PlusSeite.vue:15"
+			]
+		},
+		"Plus active": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusKurzstatus.vue:48"
+			]
+		},
+		"Plus and prices": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusKurzstatus.vue:23"
 			]
 		},
 		"Plus functions": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:107"
+				"ui/PlusSeite.vue:111"
 			]
 		},
 		"Plus is active.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:47"
+				"ui/PlusSeite.vue:51"
 			]
 		},
 		"Plus is not active. The free trial has already been used on this Nextcloud. You can buy Plus in our shop.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:343"
+				"ui/PlusSeite.vue:368"
 			]
 		},
 		"Plus is not active. You can test it for 30 days for free, without payment details.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:345"
+				"ui/PlusSeite.vue:370"
 			]
 		},
 		"Plus is not active. Your free trial is paused. You can continue it here until {datum}.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:340"
+				"ui/PlusSeite.vue:365"
 			]
 		},
 		"Plus keeps working until %s. Please check that this Nextcloud can reach lizenz.nexthosting.net.": {
@@ -680,35 +711,41 @@
 				"php/Notifier.php:65"
 			]
 		},
+		"Plus paused": {
+			"plural": false,
+			"fundstellen": [
+				"ui/PlusKurzstatus.vue:52"
+			]
+		},
 		"Plus stops on this Nextcloud at once. Your data stays.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:354"
+				"ui/PlusSeite.vue:379"
 			]
 		},
 		"Plus stops on this Nextcloud at once. Your data stays. The key is released and can be used on another Nextcloud.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:356"
+				"ui/PlusSeite.vue:381"
 			]
 		},
 		"Plus stops on this Nextcloud at once. Your data stays. You can continue your free trial here until {datum}. A trial can be paused at most 5 times.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:351"
+				"ui/PlusSeite.vue:376"
 			]
 		},
 		"Prices and plans": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:65",
-				"ui/PlusSeite.vue:117"
+				"ui/PlusSeite.vue:69",
+				"ui/PlusSeite.vue:128"
 			]
 		},
 		"Purchased license key": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:157"
+				"ui/PlusSeite.vue:168"
 			]
 		},
 		"Rate in the App Store": {
@@ -720,14 +757,14 @@
 		"Remove key": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:187",
-				"ui/PlusSeite.vue:397"
+				"ui/PlusSeite.vue:198",
+				"ui/PlusSeite.vue:422"
 			]
 		},
 		"Remove license key?": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:238"
+				"ui/PlusSeite.vue:252"
 			]
 		},
 		"Report": {
@@ -757,7 +794,7 @@
 		"Save": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:170"
+				"ui/PlusSeite.vue:181"
 			]
 		},
 		"Send anonymous usage statistics": {
@@ -787,7 +824,7 @@
 		"Staff Briefings & Policies": {
 			"plural": false,
 			"fundstellen": [
-				"ui/plusTexte.ts:180"
+				"ui/plusTexte.ts:182"
 			]
 		},
 		"Start the free trial now?": {
@@ -805,13 +842,14 @@
 		"Test for 30 days for free": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:140"
+				"ui/PlusSeite.vue:151"
 			]
 		},
 		"Test server active": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:20"
+				"ui/PlusKurzstatus.vue:18",
+				"ui/PlusSeite.vue:24"
 			]
 		},
 		"The action failed. Nothing was changed.": {
@@ -853,7 +891,7 @@
 		"The free trial has ended.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:378"
+				"ui/PlusSeite.vue:403"
 			]
 		},
 		"The free trial was paused and continued 5 times already, so it cannot be continued again. You can buy Plus in our shop.": {
@@ -865,19 +903,19 @@
 		"The free version keeps working without a license. Plus adds the functions listed below.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:12"
+				"ui/PlusSeite.vue:16"
 			]
 		},
 		"The key was removed.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:391"
+				"ui/PlusSeite.vue:416"
 			]
 		},
 		"The key was saved.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:387"
+				"ui/PlusSeite.vue:412"
 			]
 		},
 		"The last attempt failed and will be repeated later.": {
@@ -901,7 +939,7 @@
 		"The license now belongs to this Nextcloud.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:390"
+				"ui/PlusSeite.vue:415"
 			]
 		},
 		"The license server did not send a trial key. Nothing was changed.": {
@@ -913,19 +951,19 @@
 		"The license status could not be loaded. Please reload the page.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:16"
+				"ui/PlusSeite.vue:20"
 			]
 		},
 		"The license was checked.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:389"
+				"ui/PlusSeite.vue:414"
 			]
 		},
 		"The maintained content was updated.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:392"
+				"ui/PlusSeite.vue:417"
 			]
 		},
 		"the number of users and of objects of this app only as a rough range, for example 11-50": {
@@ -937,7 +975,7 @@
 		"The PHP extension sodium is missing on this server, so license answers cannot be verified.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:24",
+				"ui/PlusSeite.vue:28",
 				"ui/plusTexte.ts:26"
 			]
 		},
@@ -962,7 +1000,7 @@
 		"The subscription ended on {datum}.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:381"
+				"ui/PlusSeite.vue:406"
 			]
 		},
 		"this app and its version, the main versions of Nextcloud and PHP, the database type and the default language": {
@@ -1029,7 +1067,7 @@
 		"This Nextcloud asks {ziel} instead of our license server. Only for development.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:21"
+				"ui/PlusSeite.vue:25"
 			]
 		},
 		"Together with the values above, once a day, so that only newer signed packages are sent back.": {
@@ -1090,7 +1128,7 @@
 		"Update now": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:213"
+				"ui/PlusSeite.vue:227"
 			]
 		},
 		"Value of this Nextcloud": {
@@ -1114,7 +1152,7 @@
 		"What has changed?": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:204"
+				"ui/PlusSeite.vue:218"
 			]
 		},
 		"What this app sends to us": {
@@ -1144,7 +1182,7 @@
 		"Whistleblowing Channel": {
 			"plural": false,
 			"fundstellen": [
-				"ui/plusTexte.ts:176"
+				"ui/plusTexte.ts:178"
 			]
 		},
 		"With a key or a trial it asks {server} (servers in Germany) once a day and sends only:": {
@@ -1174,7 +1212,7 @@
 		"You can move the license to this Nextcloud. The other Nextcloud keeps Plus for at most 7 more days. A key can be moved 3 times within 12 months; you can also start the move in the customer area.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:73"
+				"ui/PlusSeite.vue:77"
 			]
 		},
 		"You can try Plus free for 30 days.": {
@@ -1186,7 +1224,7 @@
 		"You find the key in the customer area and in the order email.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:158"
+				"ui/PlusSeite.vue:169"
 			]
 		},
 		"Your administrator can activate Plus.": {
@@ -1199,13 +1237,13 @@
 			"plural": false,
 			"fundstellen": [
 				"ui/HinweisKarte.vue:154",
-				"ui/PlusSeite.vue:388"
+				"ui/PlusSeite.vue:413"
 			]
 		},
 		"Your free trial is running again.": {
 			"plural": false,
 			"fundstellen": [
-				"ui/PlusSeite.vue:422"
+				"ui/PlusSeite.vue:447"
 			]
 		}
 	}

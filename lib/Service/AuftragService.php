@@ -39,23 +39,47 @@ class AuftragService {
 		if ($von !== null) {
 			$qb->andWhere($qb->expr()->eq('von', $qb->createNamedParameter($von)));
 		}
-		return array_map(function (array $z): array {
-			$p = Zeile::json($z, 'parameter');
-			return [
-				'id' => Zeile::int($z, 'id'),
-				'art' => Zeile::str($z, 'art'),
-				'zustand' => Zeile::str($z, 'zustand'),
-				'name' => is_string($p['name'] ?? null) ? $p['name'] : '',
-				'postfach' => is_int($p['postfach'] ?? null) ? $p['postfach'] : 0,
-				'fortschritt' => Zeile::int($z, 'fortschritt'),
-				'gesamt' => Zeile::int($z, 'gesamt'),
-				'ergebnis' => Zeile::json($z, 'ergebnis'),
-				'fehler' => Zeile::strOderNull($z, 'fehler'),
-				'von' => Zeile::str($z, 'von'),
-				'erstellt' => Zeile::int($z, 'erstellt'),
-				'fertig' => Zeile::intOderNull($z, 'fertig'),
-			];
-		}, Zeile::alle($qb->executeQuery()));
+		return array_map(self::ausZeile(...), Zeile::alle($qb->executeQuery()));
+	}
+
+	/**
+	 * Ein Auftrag für die Oberfläche. `fortschritt` zählt verarbeitete Nachrichten. Die Spalte `gesamt` hält beim Import
+	 * dagegen die Dateigröße in Byte (die Zahl der Nachrichten ist vorher nicht bekannt). Beide Zahlen dürfen nie
+	 * zusammen als Bruch erscheinen (Prüfbericht 20.12., W10: „erledigt (0 %)“). Darum steht `gesamt` hier für die Zahl
+	 * der Nachrichten und ist null, solange sie unbekannt ist; die Größe steht getrennt unter `bytes`.
+	 *
+	 * @param array<string, mixed> $z Zeile aus ma_auftrag
+	 * @return array<string, mixed>
+	 */
+	public static function ausZeile(array $z): array {
+		$p = Zeile::json($z, 'parameter');
+		return [
+			'id' => Zeile::int($z, 'id'),
+			'art' => Zeile::str($z, 'art'),
+			'zustand' => Zeile::str($z, 'zustand'),
+			'name' => is_string($p['name'] ?? null) ? $p['name'] : '',
+			'postfach' => is_int($p['postfach'] ?? null) ? $p['postfach'] : 0,
+			'fortschritt' => Zeile::int($z, 'fortschritt'),
+			'gesamt' => null,
+			'bytes' => Zeile::int($z, 'gesamt'),
+			'ergebnis' => Zeile::json($z, 'ergebnis'),
+			'fehler' => Zeile::strOderNull($z, 'fehler'),
+			'von' => Zeile::str($z, 'von'),
+			'erstellt' => Zeile::int($z, 'erstellt'),
+			'fertig' => Zeile::intOderNull($z, 'fertig'),
+		];
+	}
+
+	/**
+	 * Zählt die Ergebnisse mehrerer Abschnitte eines Imports zusammen (ein Auftrag läuft oft über mehrere Cron-Läufe).
+	 *
+	 * @param array<array-key, mixed> $alt bisheriges Ergebnis des Auftrags
+	 * @param array{neu: int, bekannt: int, uebersprungen: int} $neu Zähler des letzten Abschnitts
+	 * @return array{neu: int, bekannt: int, uebersprungen: int}
+	 */
+	public static function summiere(array $alt, array $neu): array {
+		$a = static fn (string $k): int => is_int($alt[$k] ?? null) ? $alt[$k] : 0;
+		return ['neu' => $a('neu') + $neu['neu'], 'bekannt' => $a('bekannt') + $neu['bekannt'], 'uebersprungen' => $a('uebersprungen') + $neu['uebersprungen']];
 	}
 
 	public function abbrechen(int $id, string $akteur): bool {
@@ -103,13 +127,14 @@ class AuftragService {
 				continue;
 			}
 			$this->versuch($id, 0);
-			if (!$fertig) {
-				return;
-			}
-			$z = $this->import->zaehler();
+			// Ergebnis über alle Abschnitte zusammenzählen, sonst zeigt es nur den letzten
+			$z = self::summiere(Zeile::json($a, 'ergebnis'), $this->import->zaehler());
 			$up = $this->db->getQueryBuilder();
 			$up->update('ma_auftrag')->set('ergebnis', $up->createNamedParameter(json_encode($z)))
 				->where($up->expr()->eq('id', $up->createNamedParameter($id, IQueryBuilder::PARAM_INT)))->executeStatement();
+			if (!$fertig) {
+				return;
+			}
 			$this->zustand($id, 'fertig');
 			$this->protokoll->schreiben('import_fertig', Zeile::str($a, 'von'), null, ['auftrag' => $id] + $z);
 			$this->melder->auftragFertig($id, 'import', Zeile::str($a, 'von'));

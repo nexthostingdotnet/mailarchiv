@@ -10,6 +10,7 @@ namespace OCA\MailArchiv\Settings;
 use OCA\MailArchiv\AppInfo\Application;
 use OCA\MailArchiv\Lizenz\Lizenz;
 use OCA\MailArchiv\Lizenz\Uebersicht;
+use OCA\MailArchiv\Service\PlusSchalter;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Services\IInitialState;
 use OCP\IL10N;
@@ -45,10 +46,7 @@ class AdminSettings implements IDelegatedSettings {
 		// Archivverwalter –, dazu der Kurzstand „lizenz“
 		$this->initialState->provideInitialState('plus', $this->uebersicht->fuerAdmin());
 		$this->uebersicht->bereitstellen($this->initialState);
-		$plus = [];
-		foreach (['postfaecher', 'google_dienstkonto', 'journal', 'anhang_volltext', 'fristen', 'halt', 'pruefer', 'pruefexport', 'revision', 'anker', 'vorlagen'] as $f) {
-			$plus[$f] = $this->lizenz->hat($f);
-		}
+		$plus = PlusSchalter::alle($this->lizenz);
 		$this->initialState->provideInitialState('verwaltung', [
 			'admin' => $admin,
 			'plus' => $plus,

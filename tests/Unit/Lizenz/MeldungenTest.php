@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.4.0 – erzeugt aus pakete/lizenz/tests/MeldungenTest.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/tests/MeldungenTest.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Tests\Unit\Lizenz;
 
 use OCA\MailArchiv\Controller\LizenzController;
 use OCA\MailArchiv\Lizenz\Aufraeumen;
+use OCA\MailArchiv\Lizenz\FunktionenEinschraenkung;
+use OCA\MailArchiv\Lizenz\FunktionenQuelle;
+use OCA\MailArchiv\Lizenz\Lizenz;
 use OCA\MailArchiv\Lizenz\LizenzPruefJob;
 use OCA\MailArchiv\Lizenz\Meldungen;
 use OCA\MailArchiv\Lizenz\Speicher;
@@ -162,14 +165,54 @@ class MeldungenTest extends LizenzTestCase {
 		$this->assertStringNotContainsString(str_replace('-', '', $k), $admin);
 		$this->assertStringContainsString(substr($k, -4), $admin, 'verdeckte Form zeigt das Prüfzeichen');
 		$alle = $u->fuerAlle();
-		$this->assertSame(['zustand', 'art', 'stufe', 'plaetze', 'funktionen', 'frist_bis', 'test_moeglich', 'admin'], array_keys($alle));
+		$this->assertSame(['zustand', 'art', 'stufe', 'plaetze', 'funktionen', 'frist_bis', 'gueltig_bis', 'test_moeglich', 'admin', 'testserver'], array_keys($alle));
 		$this->assertFalse($alle['test_moeglich'], 'mit Schlüssel kein Testangebot');
 		$this->assertSame('aktiv', $alle['zustand']);
 		$this->assertSame(['f1', 'f2'], $alle['funktionen']);
+		$this->assertIsString($alle['gueltig_bis'], 'Plus läuft: Laufzeit für den Kurzstatus');
+		$this->assertFalse($alle['testserver'], 'ohne Admin-Sitzung kein Testserver-Hinweis');
 		$this->assertTrue($u->fuerAdmin()['testmodus']);
+		$this->assertSame(
+			[['f1', true, null], ['f2', true, null], ['f3', false, null]],
+			array_map(static fn (array $f): array => [$f['name'], $f['an'], $f['eingeschraenkt']], $u->fuerAdmin()['funktionen']),
+			'ohne FunktionenEinschraenkung: nie eingeschränkt',
+		);
 		$state = $this->createMock(IInitialState::class);
 		$state->expects($this->once())->method('provideLazyInitialState')->with('lizenz', $this->isInstanceOf(\Closure::class));
 		$u->bereitstellen($state);
+	}
+
+	/** W07: freigeschaltet, aber gerade eingeschränkt (z. B. im Test nur Schnellcheck) – dritter Zustand mit Erklärung. */
+	public function testUebersichtEingeschraenkteFunktion(): void {
+		[$dienst] = $this->dienst();
+		$dienst->schluesselSetzen($this->kaufSchluessel());
+		$quelle = new class implements FunktionenQuelle, FunktionenEinschraenkung {
+			public ?Lizenz $erhalten = null;
+			public function plusFunktionen(): array {
+				return ['f1' => 'Funktion 1', 'f2' => 'Funktion 2', 'f3' => 'Funktion 3'];
+			}
+			public function plaetzeAusStufe(string $stufe): ?int {
+				return null;
+			}
+			public function plaetzeBezeichnung(): ?string {
+				return null;
+			}
+			public function plaetzeGenutzt(): ?int {
+				return null;
+			}
+			public function eingeschraenkt(Lizenz $lizenz): array {
+				$this->erhalten = $lizenz;
+				// f3 ist nicht freigeschaltet: bleibt „nicht aktiv“, auch wenn die Quelle ihn nennt
+				return ['f2' => 'Nur Schnellcheck', 'f3' => 'egal'];
+			}
+		};
+		$u = new Uebersicht($this->lizenz(), $this->speicher(), $dienst, $quelle, $this->schluessel(), $this->uhr());
+		$this->assertSame(
+			[['f1', true, null], ['f2', true, 'Nur Schnellcheck'], ['f3', false, null]],
+			array_map(static fn (array $f): array => [$f['name'], $f['an'], $f['eingeschraenkt']], $u->fuerAdmin()['funktionen']),
+		);
+		$this->assertInstanceOf(Lizenz::class, $quelle->erhalten);
+		$this->assertSame(['f1', 'f2'], $u->fuerAlle()['funktionen'], 'Kurzstand unverändert: Durchsetzung bleibt bei der App');
 	}
 
 	public function testAufraeumenLoeschtAllesAusserImWartungsmodus(): void {

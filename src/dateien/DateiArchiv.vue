@@ -55,7 +55,10 @@
 				{{ t('mailarchiv', 'Archiving new files needs the file archive add-on. Everything already archived stays readable and exportable.') }}
 			</NcNoteCard>
 
-			<form class="dateien__suche" role="search" @submit.prevent="suchen()">
+			<form v-if="durchsuchbar"
+				class="dateien__suche"
+				role="search"
+				@submit.prevent="suchen()">
 				<NcTextField v-model="filter.q"
 					:label="t('mailarchiv', 'Search files')"
 					:placeholder="t('mailarchiv', 'Name, invoice number, words in the text')"
@@ -88,7 +91,7 @@
 				</div>
 			</form>
 
-			<div class="dateien__stand" aria-live="polite">
+			<div v-if="durchsuchbar" class="dateien__stand" aria-live="polite">
 				<span v-if="seite">{{ n('mailarchiv', '%n file', '%n files', seite.gesamt) }}</span>
 				<NcButton v-if="seite && seite.gesamt > 0" variant="tertiary" @click="exportieren">
 					<template #icon>
@@ -126,7 +129,7 @@
 			</ul>
 			<NcEmptyContent v-else-if="seite && !laedt"
 				:name="gefiltert ? t('mailarchiv', 'No files found') : t('mailarchiv', 'No files archived yet')"
-				:description="gefiltert ? '' : t('mailarchiv', 'Upload files here, or let an administrator set up input folders or a Flow rule.')">
+				:description="gefiltert ? '' : leerText">
 				<template #icon>
 					<IconFileCabinet />
 				</template>
@@ -221,6 +224,12 @@ const ablageArt = ref<Art | 'auto'>('auto')
 const waehler = ref<HTMLInputElement | null>(null)
 
 const gefiltert = computed(() => Object.keys(dateiFilterFuerApi(filter)).length > 0)
+/** Such- und Filterleiste erst, wenn es etwas zu durchsuchen gibt */
+const durchsuchbar = computed(() => gefiltert.value || (props.start.dateien ?? 0) > 0 || (seite.value?.gesamt ?? 0) > 0)
+/** Zum Hochladen auffordern nur, wenn der Upload auch freigeschaltet ist */
+const leerText = computed(() => (props.start.plus
+	? t('mailarchiv', 'Upload files here, or let an administrator set up input folders or a Flow rule.')
+	: t('mailarchiv', 'Files appear here once an administrator has set up the file archive add-on.')))
 const belegtProzent = computed(() => {
 	const k = props.start.kontingent ?? 0
 	return k > 0 ? Math.min(100, Math.round(((props.start.bytes ?? 0) / k) * 100)) : 0

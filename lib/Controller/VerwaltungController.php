@@ -26,6 +26,7 @@ use OCA\MailArchiv\Service\EinsichtService;
 use OCA\MailArchiv\Service\HaltService;
 use OCA\MailArchiv\Service\Konfig;
 use OCA\MailArchiv\Service\LoeschService;
+use OCA\MailArchiv\Service\PlusSchalter;
 use OCA\MailArchiv\Service\PostfachService;
 use OCA\MailArchiv\Service\ProtokollService;
 use OCA\MailArchiv\Service\PrueferService;
@@ -197,6 +198,8 @@ class VerwaltungController extends OCSController {
 			'oauth_rueckleitung' => $this->url->linkToRouteAbsolute('mailarchiv.oauth.rueckkehr'),
 			'oauth' => $this->oauth->verbindungen(),
 			'klassen' => $this->regeln->klassen(),
+			// frischer Plus-Stand: nach einem Teststart sonst bleiben Auswahlen bis zum Neuladen gesperrt
+			'plus' => PlusSchalter::alle($this->lizenz),
 		]);
 	}
 
