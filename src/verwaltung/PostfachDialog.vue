@@ -129,6 +129,9 @@
 			<p v-if="!admin" class="pdialog__hinweis">
 				{{ t('mailarchiv', 'Only administrators decide who may read archived mails.') }}
 			</p>
+			<NcNoteCard v-else-if="niemandLiest" type="warning">
+				{{ t('mailarchiv', 'Nobody is listed under “Who may read it”. The mails are archived, but nobody sees them in the archive until you add people or groups here.') }}
+			</NcNoteCard>
 			<NcNoteCard v-if="fehler" type="error">
 				{{ fehler }}
 			</NcNoteCard>
@@ -139,7 +142,7 @@
 <script setup lang="ts">
 import type { PlusSchalter, Postfach, Stand, Zugriff } from './typen.ts'
 
-import { showSuccess } from '@nextcloud/dialogs'
+import { showSuccess, showWarning } from '@nextcloud/dialogs'
 import { loadState } from '@nextcloud/initial-state'
 import { n, t } from '@nextcloud/l10n'
 import { computed, reactive, ref } from 'vue'
@@ -188,6 +191,13 @@ const f = reactive({
 })
 const admin = loadState<{ admin: boolean }>('mailarchiv', 'verwaltung', { admin: false }).admin
 const zugriffe = ref((p?.zugriffe ?? []).map(z => (z.art === 'gruppe' ? 'group:' + z.wer : z.wer)).join(', '))
+/*
+ * Leeres „Wer darf lesen“ ist erlaubt, aber selten gewollt: niemand sieht die Mails in der App. Bewusst KEINE Vorbelegung
+ * mit der eigenen Kennung: Wer ein Postfach anbindet (oft die IT), ist nicht automatisch berechtigt, die Mails zu lesen.
+ * Leserechte bleiben eine ausdrückliche Entscheidung. Journal-Postfächer brauchen den Eintrag nicht, dort sieht jede
+ * Person ihre eigenen Mails über die Adresszuordnung.
+ */
+const niemandLiest = computed(() => (props.postfach?.art ?? f.art) !== 'journal' && zugriffe.value.trim() === '')
 const aus = ref<string[]>(p ? [...p.ordner_aus] : [])
 const ordnerGewaehlt = ref(p !== null && p.ordner_aus.length > 0)
 const ordner = ref<Ordner[]>([])
@@ -310,6 +320,7 @@ async function speichern(): Promise<void> {
 			id = (await api<{ id: number }>('post', 'verwaltung/postfaecher', { postfach: d, zugriffe: admin ? zugriffListe() : [] })).id
 		}
 		f.passwort = ''
+		const niemand = admin && niemandLiest.value
 		if (anmeldenNachSpeichern.value) {
 			// Gespeichert ist es schon; scheitert der Start, kann man sich später über „Neu anmelden“ anmelden
 			try {
@@ -321,7 +332,11 @@ async function speichern(): Promise<void> {
 				return
 			}
 		}
-		showSuccess(t('mailarchiv', 'Mailbox saved.'))
+		if (niemand) {
+			showWarning(t('mailarchiv', 'Mailbox saved. Nobody may read its mails yet: add people or groups under “Who may read it”.'))
+		} else {
+			showSuccess(t('mailarchiv', 'Mailbox saved.'))
+		}
 		emit('gespeichert')
 	} catch (e) {
 		fehler.value = fehlerText(e)

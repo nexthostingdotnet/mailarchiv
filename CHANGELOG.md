@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1 – 2026-12-21
+
+- Archive start page for administrators: if mailboxes are connected but none is shared with you, it now says "Mailbox connected, but not shared with you yet" with a button "Set up access" instead of "No mailbox connected yet". Only the number of mailboxes is sent for this, and only to administrators.
+- Mailbox dialog: if nobody is listed under "Who may read it", a clear warning explains that nobody sees the mails in the archive until people or groups are added. Saving still works and shows the same warning. The field is deliberately not filled with your own account: connecting a mailbox does not mean you may read it.
+
 ## 0.8.0 – 2026-12-20
 
 - Sign-in with Google or Microsoft is now part of Plus: "Sign in with Google" and "Sign in with Microsoft" in the mailbox dialog, and the Microsoft 365 app access. The free version archives one mailbox via IMAP with password; the Google service account stays a Plus function as before. The server checks this for creating and changing mailboxes, for the sign-in and for every retrieval.

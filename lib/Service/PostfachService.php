@@ -54,6 +54,14 @@ class PostfachService {
 		return Zeile::eine($qb->executeQuery());
 	}
 
+	/** Anzahl aller angebundenen Postfächer (für das Leerbild der Verwalter, ohne Namen oder Adressen) */
+	public function anzahl(): int {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('id', 'anzahl'))->from('ma_postfach');
+		$z = Zeile::eine($qb->executeQuery());
+		return $z === null ? 0 : Zeile::int($z, 'anzahl');
+	}
+
 	/** @return list<array<string, mixed>> */
 	public function alleRoh(): array {
 		$qb = $this->db->getQueryBuilder();

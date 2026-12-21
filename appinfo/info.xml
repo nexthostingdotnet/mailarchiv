@@ -70,7 +70,7 @@ Wenn du die App deaktivierst oder entfernst, bleiben das Archiv und die gespeich
 **Datenschutz:** Ohne Schlüssel und ohne Test sendet diese App nichts an uns. Mit Schlüssel oder Test prüft sie einmal am Tag die Lizenz bei lizenz.nexthosting.net (Server in Deutschland) – nie Mails, Dateien, Benutzernamen oder die Zahl der Postfächer. Zeitstempel senden nur einen Hashwert, beim Dateiarchiv außerdem die Zahl der Dateien und ihre Gesamtgröße. [Details](https://docs.nexthosting.net/nextcloud-apps/mailarchiv/)
 
 [Preise und Bestellung](https://nexthosting.net/apps/mail-archiv) · [Anleitung](https://docs.nexthosting.net/nextcloud-apps/mailarchiv/) · support@nexthosting.net]]></description>
-	<version>0.8.0</version>
+	<version>0.8.1</version>
 	<licence>agpl</licence>
 	<author mail="support@nexthosting.net" homepage="https://nexthosting.net">Nexthosting (Friedl &amp; Friedl GbR)</author>
 	<namespace>MailArchiv</namespace>

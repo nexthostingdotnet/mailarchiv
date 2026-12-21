@@ -202,6 +202,8 @@ export interface Start {
 	einsichten: Einsicht[]
 	revisor: boolean
 	verwalter: boolean
+	/** Nur für Verwalter: Anzahl aller angebundenen Postfächer (sonst null) */
+	postfaecher_gesamt: number | null
 	plus: { anhang_volltext: boolean, revision: boolean, fristen: boolean, pruefexport: boolean }
 }
 

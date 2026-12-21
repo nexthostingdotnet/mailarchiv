@@ -190,6 +190,18 @@
 						</template>
 					</NcListItem>
 				</ul>
+				<NcEmptyContent v-else-if="seite && !laedt && !durchsuchbar && start?.verwalter && (start?.postfaecher_gesamt ?? 0) > 0"
+					:name="t('mailarchiv', 'Mailbox connected, but not shared with you yet')"
+					:description="t('mailarchiv', 'Only people listed under “Who may read it” at the mailbox see its mails in the archive. Add yourself or others there.')">
+					<template #icon>
+						<IconInbox />
+					</template>
+					<template #action>
+						<NcButton variant="primary" :href="ersterPostfachUrl">
+							{{ t('mailarchiv', 'Set up access') }}
+						</NcButton>
+					</template>
+				</NcEmptyContent>
 				<NcEmptyContent v-else-if="seite && !laedt && !durchsuchbar && start?.verwalter"
 					:name="t('mailarchiv', 'No mailbox connected yet')"
 					:description="t('mailarchiv', 'Connect the first mailbox and its mails are archived completely and searchably.')">

@@ -240,7 +240,7 @@
 		"{art} (Plus)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:209"
+				"src/verwaltung/PostfachDialog.vue:219"
 			]
 		},
 		"{belegt} of {gesamt} used": {
@@ -373,13 +373,13 @@
 		"Access is granted by a second person and ends automatically. Everything you open is logged.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:266"
+				"src/App.vue:278"
 			]
 		},
 		"Access requested. A second person has to approve it.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:553"
+				"src/App.vue:565"
 			]
 		},
 		"Accounting vouchers, e.g. invoices (8 years)": {
@@ -814,10 +814,10 @@
 		"Cancel": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:511",
-				"src/App.vue:540",
+				"src/App.vue:523",
+				"src/App.vue:552",
 				"src/dateien/DateiArchiv.vue:272",
-				"src/verwaltung/PostfachDialog.vue:334",
+				"src/verwaltung/PostfachDialog.vue:349",
 				"src/verwaltung/Postfaecher.vue:224"
 			]
 		},
@@ -944,7 +944,7 @@
 		"Connect first mailbox": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:201"
+				"src/App.vue:213"
 			]
 		},
 		"Connect mailbox": {
@@ -963,7 +963,7 @@
 		"Connect the first mailbox and its mails are archived completely and searchably.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:195"
+				"src/App.vue:207"
 			]
 		},
 		"Connection": {
@@ -1067,7 +1067,7 @@
 		"Days (1–14)": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:268"
+				"src/App.vue:280"
 			]
 		},
 		"Delete": {
@@ -1250,7 +1250,7 @@
 		"Email addresses (comma separated)": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:270",
+				"src/App.vue:282",
 				"src/verwaltung/Aufbewahrung.vue:202"
 			]
 		},
@@ -1283,7 +1283,7 @@
 		"ended": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:533",
+				"src/App.vue:545",
 				"src/verwaltung/Zugaenge.vue:126"
 			]
 		},
@@ -1351,7 +1351,7 @@
 		"expired": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:534",
+				"src/App.vue:546",
 				"src/verwaltung/Zugaenge.vue:17",
 				"src/verwaltung/Zugaenge.vue:127"
 			]
@@ -1523,7 +1523,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:126",
-				"src/App.vue:272",
+				"src/App.vue:284",
 				"src/PrueferApp.vue:108",
 				"src/verwaltung/Aufbewahrung.vue:205"
 			]
@@ -1908,7 +1908,7 @@
 		"Limit the access to addresses and/or a period (at least one).": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:269"
+				"src/App.vue:281"
 			]
 		},
 		"Link": {
@@ -1926,7 +1926,7 @@
 		"Load more": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:217",
+				"src/App.vue:229",
 				"src/PrueferApp.vue:94",
 				"src/PrueferApp.vue:148",
 				"src/dateien/DateiArchiv.vue:142"
@@ -1935,8 +1935,8 @@
 		"Loading": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:213",
-				"src/App.vue:223",
+				"src/App.vue:225",
+				"src/App.vue:235",
 				"src/Einstellungen.vue:36",
 				"src/dateien/DateiArchiv.vue:138",
 				"src/dateien/DateiArchiv.vue:148",
@@ -2100,6 +2100,12 @@
 				"src/verwaltung/Uebersicht.vue:54"
 			]
 		},
+		"Mailbox connected, but not shared with you yet": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:194"
+			]
+		},
 		"Mailbox ID": {
 			"plural": false,
 			"fundstellen": [
@@ -2109,7 +2115,13 @@
 		"Mailbox saved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:324"
+				"src/verwaltung/PostfachDialog.vue:338"
+			]
+		},
+		"Mailbox saved. Nobody may read its mails yet: add people or groups under “Who may read it”.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:336"
 			]
 		},
 		"Mailboxes": {
@@ -2157,7 +2169,7 @@
 		"Mails under a retention period are normally kept. A second person in the administration decides on the request, for example for a GDPR erasure request.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:258"
+				"src/App.vue:270"
 			]
 		},
 		"Mails until": {
@@ -2248,7 +2260,7 @@
 		"Name of the search": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:489"
+				"src/App.vue:501"
 			]
 		},
 		"Name, e.g. case number": {
@@ -2363,19 +2375,19 @@
 		"No mail selected": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:246"
+				"src/App.vue:258"
 			]
 		},
 		"No mailbox assigned": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:206"
+				"src/App.vue:218"
 			]
 		},
 		"No mailbox connected yet": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:194"
+				"src/App.vue:206"
 			]
 		},
 		"No mailbox is connected yet. Start under “Mailboxes”.": {
@@ -2387,7 +2399,7 @@
 		"No mails found": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:206"
+				"src/App.vue:218"
 			]
 		},
 		"No mails have reached the end of their retention period.": {
@@ -2424,6 +2436,12 @@
 			"plural": false,
 			"fundstellen": [
 				"lib/Datei/DateiOperation.php:72"
+			]
+		},
+		"Nobody is listed under “Who may read it”. The mails are archived, but nobody sees them in the archive until you add people or groups here.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:133"
 			]
 		},
 		"not active": {
@@ -2541,6 +2559,12 @@
 				"src/texte.ts:144"
 			]
 		},
+		"Only people listed under “Who may read it” at the mailbox see its mails in the archive. Add yourself or others there.": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:195"
+			]
+		},
 		"Open Flow": {
 			"plural": false,
 			"fundstellen": [
@@ -2556,7 +2580,7 @@
 		"Original (.eml)": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:231",
+				"src/App.vue:243",
 				"src/PrueferApp.vue:155"
 			]
 		},
@@ -2742,8 +2766,8 @@
 		"Reason": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:259",
-				"src/App.vue:267",
+				"src/App.vue:271",
+				"src/App.vue:279",
 				"src/verwaltung/Aufbewahrung.vue:201",
 				"src/verwaltung/Dateiarchiv.vue:90"
 			]
@@ -2802,7 +2826,7 @@
 		"rejected": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:532",
+				"src/App.vue:544",
 				"src/verwaltung/Zugaenge.vue:125"
 			]
 		},
@@ -2827,7 +2851,7 @@
 		"Request": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:542"
+				"src/App.vue:554"
 			]
 		},
 		"Request access": {
@@ -2839,7 +2863,7 @@
 		"Request deletion": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:240",
+				"src/App.vue:252",
 				"src/dateien/DateiDetails.vue:42"
 			]
 		},
@@ -2852,19 +2876,19 @@
 		"Request early deletion": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:255"
+				"src/App.vue:267"
 			]
 		},
 		"Request revision access": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:263"
+				"src/App.vue:275"
 			]
 		},
 		"requested": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:530",
+				"src/App.vue:542",
 				"src/verwaltung/Zugaenge.vue:123"
 			]
 		},
@@ -3011,7 +3035,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/Dateiarchiv.vue:297",
-				"src/verwaltung/PostfachDialog.vue:336"
+				"src/verwaltung/PostfachDialog.vue:351"
 			]
 		},
 		"Save addresses": {
@@ -3023,7 +3047,7 @@
 		"Save and sign in": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:336"
+				"src/verwaltung/PostfachDialog.vue:351"
 			]
 		},
 		"Save class": {
@@ -3125,7 +3149,7 @@
 		"Send request": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:513",
+				"src/App.vue:525",
 				"src/dateien/DateiArchiv.vue:274"
 			]
 		},
@@ -3176,6 +3200,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/Aufbewahrung.vue:218"
+			]
+		},
+		"Set up access": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:201"
 			]
 		},
 		"Settings": {
@@ -3404,7 +3434,7 @@
 		"The checksum does not match! The administration has been informed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:473",
+				"src/App.vue:485",
 				"src/dateien/DateiArchiv.vue:299"
 			]
 		},
@@ -3423,7 +3453,7 @@
 		"The checksum matches. The mail is unchanged since archiving.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:471"
+				"src/App.vue:483"
 			]
 		},
 		"The daily check stops when its time is up and continues the next day. Run “occ mailarchiv:pruefen --voll” or give background jobs more time.": {
@@ -3576,7 +3606,7 @@
 		"The request was sent to the administration.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:519",
+				"src/App.vue:531",
 				"src/dateien/DateiArchiv.vue:280"
 			]
 		},
@@ -3799,7 +3829,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:130",
-				"src/App.vue:276",
+				"src/App.vue:288",
 				"src/PrueferApp.vue:112",
 				"src/verwaltung/Aufbewahrung.vue:209"
 			]
@@ -3873,7 +3903,7 @@
 		"until {datum}": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:531"
+				"src/App.vue:543"
 			]
 		},
 		"up to entry #{seq}": {
@@ -3931,7 +3961,7 @@
 		"Verify checksum": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:237",
+				"src/App.vue:249",
 				"src/dateien/DateiDetails.vue:36"
 			]
 		},
@@ -4011,7 +4041,7 @@
 		"You do not have access to an archived mailbox yet. Ask an administrator or the person in charge of the mail archive to give you access.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:207"
+				"src/App.vue:219"
 			]
 		},
 		"Your key does not include the file archive add-on.": {

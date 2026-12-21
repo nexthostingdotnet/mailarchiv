@@ -77,6 +77,7 @@ class ArchivApiController extends OCSController {
 		$uid = $this->uid();
 		$umfang = $this->zugriff->nutzerUmfang($uid);
 		$einsichten = $this->zugriff->istRevisor($uid) || $this->einsichtenOffen($uid) ? $this->einsicht->liste($uid) : [];
+		$verwalter = $this->zugriff->istVerwalter($uid);
 		return new DataResponse([
 			'postfaecher' => $this->postfaecher->fuerNutzer($umfang->postfaecher ?? []),
 			'journal' => $umfang->journalAdressen !== [],
@@ -84,7 +85,9 @@ class ArchivApiController extends OCSController {
 			'suchen' => $this->gespeichert->liste($uid),
 			'einsichten' => $einsichten,
 			'revisor' => $this->zugriff->istRevisor($uid),
-			'verwalter' => $this->zugriff->istVerwalter($uid),
+			'verwalter' => $verwalter,
+			// Nur für Verwalter und nur die Zahl: unterscheidet „keins angebunden“ von „angebunden, dir nicht freigegeben“
+			'postfaecher_gesamt' => $verwalter ? $this->postfaecher->anzahl() : null,
 			'plus' => [
 				'anhang_volltext' => $this->lizenz->hat('anhang_volltext'),
 				'revision' => $this->lizenz->hat('revision'),
