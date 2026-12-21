@@ -32,7 +32,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 class AllesLoeschen extends Command {
 	private const TABELLEN = ['ma_treffer', 'ma_wort', 'ma_adresse', 'ma_vorkommen', 'ma_mail', 'ma_ordner', 'ma_zugriff', 'ma_kennung', 'ma_postfach',
 		'ma_oauth', 'ma_halt_mail', 'ma_halt', 'ma_pruefer_aus', 'ma_pruefer', 'ma_einsicht', 'ma_suche', 'ma_auftrag', 'ma_regel', 'ma_klasse',
-		'ma_datei_auftrag', 'ma_datei_anker', 'ma_datei', 'ma_siegel', 'ma_protokoll'];
+		'ma_datei_auftrag', 'ma_datei_anker', 'ma_datei', 'ma_zeitstempel', 'ma_siegel', 'ma_protokoll'];
 
 	public function __construct(
 		private IDBConnection $db,

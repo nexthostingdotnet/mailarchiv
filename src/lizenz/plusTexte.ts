@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/ui/plusTexte.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.5.1 – erzeugt aus pakete/lizenz/ui/plusTexte.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Ein Satz je Fehler- bzw. Ablehnungsgrund (Quelltexte Englisch, übersetzt über l10n-quelle). Gründe siehe
 // docs/SCHNITTSTELLE.md (grund) und LizenzFehler im PHP-Teil.
@@ -97,12 +97,27 @@ export function inhaltName(paket: string): string {
 	case 'codelisten': return t('mailarchiv', 'Code lists')
 	case 'aufbewahrung': return t('mailarchiv', 'Retention suggestions')
 	case 'cra_fristen': return t('mailarchiv', 'CRA reporting deadlines')
+	case 'regelstand': return t('mailarchiv', 'Rule status')
+	case 'warnungen': return t('mailarchiv', 'Security warnings')
 	default: return paket
 	}
 }
 
+/** Pakete ohne mitgelieferten Stand, auf den die App zurückfallen könnte (dort nicht von „mitgelieferten Inhalten“ sprechen) */
+const OHNE_EINGEBAUTEN_STAND = ['warnungen', 'codelisten', 'it_sicherheit', 'phishing', 'datenschutz', 'nis2_leitung']
+
 /** Zustand eines Inhaltspakets in einem Satz */
-export function inhaltZustand(i: { zustand: string, version: number | null, stand: string | null }): string {
+export function inhaltZustand(i: { paket?: string, zustand: string, version: number | null, stand: string | null }): string {
+	if (OHNE_EINGEBAUTEN_STAND.includes(i.paket ?? '')) {
+		switch (i.zustand) {
+		case 'abgelaufen': return t('mailarchiv', 'not renewed for too long')
+		case 'ohne_plus': return t('mailarchiv', 'not included')
+		case 'aktuell':
+		case 'veraltet':
+		case 'ungueltig': break
+		default: return t('mailarchiv', 'not fetched yet')
+		}
+	}
 	const werte = { version: String(i.version ?? ''), stand: datum(i.stand) }
 	switch (i.zustand) {
 	case 'aktuell': return t('mailarchiv', 'up to date (version {version} of {stand})', werte)
@@ -152,7 +167,7 @@ const zahl = (w: Werte, k: string): string => String(w[k] ?? 0)
  * Lizenzkatalog der App), nie fest im Text. E-Rechnung: Prüfdienst nur mit Freigabe des Lizenzservers (J1).
  */
 const IM_TEST: Record<string, (w: Werte) => string> = {
-	meldestelle: (w) => t('mailarchiv', 'In the trial: all Plus functions, up to {n} active reporting channels.', { n: zahl(w, 'n') }),
+	meldestelle: (w) => t('mailarchiv', 'In the trial: all Plus functions except the CRA add-on, up to {n} active reporting channels.', { n: zahl(w, 'n') }),
 	// Prüfdienst nur, wenn der Lizenzserver ihn im Test freigibt (J1, Wert pruefungen nur dann gesetzt)
 	erechnung: (w) => w.pruefungen
 		? t('mailarchiv', 'In the trial: filing, approval, export, EN 16931 check up to {n} a day.', { n: zahl(w, 'pruefungen') })

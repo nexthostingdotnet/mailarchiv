@@ -15,6 +15,7 @@ use OCA\MailArchiv\Lizenz\AnkerSchluessel;
 use OCA\MailArchiv\Service\Kette;
 use OCA\MailArchiv\Service\ProtokollService;
 use OCA\MailArchiv\Speicher\DateiSpeicher;
+use OCA\MailArchiv\Zeitstempel\ZeitstempelService;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IDBConnection;
@@ -26,6 +27,7 @@ use OCP\IDBConnection;
  * - pruefsummen.sha256 – prüfbar mit „sha256sum -c pruefsummen.sha256“
  * - protokoll.csv – Einträge „datei_archiviert“ und „datei_verankert“ samt Kettenhashes
  * - anker/ – Datei-Anker (signierte Belege) und die öffentlichen Anker-Schlüssel zum Nachprüfen
+ * - zeitstempel/ – RFC-3161-Stempel der Tagessiegel (dieselbe Protokollkette), mit Anleitung für openssl ts -verify
  * - pruefbericht.txt, LIESMICH.txt
  * Erst protokollieren, dann senden. Lesen und Export sind nie an Plus gebunden.
  */
@@ -40,6 +42,7 @@ class DateiExport {
 		private AnkerService $ankerService,
 		private ProtokollService $protokoll,
 		private ITimeFactory $zeit,
+		private ?ZeitstempelService $zeitstempel = null,
 	) {
 	}
 
@@ -103,6 +106,10 @@ class DateiExport {
 			$zip->text('anker/testschluessel.json', (string)json_encode($test, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), $jetzt);
 		}
 		$zip->text('pruefbericht.txt', $this->bericht($akteur, $filter, $n, $bytes, $anker, $test !== []), $jetzt);
+		// Tagessiegel stempeln dieselbe Protokollkette, in der auch jede abgelegte Datei steht
+		foreach ($this->zeitstempel?->exportDateien() ?? [] as $pfad => $inhalt) {
+			$zip->text($pfad, $inhalt, $jetzt);
+		}
 		$zip->text('LIESMICH.txt', self::liesmich(), $jetzt);
 		$zip->abschliessen();
 		$this->protokoll->schreiben('datei_export_fertig', $akteur, null, ['dateien' => $n, 'bytes' => $bytes, 'pruefsummen_sha256' => hash('sha256', $summen)] + $zuordnung);
@@ -254,7 +261,8 @@ class DateiExport {
 			. "anker/belege.jsonl  Datei-Anker: je Zeile ein signierter Beleg {kid, daten, signatur}\n"
 			. "anker/schluessel.json  öffentliche Ed25519-Schlüssel der Anker (kid => base64)\n"
 			. "anker/testschluessel.json  nur wenn die Installation Testschlüssel kennt: Belege damit sind KEIN echter Zeitstempel\n"
-			. "pruefbericht.txt    Ergebnis der Kettenprüfung und der Anker\n\n"
+			. "pruefbericht.txt    Ergebnis der Kettenprüfung und der Anker\n"
+			. "zeitstempel/        RFC-3161-Zeitstempel der Tagessiegel (gleiche Kette), prüfbar mit openssl (zeitstempel/LIESMICH.txt)\n\n"
 			. "Jeder Protokolleintrag ist mit dem vorherigen verkettet:\n"
 			. "hash = SHA-256(vorher + \"\\n\" + seq + \"\\n\" + zeit + \"\\n\" + art + \"\\n\" + akteur + \"\\n\" + bezug + \"\\n\" + daten)\n"
 			. "Ein Anker-Beleg ist gültig, wenn die Ed25519-Signatur über \"nh-lizenz-anker-v1\\n\" + kid + \"\\n\" + daten mit dem\n"

@@ -14,6 +14,7 @@ use OCA\MailArchiv\Service\SiegelService;
 use OCA\MailArchiv\Service\SucheService;
 use OCA\MailArchiv\Service\Umfang;
 use OCA\MailArchiv\Speicher\SpeicherVerwaltung;
+use OCA\MailArchiv\Zeitstempel\ZeitstempelService;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IDBConnection;
@@ -27,6 +28,7 @@ use OCP\IDBConnection;
  * Prüfungsexport (Plus „pruefexport“ bzw. Prüferzugang mit Export) zusätzlich:
  * - protokoll.csv – alle Protokolleinträge zu diesen Mails samt Kettenhashes
  * - pruefbericht.txt – Ergebnis der Kettenprüfung, Siegel, Umfang, Zeitpunkt
+ * - zeitstempel/ – RFC-3161-Stempel der Tagessiegel (.tsr), Kopf-Hashes, Wurzeln, Anleitung für openssl ts -verify
  * Exportiert wird nur, was der Umfang des Aufrufers zulässt. Lesen und Export sind nie an Plus gebunden.
  */
 class ExportService {
@@ -39,6 +41,7 @@ class ExportService {
 		private ProtokollService $protokoll,
 		private SiegelService $siegel,
 		private ITimeFactory $zeit,
+		private ?ZeitstempelService $zeitstempel = null,
 	) {
 	}
 
@@ -95,6 +98,9 @@ class ExportService {
 		if ($pruefung) {
 			$zip->text('protokoll.csv', "\xEF\xBB\xBF" . $this->protokollCsv($shas), $jetzt);
 			$zip->text('pruefbericht.txt', $this->pruefbericht($u, $filter, $mails, $bytes), $jetzt);
+			foreach ($this->zeitstempel?->exportDateien() ?? [] as $pfad => $inhalt) {
+				$zip->text($pfad, $inhalt, $jetzt);
+			}
 		}
 		$zip->text('LIESMICH.txt', self::liesmich($pruefung), $jetzt);
 		$zip->abschliessen();
@@ -167,7 +173,8 @@ class ExportService {
 		$abw = $this->siegel->siegelPruefen();
 		foreach ($this->siegel->liste(30) as $s) {
 			$z[] = '  ' . $s['tag'] . '  seq ' . $s['seq_bis'] . '  ' . $s['kopf_hash'] . (in_array($s['tag'], $abw, true) ? '  ABWEICHUNG' : '  ok')
-				. ($s['anker'] !== null ? '  (extern verankert)' : '');
+				. ($s['anker'] !== null ? '  (extern verankert)' : '')
+				. (is_array($s['zeitstempel'] ?? null) ? '  RFC 3161: ' . gmdate('Y-m-d H:i:s', (int)$s['zeitstempel']['zeit']) . ' UTC, ' . $s['zeitstempel']['stelle'] . ', Nr. ' . $s['zeitstempel']['serien'] : '');
 		}
 		$z[] = '';
 		$z[] = 'Prüfung der Dateien: sha256sum -c pruefsummen.sha256';
@@ -182,7 +189,8 @@ class ExportService {
 			. "pruefsummen.sha256  SHA-256 je Datei; Prüfung: sha256sum -c pruefsummen.sha256\n";
 		if ($pruefung) {
 			$t .= "protokoll.csv       Protokolleinträge zu diesen Mails mit Kettenhashes\n"
-				. "pruefbericht.txt    Ergebnis der Kettenprüfung und Tagessiegel\n\n"
+				. "pruefbericht.txt    Ergebnis der Kettenprüfung und Tagessiegel\n"
+				. "zeitstempel/        RFC-3161-Zeitstempel der Tagessiegel, unabhängig prüfbar mit openssl (siehe zeitstempel/LIESMICH.txt)\n\n"
 				. "Jeder Protokolleintrag ist mit dem vorherigen verkettet:\n"
 				. "hash = SHA-256(vorher + \"\\n\" + seq + \"\\n\" + zeit + \"\\n\" + art + \"\\n\" + akteur + \"\\n\" + bezug + \"\\n\" + daten)\n";
 		}

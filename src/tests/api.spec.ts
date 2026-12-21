@@ -17,7 +17,7 @@ vi.mock('@nextcloud/router', () => ({
 	generateUrl: (p: string) => '/index.php' + p,
 }))
 
-const { api, ApiFehler, appUrl, filterFuerApi, formularSenden, oauthStart } = await import('../api.ts')
+const { api, ApiFehler, appUrl, filterAusSuche, filterFuerApi, filterZumSpeichern, formularSenden, oauthStart } = await import('../api.ts')
 const { fehlerText } = await import('../texte.ts')
 
 function axiosFehler(status: number, data: unknown) {
@@ -113,6 +113,20 @@ describe('filterFuerApi', () => {
 
 	it('ignoriert ungültige Daten', () => {
 		expect(filterFuerApi({ von: 'kein-datum' })).toEqual({})
+	})
+})
+
+describe('Gespeicherte Suche', () => {
+	it('behält den Zeitraum (speichern, laden, anwenden)', () => {
+		const maske = { q: 'rechnung', absender: '', von: '2026-01-01', bis: '2026-01-31', anhang: true }
+		const gespeichert = filterZumSpeichern(maske)
+		expect(gespeichert).toEqual({ q: 'rechnung', von: '2026-01-01', bis: '2026-01-31', anhang: true })
+		expect(filterFuerApi(filterAusSuche(gespeichert))).toEqual(filterFuerApi(maske))
+	})
+
+	it('liest Suchen aus älteren Versionen (Zeitraum als Unix-Sekunden)', () => {
+		const alt = filterFuerApi({ q: 'x', von: '2026-01-01', bis: '2026-01-31', anhang: true })
+		expect(filterAusSuche(alt)).toMatchObject({ q: 'x', von: '2026-01-01', bis: '2026-01-31', anhang: true })
 	})
 })
 

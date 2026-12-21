@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/ui/tests/PlusKurzstatus.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.5.1 – erzeugt aus pakete/lizenz/ui/tests/PlusKurzstatus.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Kurzstatus oben auf der Admin-Seite (K01): eine Zeile Stand, Link zum Abschnitt „Plus“, folgt plusAktualisieren().
 import { mount } from '@vue/test-utils'

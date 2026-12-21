@@ -167,6 +167,15 @@
 						</template>
 						{{ t('mailarchiv', 'Export') }}
 					</NcButton>
+					<NcButton v-if="seite && seite.gesamt > 0 && start?.plus.pruefexport && (start.verwalter || einsichtAktiv)"
+						variant="tertiary"
+						:title="t('mailarchiv', 'With log, audit report and timestamps')"
+						@click="exportieren(true)">
+						<template #icon>
+							<IconCheckDecagram :size="20" />
+						</template>
+						{{ t('mailarchiv', 'Audit export') }}
+					</NcButton>
 				</div>
 
 				<NcNoteCard v-if="fehler" type="error">
@@ -299,7 +308,7 @@ import type { DateiStart } from './dateien/dateiApi.ts'
 import { showError, showSuccess } from '@nextcloud/dialogs'
 import { n, t } from '@nextcloud/l10n'
 import { generateUrl } from '@nextcloud/router'
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import NcActionButton from '@nextcloud/vue/components/NcActionButton'
 import NcAppContent from '@nextcloud/vue/components/NcAppContent'
 import NcAppNavigation from '@nextcloud/vue/components/NcAppNavigation'
@@ -328,7 +337,7 @@ import IconPlus from 'vue-material-design-icons/Plus.vue'
 import IconShieldSearch from 'vue-material-design-icons/ShieldSearch.vue'
 import MailAnsicht from './components/MailAnsicht.vue'
 import DateiArchiv from './dateien/DateiArchiv.vue'
-import { api, appUrl, filterFuerApi, formularSenden } from './api.ts'
+import { api, appUrl, filterAusSuche, filterFuerApi, filterZumSpeichern, formularSenden } from './api.ts'
 import { seitenApi } from './dateien/dateiApi.ts'
 import { datum, fehlerText, listenDatum } from './texte.ts'
 import HinweisKarte from './lizenz/HinweisKarte.vue'
@@ -435,12 +444,17 @@ function filterLeeren(): void {
 
 function sucheAnwenden(abfrage: Filter): void {
 	ansicht.value = 'mails'
-	Object.assign(filter, { ...LEER, ...abfrage })
+	Object.assign(filter, { ...LEER, ...filterAusSuche(abfrage) })
 	einsicht.value = null
 	suchen()
 }
 
-async function mailOeffnen(id: number): Promise<void> {
+/**
+ * @param id Mail
+ * @param verlauf false, wenn die Adresse schon stimmt (Zurück-Knopf, Neuladen, eingefügter Link)
+ */
+async function mailOeffnen(id: number, verlauf = true): Promise<void> {
+	const ausListe = mail.value === null
 	laedtMail.value = true
 	try {
 		const p: Record<string, number> = {}
@@ -448,7 +462,10 @@ async function mailOeffnen(id: number): Promise<void> {
 			p.einsicht = einsicht.value
 		}
 		mail.value = await api<MailVoll>('get', 'mails/' + id, p)
-		history.replaceState(null, '', '#/mail/' + id)
+		if (verlauf) {
+			// Aus der Liste ein neuer Verlaufseintrag: „Zurück“ führt zur Liste (am Handy der übliche Weg), nicht aus der App
+			history[ausListe ? 'pushState' : 'replaceState'](null, '', '#/mail/' + id)
+		}
 	} catch (e) {
 		showError(fehlerText(e))
 		mail.value = null
@@ -461,6 +478,23 @@ function zurueckZurListe(zeigen: unknown): void {
 	if (!zeigen) {
 		mail.value = null
 		history.replaceState(null, '', '#')
+	}
+}
+
+/** Zurück-Knopf oder geänderte Adresse: Mail, Liste oder Dateien passend dazu zeigen */
+function ausAdresse(): void {
+	const m = /^#\/mail\/(\d+)$/.exec(window.location.hash)
+	if (m) {
+		ansicht.value = 'mails'
+		if (mail.value?.id !== Number(m[1])) {
+			mailOeffnen(Number(m[1]), false)
+		}
+	} else if (/^#\/(dateien|datei\/\d+)$/.test(window.location.hash)) {
+		ansicht.value = 'dateien'
+		mail.value = null
+	} else {
+		ansicht.value = 'mails'
+		mail.value = null
 	}
 }
 
@@ -503,7 +537,7 @@ async function sucheSpeichern(): Promise<void> {
 		return
 	}
 	try {
-		await api('post', 'suchen', { name, abfrage: filterFuerApi(filter) })
+		await api('post', 'suchen', { name, abfrage: filterZumSpeichern(filter) })
 		await startLaden()
 	} catch (e) {
 		showError(fehlerText(e))
@@ -599,9 +633,11 @@ onMounted(async () => {
 	await suchen()
 	const m = /^#\/mail\/(\d+)$/.exec(window.location.hash)
 	if (m) {
-		mailOeffnen(Number(m[1]))
+		mailOeffnen(Number(m[1]), false)
 	}
 })
+onMounted(() => window.addEventListener('popstate', ausAdresse))
+onBeforeUnmount(() => window.removeEventListener('popstate', ausAdresse))
 </script>
 
 <style scoped>
@@ -642,11 +678,17 @@ onMounted(async () => {
 
 .archiv__stand {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
 	min-height: 44px;
 	padding: 0 8px 0 16px;
 	color: var(--color-text-maxcontrast);
+}
+
+/* Knöpfe umbrechen statt kürzen */
+.archiv__stand > :deep(button) {
+	flex-shrink: 0;
 }
 
 .archiv__liste {

@@ -74,7 +74,7 @@
 				<NcNoteCard v-if="fehler" type="error">
 					{{ fehler }}
 				</NcNoteCard>
-				<div class="pruefer__inhalt">
+				<div class="pruefer__inhalt" :class="{ 'pruefer__inhalt--offen': datei }">
 					<section class="pruefer__liste" :aria-label="t('mailarchiv', 'Archived files')">
 						<p v-if="dateiSeite" aria-live="polite">
 							{{ n('mailarchiv', '%n file', '%n files', dateiSeite.gesamt) }}
@@ -95,6 +95,9 @@
 						</NcButton>
 					</section>
 					<section v-if="datei" class="pruefer__mail">
+						<NcButton variant="tertiary" @click="datei = null">
+							{{ t('mailarchiv', 'Close') }}
+						</NcButton>
 						<DateiDetails :datei="datei" :download-url="url('/dateien/' + datei.id + '/original')" />
 					</section>
 				</div>
@@ -128,7 +131,7 @@
 					{{ fehler }}
 				</NcNoteCard>
 
-				<div class="pruefer__inhalt">
+				<div class="pruefer__inhalt" :class="{ 'pruefer__inhalt--offen': mail }">
 					<section class="pruefer__liste" :aria-label="t('mailarchiv', 'Search results')">
 						<p v-if="seite" aria-live="polite">
 							{{ n('mailarchiv', '%n mail', '%n mails', seite.gesamt) }}
@@ -391,6 +394,20 @@ if (angemeldet.value) {
 	gap: 16px;
 }
 
+.pruefer__liste,
+.pruefer__mail {
+	min-width: 0;
+}
+
+/* Lange Liste, Treffer weit unten: die geöffnete Mail bleibt daneben im Bild */
+.pruefer__mail {
+	position: sticky;
+	top: 0;
+	align-self: start;
+	max-height: calc(100vh - 80px);
+	overflow-y: auto;
+}
+
 .pruefer__treffer {
 	display: flex;
 	flex-direction: column;
@@ -413,13 +430,31 @@ if (angemeldet.value) {
 	background: var(--color-background-hover);
 }
 
+.pruefer__treffer strong,
+.pruefer__treffer span {
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
 .pruefer__treffer span {
 	color: var(--color-text-maxcontrast);
 }
 
 @media (max-width: 800px) {
 	.pruefer__inhalt {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Schmal: geöffnete Mail statt der Liste, „Schließen“ führt zurück */
+	.pruefer__inhalt--offen .pruefer__liste {
+		display: none;
+	}
+
+	.pruefer__mail {
+		position: static;
+		max-height: none;
 	}
 }
 </style>

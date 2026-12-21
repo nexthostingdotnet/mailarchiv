@@ -1,7 +1,7 @@
 <!--
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
-  - Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/ui/PlusSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+  - Lizenzpaket 1.5.1 – erzeugt aus pakete/lizenz/ui/PlusSeite.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
   -
   - Einstellungsabschnitt „Plus“ (PLAN-0 6.3) mit allen Zuständen. Bekommt den Admin-Stand als Initial State „plus“
   - (AdminSettings::getForm → Uebersicht::fuerAdmin). Der Klartext-Schlüssel steht nur im Eingabefeld und wird nach
@@ -42,13 +42,15 @@
 
 				<NcNoteCard v-else-if="stand.zustand === 'test'" type="info">
 					<p>{{ testText }}</p>
-					<p>
+					<p class="plus-seite__links">
+						<a :href="APP_URL" data-test="zur-app">{{ t('mailarchiv', 'Go to the app') }}</a>
 						<a :href="stand.links.shop" target="_blank" rel="noreferrer noopener">{{ t('mailarchiv', 'Buy Plus') }}<span aria-hidden="true"> ↗</span><span class="hidden-visually"> {{ t('mailarchiv', '(opens in a new tab)') }}</span></a>
 					</p>
 				</NcNoteCard>
 
 				<NcNoteCard v-else-if="stand.zustand === 'aktiv'" type="success">
 					{{ t('mailarchiv', 'Plus is active.') }}
+					<a :href="APP_URL" class="plus-seite__zur-app">{{ t('mailarchiv', 'Go to the app') }}</a>
 				</NcNoteCard>
 
 				<NcNoteCard v-else-if="stand.zustand === 'kulanz'" type="warning">
@@ -262,6 +264,7 @@ import type { Aktion, PlusStand as Stand } from './lizenzApi.ts'
 import { loadState } from '@nextcloud/initial-state'
 import { n, t } from '@nextcloud/l10n'
 import { PasswordConfirmationCancelledError } from '@nextcloud/password-confirmation'
+import { generateUrl } from '@nextcloud/router'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
@@ -278,6 +281,8 @@ import { ablehnungText, datum, datumZeit, fehlerText, hinweisText, imTestText, I
 import { plusAktualisieren } from './usePlus.ts'
 
 const SODIUM_DOKU = 'https://docs.nextcloud.com/server/latest/admin_manual/installation/php_configuration.html'
+
+const APP_URL = generateUrl('/apps/mailarchiv/')
 
 const props = defineProps<{
 	/** Nur für Tests; sonst kommt der Stand aus dem Initial State „plus“. */
@@ -528,7 +533,8 @@ async function ausfuehrenUnd(aktion: Aktion): Promise<void> {
 }
 
 /* Sprungziel des Kurzstatus: Abstand zum Knopf der Navigation oben links, Fokus nur per Tastatur sichtbar */
-.plus-abschnitt {
+.plus-abschnitt,
+#plus-test {
 	scroll-margin-top: calc(var(--default-clickable-area, 44px) + 8px);
 }
 

@@ -1,7 +1,7 @@
 <!--
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
-  - Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/ui/PlusWasGesendetWird.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+  - Lizenzpaket 1.5.1 – erzeugt aus pakete/lizenz/ui/PlusWasGesendetWird.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
   -
   - Kasten „Was gesendet wird“ (PLAN-0 6.3): immer sichtbar, ohne Lizenz aufgeklappt, zeigt die ECHTEN Werte dieser
   - Nextcloud (LizenzDienst::gesendeteWerte), also genau das, was bei der nächsten Anfrage übertragen würde.
@@ -156,6 +156,16 @@ function umschalten(e: Event): void {
 	min-height: var(--default-clickable-area);
 	display: flex;
 	align-items: center;
+}
+
+/* display: flex nimmt summary den Pfeil des Browsers; ohne ihn sieht man nicht, dass sich der Bereich aufklappen lässt */
+.plus-gesendet__titel::before {
+	content: '▸' / '';
+	margin-inline-end: calc(var(--default-grid-baseline) * 2);
+}
+
+.plus-gesendet[open] > .plus-gesendet__titel::before {
+	content: '▾' / '';
 }
 
 .plus-gesendet__titel:focus-visible {

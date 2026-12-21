@@ -36,6 +36,7 @@ use OCA\MailArchiv\Service\RegelService;
 use OCA\MailArchiv\Service\SiegelService;
 use OCA\MailArchiv\Service\ZugriffService;
 use OCA\MailArchiv\Settings\AdminSettings;
+use OCA\MailArchiv\Zeitstempel\ZeitstempelService;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\ApiRoute;
 use OCP\AppFramework\Http\Attribute\AuthorizedAdminSetting;
@@ -88,6 +89,7 @@ class VerwaltungController extends OCSController {
 		private IGroupManager $gruppen,
 		private Melder $melder,
 		private IUserManager $nutzer,
+		private ZeitstempelService $zeitstempel,
 		private ?AnkerService $anker = null,
 	) {
 		parent::__construct(Application::APP_ID, $request);
@@ -746,7 +748,8 @@ class VerwaltungController extends OCSController {
 		return $this->ausfuehren(function () use ($postfach, $pfad) {
 			try {
 				return ['id' => $this->import->beantragen($postfach, $this->uid(), $pfad)];
-			} catch (\OCP\Files\NotFoundException) {
+			} catch (\OCP\Files\NotFoundException|\OCP\Files\NotPermittedException) {
+				// NotPermitted: ungültiger Pfad, z. B. mit „..“ – kein Serverfehler
 				throw new \InvalidArgumentException('datei');
 			}
 		});
@@ -775,7 +778,36 @@ class VerwaltungController extends OCSController {
 			'anker_plus' => $this->lizenz->hat('anker'),
 			// letzter Grund, warum kein Zeitstempel kam (nur ob, nicht die Technik: die Seite sagt „wird nachgeholt“)
 			'anker_fehler' => $this->anker?->letzterFehler() !== null,
+			'zeitstempel' => $this->zeitstempel->anzeige(),
 		]);
+	}
+
+	/**
+	 * RFC-3161-Zeitstempel einstellen: an/aus, eigene Stelle (URL und Wurzel als PEM) oder die eingebaute.
+	 * Einschalten und eine eigene Stelle sind Plus „zeitstempel“; Ausschalten geht immer. Nur volle Admins: die
+	 * Stelle bestimmt, wohin der Hash jedes Tagessiegels geht und wem die Prüfung vertraut.
+	 *
+	 * @param array<array-key, mixed> $zeitstempel an, eigen, url, wurzel
+	 */
+	// Plus-Prüfung je nach Eingabe im Code, daher hier ohne Middleware
+	#[Gratis]
+	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
+	#[PasswordConfirmationRequired]
+	#[UserRateLimit(limit: 20, period: 600)]
+	#[ApiRoute(verb: 'PUT', url: '/api/v1/verwaltung/zeitstempel')]
+	public function zeitstempelSetzen(array $zeitstempel = []): DataResponse {
+		if ((($zeitstempel['an'] ?? null) === true || ($zeitstempel['eigen'] ?? null) === true) && ($r = $this->ohnePlus('zeitstempel'))) {
+			return $r;
+		}
+		// Eigene Stelle heißt: der Server ruft eine frei gewählte Adresse auf – nur echte Administratoren, keine Delegierten
+		if (!$this->gruppen->isAdmin($this->uid())) {
+			return new DataResponse(['fehler' => 'nur_admin'], Http::STATUS_FORBIDDEN);
+		}
+		$fehler = $this->zeitstempel->setzen($zeitstempel, $this->uid());
+		if ($fehler !== []) {
+			return new DataResponse(['fehler' => 'zeitstempel_' . $fehler[0], 'felder' => $fehler], Http::STATUS_BAD_REQUEST);
+		}
+		return new DataResponse($this->zeitstempel->anzeige());
 	}
 
 	#[Gratis]
@@ -824,8 +856,9 @@ class VerwaltungController extends OCSController {
 	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	#[ApiRoute(verb: 'PUT', url: '/api/v1/verwaltung/einstellungen')]
 	public function einstellungen(array $einstellungen = []): DataResponse {
-		// Zeitanker einschalten ist eine Plus-Aktion; Ausschalten geht immer
-		if (($einstellungen['anker_an'] ?? null) === true && ($r = $this->ohnePlus('anker'))) {
+		// Zeitanker einschalten ist eine Plus-Aktion; Ausschalten geht immer. Er ist ab Werk an, und die Seite schickt
+		// immer alle Felder: ein unveränderter Wert darf das Speichern der anderen ohne Plus nicht verhindern
+		if (($einstellungen['anker_an'] ?? null) === true && !$this->konfig->ankerAn() && ($r = $this->ohnePlus('anker'))) {
 			return $r;
 		}
 		// Schutzrelevante Einstellungen nur für volle Admins, nicht delegierte: lokale Server (Weg ins interne Netz),

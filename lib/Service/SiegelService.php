@@ -9,6 +9,7 @@ namespace OCA\MailArchiv\Service;
 
 use OCA\MailArchiv\Anker\AnkerService;
 use OCA\MailArchiv\Db\Zeile;
+use OCA\MailArchiv\Zeitstempel\ZeitstempelService;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IAppConfig;
@@ -19,7 +20,8 @@ use Psr\Log\LoggerInterface;
 
 /**
  * Tagessiegel: Kopf der Protokollkette, Zahl der Mails, Summe der Bytes. Der Kopf geht per Mail an eingestellte
- * Empfänger (auch gratis) und mit Plus „anker“ an den Anker-Dienst. Erst dieser Abfluss nach außen macht ein
+ * Empfänger (auch gratis), mit Plus „anker“ an den Anker-Dienst und mit Plus „zeitstempel“ als RFC-3161-Stempel an
+ * eine Zeitstempelstelle (nur der Hash). Erst dieser Abfluss nach außen macht ein
  * nachträgliches Umschreiben der Kette samt Datenbank erkennbar.
  */
 class SiegelService {
@@ -34,16 +36,41 @@ class SiegelService {
 		private LoggerInterface $log,
 		private Hochwasser $hochwasser,
 		private ?IAppConfig $appConfig = null,
+		private ?ZeitstempelService $zeitstempel = null,
 	) {
 	}
 
 	/**
-	 * Siegel für heute (UTC-Tag), wenn es noch keines gibt.
+	 * Tägliches Siegel: ab 22 Uhr UTC für heute; vorher für gestern, wenn der Job gestern nicht mehr lief (Wartungsfenster,
+	 * Server aus). Nachgeholt wird nur, wenn es vor heute schon Protokolleinträge gab und kein jüngeres Siegel da ist.
+	 */
+	public function taeglich(): void {
+		$jetzt = $this->zeit->getTime();
+		if ((int)gmdate('G', $jetzt) >= 22) {
+			$this->siegeln();
+			return;
+		}
+		$gestern = gmdate('Y-m-d', $jetzt - 86400);
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id')->from('ma_siegel')->where($qb->expr()->gte('tag', $qb->createNamedParameter($gestern)))->setMaxResults(1);
+		if (Zeile::eine($qb->executeQuery()) !== null) {
+			return;
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('seq')->from('ma_protokoll')
+			->where($qb->expr()->lt('zeit', $qb->createNamedParameter($jetzt - $jetzt % 86400, IQueryBuilder::PARAM_INT)))->setMaxResults(1);
+		if (Zeile::eine($qb->executeQuery()) !== null) {
+			$this->siegeln(false, $gestern);
+		}
+	}
+
+	/**
+	 * Siegel für heute (UTC-Tag) bzw. den angegebenen Tag, wenn es noch keines gibt.
 	 *
 	 * @return array<string, mixed>|null
 	 */
-	public function siegeln(bool $erzwingen = false): ?array {
-		$tag = gmdate('Y-m-d', $this->zeit->getTime());
+	public function siegeln(bool $erzwingen = false, ?string $tag = null): ?array {
+		$tag ??= gmdate('Y-m-d', $this->zeit->getTime());
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('id')->from('ma_siegel')->where($qb->expr()->eq('tag', $qb->createNamedParameter($tag)));
 		if (Zeile::eine($qb->executeQuery()) !== null) {
@@ -51,6 +78,7 @@ class SiegelService {
 				return null;
 			}
 			$d = $this->db->getQueryBuilder();
+			// Der Zeitstempel des bisherigen Siegels bleibt, bis der neue da ist: scheitert der Abruf, ginge sonst ein Beleg verloren
 			$d->delete('ma_siegel')->where($d->expr()->eq('tag', $d->createNamedParameter($tag)))->executeStatement();
 		}
 		[$seq, $kopf] = $this->protokoll->kopf();
@@ -74,7 +102,9 @@ class SiegelService {
 			'gemailt_an' => $qb->createNamedParameter($gemailt, IQueryBuilder::PARAM_INT),
 		])->executeStatement();
 		$this->protokoll->schreiben('siegel', 'system', null, ['tag' => $tag, 'seq_bis' => $seq, 'kopf_hash' => $kopf, 'mails' => $mails, 'bytes' => $bytes, 'anker' => $beleg !== null, 'gemailt' => $gemailt]);
-		return ['tag' => $tag, 'seq_bis' => $seq, 'kopf_hash' => $kopf, 'mails' => $mails, 'anker' => $beleg !== null, 'gemailt' => $gemailt];
+		// RFC-3161-Stempel nach dem Siegel: schreibt einen eigenen Protokolleintrag „zeitstempel“; fehlt er, holt ihn der Job nach
+		$stempel = $this->zeitstempel?->stempeln($tag, $seq, $kopf);
+		return ['tag' => $tag, 'seq_bis' => $seq, 'kopf_hash' => $kopf, 'mails' => $mails, 'anker' => $beleg !== null, 'gemailt' => $gemailt, 'zeitstempel' => $stempel !== null];
 	}
 
 	/** @param list<string> $empfaenger */
@@ -109,6 +139,12 @@ class SiegelService {
 	public function liste(int $limit = 60): array {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')->from('ma_siegel')->orderBy('tag', 'DESC')->setMaxResults($limit);
+		$stempel = $this->zeitstempel?->liste($limit + 7) ?? [];
+		// Nur Stempel zu genau diesem Siegel: nach „Jetzt siegeln“ kann noch der des früheren Siegels vom selben Tag da sein
+		$stempel = static function (array $z) use ($stempel): ?array {
+			$s = $stempel[Zeile::str($z, 'tag')] ?? null;
+			return $s !== null && $s['kopf'] === Zeile::str($z, 'kopf_hash') ? $s : null;
+		};
 		return array_map(fn (array $z): array => [
 			'tag' => Zeile::str($z, 'tag'),
 			'seq_bis' => Zeile::int($z, 'seq_bis'),
@@ -117,6 +153,7 @@ class SiegelService {
 			'bytes' => Zeile::int($z, 'bytes'),
 			'anker' => Zeile::strOderNull($z, 'anker_art'),
 			'gemailt_an' => Zeile::int($z, 'gemailt_an'),
+			'zeitstempel' => $stempel($z),
 		], Zeile::alle($qb->executeQuery()));
 	}
 
@@ -140,7 +177,9 @@ class SiegelService {
 		}
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('tag', 'seq_bis', 'kopf_hash', 'anker_art', 'anker_beleg')->from('ma_siegel')->orderBy('tag', 'DESC')->setMaxResults(4000);
+		$koepfe = [];
 		foreach (Zeile::alle($qb->executeQuery()) as $s) {
+			$koepfe[Zeile::str($s, 'tag')] = Zeile::str($s, 'kopf_hash');
 			$seq = Zeile::int($s, 'seq_bis');
 			if ($seq === 0) {
 				continue;
@@ -165,6 +204,12 @@ class SiegelService {
 		// Signierte Siegel ohne Zeile: Zeile gelöscht
 		foreach ($eintraege as $tag => $e) {
 			if (($e['seq_bis'] ?? 0) !== 0) {
+				$abw[] = $tag;
+			}
+		}
+		// RFC-3161-Stempel: Signatur, Kette zur Wurzel und gestempelter Hash = Kopf des Siegels dieses Tages
+		foreach ($this->zeitstempel?->pruefen($koepfe) ?? [] as $tag) {
+			if (!in_array($tag, $abw, true)) {
 				$abw[] = $tag;
 			}
 		}

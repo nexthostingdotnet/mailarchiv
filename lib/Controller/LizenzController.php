@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/php/Controller/LizenzController.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.5.1 – erzeugt aus pakete/lizenz/php/Controller/LizenzController.php, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 
 namespace OCA\MailArchiv\Controller;
 
@@ -64,7 +64,7 @@ class LizenzController extends Controller {
 	#[PasswordConfirmationRequired]
 	#[UserRateLimit(limit: 10, period: 600)]
 	public function schluesselSetzen(#[\SensitiveParameter] string $schluessel = ''): JSONResponse {
-		return $this->ausfuehren(fn () => $this->dienst->schluesselSetzen($schluessel));
+		return $this->ausfuehren(fn () => $this->mitInhalten($this->dienst->schluesselSetzen($schluessel)));
 	}
 
 	/** @psalm-suppress InvalidArgument AdminSettings darf auch nur ISettings sein (dann ohne Delegation, siehe oben) */
@@ -74,7 +74,7 @@ class LizenzController extends Controller {
 	#[PasswordConfirmationRequired]
 	#[UserRateLimit(limit: 5, period: 3600)]
 	public function testStarten(): JSONResponse {
-		return $this->ausfuehren(fn () => $this->dienst->testStarten());
+		return $this->ausfuehren(fn () => $this->mitInhalten($this->dienst->testStarten()));
 	}
 
 	/** @psalm-suppress InvalidArgument AdminSettings darf auch nur ISettings sein (dann ohne Delegation, siehe oben) */
@@ -131,6 +131,21 @@ class LizenzController extends Controller {
 			$this->dienst->entfernen();
 			$this->meldungen->alleZurueckziehen();
 		});
+	}
+
+	/**
+	 * Nach Teststart oder neuem Schlüssel die Inhaltspakete gleich holen, statt auf den nächsten Hintergrundjob zu warten.
+	 * Ein Fehler dabei ändert nichts am Ergebnis: Der Hintergrundjob versucht es wieder.
+	 */
+	private function mitInhalten(Antwort $antwort): Antwort {
+		if ($antwort->gueltig) {
+			try {
+				$this->inhalte?->imHintergrund();
+			} catch (\Throwable) {
+				// der Hintergrundjob holt sie nach
+			}
+		}
+		return $antwort;
 	}
 
 	/** @param \Closure(): (Antwort|null|void) $aktion */

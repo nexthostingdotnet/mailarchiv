@@ -479,6 +479,18 @@ onMounted(laden)
 	min-height: 44px;
 	display: flex;
 	align-items: center;
+	gap: 8px;
+	font-weight: bold;
+}
+
+/* display: flex nimmt dem summary sein Dreieck, ohne Pfeil sieht es aus wie einfacher Text */
+.aufbewahrung__aufklapp summary::before {
+	content: '▸';
+	color: var(--color-text-maxcontrast);
+}
+
+.aufbewahrung__aufklapp[open] summary::before {
+	content: '▾';
 }
 
 .aufbewahrung__liste li {

@@ -1,7 +1,7 @@
 <!--
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
-  - Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/ui/PlusKurzstatus.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+  - Lizenzpaket 1.5.1 – erzeugt aus pakete/lizenz/ui/PlusKurzstatus.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
   -
   - Kurzer Lizenzstatus oben auf der Admin-Seite der App (Prüfbericht 20.12., K01 / Designvorschlag 1): zuerst die
   - fachliche Einrichtung, der Lizenzstatus nur als eine Zeile mit Link zum Abschnitt „Plus“ (#plus in PlusSeite.vue).

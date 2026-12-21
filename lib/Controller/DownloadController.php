@@ -99,7 +99,7 @@ class DownloadController extends Controller {
 	}
 
 	/**
-	 * Export als ZIP. filter = JSON der Suchfilter; pruefung = Prüfungsexport (Plus „pruefexport“).
+	 * Export als ZIP. filter = JSON der Suchfilter; pruefung = Prüfungsexport (Plus „pruefexport“, nur Verwalter und Einsicht).
 	 */
 	// Plus-Prüfung je nach Eingabe im Code (siehe unten), daher hier ohne Middleware
 	#[Gratis]
@@ -113,6 +113,11 @@ class DownloadController extends Controller {
 		$u = $this->umfang($einsicht);
 		if ($u === null) {
 			return new JSONResponse(['fehler' => 'nicht_gefunden'], Http::STATUS_NOT_FOUND);
+		}
+		// Der Protokollauszug zeigt, wer eine Mail wann geöffnet hat, auch Revision und Prüfer. Wem das Postfach gehört, soll
+		// von einer laufenden Einsicht nicht auf diesem Weg erfahren: nur Verwalter oder innerhalb einer Einsicht
+		if ($pruefung && $u->einsichtId === null && !$this->zugriff->istVerwalter($this->uid())) {
+			return new JSONResponse(['fehler' => 'nur_verwalter'], Http::STATUS_FORBIDDEN);
 		}
 		$f = json_decode($filter, true);
 		$f = is_array($f) ? array_intersect_key($f, array_flip(['q', 'postfach', 'ordner', 'richtung', 'von', 'bis', 'anhang', 'klasse', 'absender', 'empfaenger', 'mail', 'halt'])) : [];

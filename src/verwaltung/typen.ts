@@ -89,6 +89,19 @@ export interface Siegel {
 	bytes: number
 	anker: string | null
 	gemailt_an: number
+	zeitstempel?: { zeit: number, serien: string, stelle: string, aussteller: string } | null
+}
+
+export interface ZeitstempelInfo {
+	plus: boolean
+	an: boolean
+	eigen: boolean
+	url: string
+	wurzel_name: string | null
+	standard: string
+	standard_bereit: boolean
+	stelle: string
+	fehler: string | null
 }
 
 export interface Stand {

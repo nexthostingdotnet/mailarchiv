@@ -29,6 +29,8 @@ use OCP\ITempManager;
  */
 class ImportService {
 	public const ARTEN = ['eml', 'mbox', 'zip'];
+	/** Längstes Stück einer mbox-Zeile im Speicher; längere Zeilen kommen in mehreren Stücken (ZIP-Bombe ohne Umbruch) */
+	public const MAX_STUECK = 1048576;
 
 	public function __construct(
 		private IDBConnection $db,
@@ -256,6 +258,8 @@ class ImportService {
 		$offen = false;
 		$beginn = $gelesen;
 		$leerVorher = true;
+		// Beginnt das nächste Stück eine neue Zeile? Nur dann zählen Trennzeile, Leerzeile und „>From “
+		$zeilenanfang = true;
 		$fertig = true;
 		// Psalm verfolgt die Referenzen in die Schließung nicht und hält $offen/$tmp/$aus für konstant
 		/**
@@ -286,9 +290,11 @@ class ImportService {
 			}
 		};
 		try {
-			while (($zeile = fgets($h)) !== false) {
+			while (($zeile = fgets($h, self::MAX_STUECK)) !== false) {
 				$laenge = strlen($zeile);
-				if ($leerVorher && str_starts_with($zeile, 'From ')) {
+				$amAnfang = $zeilenanfang;
+				$zeilenanfang = str_ends_with($zeile, "\n");
+				if ($amAnfang && $leerVorher && str_starts_with($zeile, 'From ')) {
 					$abschliessen();
 					$this->standSetzen($auftragId, $st($beginn, $nr));
 					if ($budget->abgelaufen()) {
@@ -313,7 +319,7 @@ class ImportService {
 				}
 				$beginnZeile = $gelesen;
 				$gelesen += $laenge;
-				$leerVorher = rtrim($zeile, "\r\n") === '';
+				$leerVorher = $amAnfang && rtrim($zeile, "\r\n") === '';
 				if (!$offen) {
 					// Datei beginnt nicht mit „From “ – als eine einzelne Mail behandeln
 					$t = $this->temp->getTemporaryFile('.eml');
@@ -329,7 +335,7 @@ class ImportService {
 					$offen = true;
 					$beginn = $beginnZeile;
 				}
-				if (preg_match('/^>+From /', $zeile) === 1) {
+				if ($amAnfang && preg_match('/^>+From /', $zeile) === 1) {
 					$zeile = substr($zeile, 1);
 				}
 				if ($zuGross) {

@@ -108,7 +108,8 @@
 						<option v-for="m in stand.takte" :key="m" :value="m">{{ n('mailarchiv', '%n minute', '%n minutes', m) }}</option>
 					</select>
 				</label>
-				<NcTextField v-model="f.server_loeschen_tage"
+				<NcTextField v-if="f.art === 'journal'"
+					v-model="f.server_loeschen_tage"
 					type="number"
 					:label="t('mailarchiv', 'Delete after days')"
 					:helper-text="t('mailarchiv', 'Leave empty to never delete. Only mails that are verified in the archive are deleted on the mail server.')" />
@@ -132,9 +133,11 @@
 			<NcNoteCard v-else-if="niemandLiest" type="warning">
 				{{ t('mailarchiv', 'Nobody is listed under “Who may read it”. The mails are archived, but nobody sees them in the archive until you add people or groups here.') }}
 			</NcNoteCard>
-			<NcNoteCard v-if="fehler" type="error">
-				{{ fehler }}
-			</NcNoteCard>
+			<div ref="fehlerFeld" role="alert">
+				<NcNoteCard v-if="fehler" type="error">
+					{{ fehler }}
+				</NcNoteCard>
+			</div>
 		</form>
 	</NcDialog>
 </template>
@@ -145,7 +148,7 @@ import type { PlusSchalter, Postfach, Stand, Zugriff } from './typen.ts'
 import { showSuccess, showWarning } from '@nextcloud/dialogs'
 import { loadState } from '@nextcloud/initial-state'
 import { n, t } from '@nextcloud/l10n'
-import { computed, reactive, ref } from 'vue'
+import { computed, nextTick, reactive, ref, watch } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
 import NcDialog from '@nextcloud/vue/components/NcDialog'
@@ -205,6 +208,14 @@ const testLaeuft = ref(false)
 const testFehler = ref('')
 const fehler = ref('')
 const speichertGerade = ref(false)
+const fehlerFeld = ref<HTMLElement | null>(null)
+// Der Dialog ist länger als der Bildschirm: Ein Fehler beim Speichern steht am Ende und muss ins Bild rücken
+watch(fehler, async (text) => {
+	if (text) {
+		await nextTick()
+		fehlerFeld.value?.scrollIntoView?.({ block: 'nearest' })
+	}
+})
 
 const passendeVerbindungen = computed(() => props.stand.oauth.filter(v => (f.auth_art.startsWith('ms_') ? v.anbieter === 'microsoft' : v.anbieter === 'google')))
 

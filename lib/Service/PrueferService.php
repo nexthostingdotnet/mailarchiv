@@ -16,7 +16,7 @@ use OCP\Security\ISecureRandom;
 
 /**
  * Prüferzugang (Betriebsprüfung, Z1/Z2 lesend): eigener Link mit Zufallstoken plus Passwort, kein Nextcloud-Konto.
- * Höchstens 90 Tage, Umfang per Filter (Postfächer, Zeitraum) und einzelne Ausnahmen, nur lesen, Export nur wenn
+ * Höchstens 90 Tage, Umfang per Filter (Postfächer, Adressen, Zeitraum) und einzelne Ausnahmen, nur lesen, Export nur wenn
  * erlaubt. Nach 10 falschen Passwörtern gesperrt. Jeder Zugriff wird protokolliert.
  * Anlegen braucht Plus „pruefer“; bestehende Zugänge laufen bis zu ihrem Ende weiter (PLAN-0 3.8: nur Neues gesperrt).
  */
@@ -34,7 +34,7 @@ class PrueferService {
 	}
 
 	/**
-	 * @param array<array-key, mixed> $filter postfaecher, von, bis
+	 * @param array<array-key, mixed> $filter postfaecher, adressen, von, bis, dateien
 	 * @return array{id: int, token: string, passwort: string}
 	 */
 	public function anlegen(string $name, int $tage, array $filter, bool $darfExport, string $akteur): array {
@@ -46,7 +46,11 @@ class PrueferService {
 		$passwort = $this->zufall->generate(20, ISecureRandom::CHAR_HUMAN_READABLE);
 		$jetzt = $this->zeit->getTime();
 		$sauber = HaltService::filterSauber($filter);
-		unset($sauber['suche'], $sauber['adressen']);
+		// Eine Einschränkung, die hier nicht wirkt, nie still weglassen: der Zugang sähe sonst mehr, als bestellt ist. Bis
+		// 0.8.2 fielen die Adressen weg, und ein auf eine Adresse begrenzter Zugang sah alle Mails (Prüfung 21.12.2026).
+		if (isset($sauber['suche']) || (!empty($filter['adressen']) && !isset($sauber['adressen']))) {
+			throw new \InvalidArgumentException('eingabe');
+		}
 		// Dateiarchiv: nur auf ausdrücklichen Wunsch, Zeitraum gilt dann für den Archivierungszeitpunkt
 		if (($filter['dateien'] ?? false) === true) {
 			$sauber['dateien'] = true;
@@ -166,7 +170,7 @@ class PrueferService {
 			[],
 			isset($f['von']) && is_int($f['von']) ? $f['von'] : null,
 			isset($f['bis']) && is_int($f['bis']) ? $f['bis'] : null,
-			[],
+			ZugriffService::strListe($f['adressen'] ?? null),
 			null,
 			null,
 			$this->ausnahmen($id),

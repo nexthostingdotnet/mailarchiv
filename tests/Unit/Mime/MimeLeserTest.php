@@ -269,8 +269,21 @@ class MimeLeserTest extends TestCase {
 		$this->assertSame([], $t->teile);
 		$this->assertSame('Hier steht kein einziger Teil.', $t->koerper);
 		$m = MailInhalt::aus($t);
-		$this->assertSame('', $m->text);
+		// Als Text gezeigt und damit auffindbar (Suche, Legal Hold), statt eine leere Mail vorzutäuschen
+		$this->assertSame('Hier steht kein einziger Teil.', $m->text);
 		$this->assertSame([], $m->anhaenge);
+	}
+
+	public function testMultipartOhneGrenzeWirdAlsTextGefunden(): void {
+		$m = self::inhalt(self::mail('Content-Type: multipart/alternative', '', '--x', 'Content-Type: text/plain', '', 'geheimer Plan', '--x--'));
+		$this->assertStringContainsString('geheimer Plan', $m->text);
+	}
+
+	public function testNullbytesFallenWeg(): void {
+		// PostgreSQL schneidet Werte am Nullbyte ab; Zeile und Datei wichen dann beim Löschen immer voneinander ab
+		$m = self::inhalt(self::mail('Subject: =?utf-8?Q?A=00B?=', '', "x\0y"));
+		$this->assertSame('AB', $m->betreff);
+		$this->assertSame('xy', $m->text);
 	}
 
 	public function testTeilOhneKopfzeilenHatKeineFuehrendeLeerzeile(): void {

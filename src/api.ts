@@ -35,7 +35,7 @@ function ocs(pfad: string): string {
 function fehlerAus(e: unknown): ApiFehler {
 	if (isAxiosError(e)) {
 		const d = e.response?.data?.ocs?.data ?? e.response?.data ?? {}
-		const code = typeof d?.fehler === 'string' ? d.fehler : (e.response?.status === 404 ? 'nicht_gefunden' : 'netz')
+		const code = typeof d?.fehler === 'string' ? d.fehler : (({ 404: 'nicht_gefunden', 429: 'gedrosselt' } as Record<number, string>)[e.response?.status ?? 0] ?? 'netz')
 		return new ApiFehler(code, e.response?.status ?? 0, typeof d?.funktion === 'string' ? d.funktion : null, typeof d?.server === 'string' ? d.server : null)
 	}
 	return new ApiFehler('netz', 0)
@@ -224,4 +224,24 @@ export function filterFuerApi(f: Filter): Record<string, string | number> {
 		aus[k] = v === true ? 1 : (v as string | number)
 	}
 	return aus
+}
+
+/** Filter zum Speichern als Suche: so, wie er in der Maske steht (Datum als YYYY-MM-DD), ohne leere Felder. */
+export function filterZumSpeichern(f: Filter): Filter {
+	return Object.fromEntries(Object.entries(f).filter(([, v]) => v !== '' && v !== undefined && v !== null && v !== false))
+}
+
+/**
+ * Gespeicherte Suche zurück in die Maske. Bis 0.8.2 lagen Datumsgrenzen als Unix-Sekunden in der Suche; das Datumsfeld
+ * nahm sie nicht an, und die Suche lief dann ohne Zeitraum.
+ */
+export function filterAusSuche(f: Filter): Filter {
+	const tag = (w: unknown): string => {
+		if (typeof w !== 'number') {
+			return typeof w === 'string' ? w : ''
+		}
+		const d = new Date(w * 1000)
+		return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
+	}
+	return { ...f, von: tag(f.von), bis: tag(f.bis), anhang: Boolean(f.anhang) }
 }

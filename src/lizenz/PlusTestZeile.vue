@@ -1,7 +1,7 @@
 <!--
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
-  - Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/ui/PlusTestZeile.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+  - Lizenzpaket 1.5.1 – erzeugt aus pakete/lizenz/ui/PlusTestZeile.vue, nicht hier ändern (node ops/lizenz-kopieren.mjs)
   -
   - Zweiter Teil jedes Plus-Hinweises an einer gesperrten Stelle (Beschluss Reichweite 19.12., 1.4): nach dem Nutzen
   - (steht in der App) der kostenlose Test. Admins bekommen den Link auf den Testknopf der Plus-Seite (#plus-test),

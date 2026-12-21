@@ -111,6 +111,8 @@ class PlusRoutenTest extends TestCase {
 			'PUT pruefer/{id}/ausnahmen' => ['prueferAusnahmen', [1, [5]], 'pruefer'],
 			'POST einsicht/{id} freigeben' => ['einsichtEntscheiden', [1, true], 'revision'],
 			'PUT einstellungen (Zeitanker an)' => ['einstellungen', [['anker_an' => true]], 'anker'],
+			'PUT zeitstempel (an)' => ['zeitstempelSetzen', [['an' => true]], 'zeitstempel'],
+			'PUT zeitstempel (eigene Stelle)' => ['zeitstempelSetzen', [['an' => false, 'eigen' => true, 'url' => 'https://tsa.example.com/']], 'zeitstempel'],
 		];
 	}
 
@@ -147,6 +149,19 @@ class PlusRoutenTest extends TestCase {
 		$r = $c->export('{}', true);
 		$this->assertInstanceOf(JSONResponse::class, $r);
 		$this->assertPlusNoetig($r, 'pruefexport', 'POST /export pruefung');
+	}
+
+	/** Protokollauszug verrät Zugriffe von Revision und Prüfern: normale Nutzer bekommen ihn nicht, auch nicht mit Plus */
+	public function testPruefexportNurFuerVerwalter(): void {
+		$c = $this->controller(DownloadController::class, $this->lizenz(['pruefexport']), [\OCA\MailArchiv\Service\ZugriffService::class]);
+		/** @var \OCA\MailArchiv\Service\ZugriffService&MockObject $z */
+		$z = $this->attrappen[\OCA\MailArchiv\Service\ZugriffService::class];
+		$z->method('nutzerUmfang')->willReturn(new \OCA\MailArchiv\Service\Umfang('ben', [1]));
+		$z->method('istVerwalter')->willReturn(false);
+		$r = $c->export('{}', true);
+		$this->assertInstanceOf(JSONResponse::class, $r);
+		$this->assertSame(403, $r->getStatus());
+		$this->assertSame(['fehler' => 'nur_verwalter'], $r->getData());
 	}
 
 	public function testVorlageOhnePlus(): void {
@@ -207,6 +222,20 @@ class PlusRoutenTest extends TestCase {
 		$c = $this->controller(VerwaltungController::class, $this->lizenz(), [\OCA\MailArchiv\Service\ZugriffService::class, \OCA\MailArchiv\Service\ProtokollService::class]);
 		$r = $c->einstellungen(['anker_an' => false]);
 		$this->assertNotSame(403, $r->getStatus());
+	}
+
+	/** Der Zeitanker ist ab Werk an und die Seite schickt immer alle Felder: ohne Plus muss sich der Rest speichern lassen. */
+	public function testAndereEinstellungenGehenOhnePlusTrotzZeitankerAn(): void {
+		$c = $this->controller(VerwaltungController::class, $this->lizenz(), [\OCA\MailArchiv\Service\ZugriffService::class, \OCA\MailArchiv\Service\ProtokollService::class]);
+		/** @var \OCP\IGroupManager&MockObject $g */
+		$g = $this->attrappen[\OCP\IGroupManager::class];
+		$g->method('isAdmin')->willReturn(true);
+		/** @var Konfig&MockObject $k */
+		$k = $this->attrappen[Konfig::class];
+		$k->method('ankerAn')->willReturn(true);
+		$k->method('alle')->willReturn(['anker_an' => true]);
+		$k->expects($this->once())->method('setzen');
+		$this->assertSame(200, $c->einstellungen(['anker_an' => true, 'max_groesse_mb' => 100])->getStatus());
 	}
 
 	/** Prüfung im Dienst (z. B. Frist-Klasse beim Ändern, Postfach anlegen über dem Paket) wird zu 403 plus_noetig. */

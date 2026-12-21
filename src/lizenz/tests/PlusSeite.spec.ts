@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Lizenzpaket 1.5.0 – erzeugt aus pakete/lizenz/ui/tests/PlusSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
+// Lizenzpaket 1.5.1 – erzeugt aus pakete/lizenz/ui/tests/PlusSeite.spec.ts, nicht hier ändern (node ops/lizenz-kopieren.mjs)
 //
 // Plus-Seite: jeder Zustand aus PLAN-0 6.3 einmal, dazu die Aktionen (Passwortabfrage, Fehler, Ablehnung).
 import type { PlusStand } from '../lizenzApi.ts'
@@ -352,9 +352,24 @@ describe('Gepflegte Inhalte', () => {
 		expect(axiosMock.request.mock.calls[0][0]).toMatchObject({ method: 'POST', url: '/index.php/apps/mailarchiv/lizenz/inhalte' })
 		expect(w.text()).toContain('The maintained content was updated.')
 
-		const ohne = seite(standFuer('keine', { inhalte: [inhalt('ohne_plus')] }))
+		const ohne = seite(standFuer('keine', { inhalte: [{ ...inhalt('ohne_plus'), paket: 'laenderprofile' }] }))
 		expect(knopf(ohne, 'inhalte').text()).toContain('built-in content')
 		expect(knopf(ohne, 'inhalte-holen').exists()).toBe(false)
+	})
+
+	it('Pakete ohne mitgelieferten Stand: nicht von mitgelieferten Inhalten sprechen', () => {
+		for (const paket of ['codelisten', 'warnungen', 'phishing']) {
+			for (const [zustand, text] of [['ohne_plus', 'not included'], ['fehlt', 'not fetched yet'], ['abgelaufen', 'not renewed for too long']] as const) {
+				const w = seite(standFuer('keine', { inhalte: [{ ...inhalt(zustand), paket }] }))
+				expect(knopf(w, 'inhalte').text()).toContain(text)
+				expect(knopf(w, 'inhalte').text()).not.toContain('built-in')
+			}
+		}
+	})
+
+	it('Nach dem Teststart führt ein Link zurück in die App', () => {
+		const w = seite(standFuer('test'))
+		expect(knopf(w, 'zur-app').attributes('href')).toContain('/apps/mailarchiv/')
 	})
 
 	it('CRA-Paket der Meldestelle mit lesbarem Namen, nie roh', () => {

@@ -219,7 +219,7 @@
 			<li v-for="a in auftraege" :key="a.id">
 				{{ a.name || ('#' + a.id) }} – {{ auftragZustand(a.zustand) }}
 				<span v-if="auftragInfo(a)" class="postfaecher__auftrag-info" :role="a.zustand === 'laeuft' ? 'status' : undefined">· {{ auftragInfo(a) }}</span>
-				<span v-if="a.fehler" class="postfaecher__fehler">{{ a.fehler }}</span>
+				<span v-if="a.fehler" class="postfaecher__fehler">{{ fehlerText(new ApiFehler(a.fehler, 200)) }}</span>
 				<NcButton v-if="a.zustand === 'wartet' || a.zustand === 'laeuft'" variant="tertiary" @click="auftragAbbrechen(a.id)">
 					{{ t('mailarchiv', 'Cancel') }}
 				</NcButton>
@@ -254,7 +254,7 @@ import PlusHinweis from './PlusHinweis.vue'
 import PostfachDialog from './PostfachDialog.vue'
 import Rueckleitung from './Rueckleitung.vue'
 import ZustandMarke from './ZustandMarke.vue'
-import { api, oauthStart } from '../api.ts'
+import { api, ApiFehler, oauthStart } from '../api.ts'
 import { datumZeit, fehlerText, zahl } from '../texte.ts'
 import { auftragInfo } from './auftrag.ts'
 import type { Auftrag } from './auftrag.ts'
@@ -345,7 +345,13 @@ async function anmelden(id: number): Promise<void> {
 
 async function abholen(p: Postfach): Promise<void> {
 	try {
-		const r = await api<{ neu: number, bekannt: number, fertig: boolean }>('post', 'verwaltung/postfaecher/' + p.id + '/abholen')
+		const r = await api<{ neu: number, bekannt: number, fertig: boolean, fehler: string | null }>('post', 'verwaltung/postfaecher/' + p.id + '/abholen')
+		if (r.fehler) {
+			// Die Abholung meldet Fehler des Mailservers mit Status 200, damit der Stand der Zeile mitkommt
+			showError(fehlerText(new ApiFehler(r.fehler, 200)))
+			emit('neu')
+			return
+		}
 		showSuccess(r.fertig
 			? n('mailarchiv', '%n new mail archived.', '%n new mails archived.', r.neu)
 			: n('mailarchiv', '%n new mail archived so far, the rest follows in the background.', '%n new mails archived so far, the rest follows in the background.', r.neu))
@@ -424,7 +430,7 @@ async function sammelAnlegen(): Promise<void> {
 	try {
 		const r = await api<{ angelegt: number[], fehler: { zeile: number, fehler: string }[] }>('post', 'verwaltung/postfaecher/mehrere', { csv: sammel.csv, vorlage })
 		if (r.fehler.length) {
-			showError(t('mailarchiv', '{ok} connected, {fehler} failed (first error in line {zeile}: {code}).', { ok: r.angelegt.length, fehler: r.fehler.length, zeile: r.fehler[0].zeile, code: r.fehler[0].fehler }))
+			showError(t('mailarchiv', '{ok} connected, {fehler} failed (first error in line {zeile}: {code}).', { ok: r.angelegt.length, fehler: r.fehler.length, zeile: r.fehler[0].zeile, code: fehlerText(new ApiFehler(r.fehler[0].fehler, 200)) }))
 		} else {
 			showSuccess(n('mailarchiv', '%n mailbox connected.', '%n mailboxes connected.', r.angelegt.length))
 			sammel.csv = ''
@@ -541,6 +547,18 @@ onMounted(() => {
 	min-height: 44px;
 	display: flex;
 	align-items: center;
+	gap: 8px;
+	font-weight: bold;
+}
+
+/* display: flex nimmt dem summary sein Dreieck, ohne Pfeil sieht es aus wie einfacher Text */
+.postfaecher__aufklapp summary::before {
+	content: '▸';
+	color: var(--color-text-maxcontrast);
+}
+
+.postfaecher__aufklapp[open] summary::before {
+	content: '▾';
 }
 
 .postfaecher__formular {

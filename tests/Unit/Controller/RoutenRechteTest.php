@@ -48,6 +48,8 @@ class RoutenRechteTest extends TestCase {
 		'VerwaltungController::oauthSpeichern', 'VerwaltungController::oauthLoeschen', 'VerwaltungController::loeschen',
 		'VerwaltungController::loeschantragEntscheiden', 'VerwaltungController::haltAufheben', 'VerwaltungController::haltAufhebungEntscheiden',
 		'VerwaltungController::prueferAnlegen', 'VerwaltungController::einsichtEntscheiden',
+		// Zeitstempelstelle und ihre Wurzel bestimmen, wem die Prüfung vertraut
+		'VerwaltungController::zeitstempelSetzen',
 		'DateiVerwaltungController::loeschentscheid',
 		'DateiVerwaltungController::speichern',
 	];

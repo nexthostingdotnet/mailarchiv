@@ -16,6 +16,8 @@ final class MimeLeser {
 	public const MAX_TIEFE = 20;
 	public const MAX_TEILE = 2000;
 	public const MAX_BYTES = 41943040;
+	/** Bis zu dieser Größe wird ein nicht zerlegbarer multipart-Teil als Text gezeigt und indexiert */
+	public const MAX_ROHTEXT = 4194304;
 	/** Höchstens so viel vom Kopfblock auswerten (ein Teil ohne Leerzeile ist ganz Kopf) */
 	public const MAX_KOPF = 1048576;
 
@@ -125,10 +127,12 @@ final class MimeLeser {
 			}
 			if ($t->teile === []) {
 				$t->koerper = $koerper;
+				self::alsText($t);
 			}
 			return $t;
 		}
 		$t->koerper = $koerper;
+		self::alsText($t);
 		if ($t->typ === 'message/rfc822' && $tiefe < self::MAX_TIEFE && $this->teile < self::MAX_TEILE && $this->budget > 2 * strlen($koerper)) {
 			$innen = $t->inhalt();
 			if ($innen !== '') {
@@ -136,6 +140,16 @@ final class MimeLeser {
 			}
 		}
 		return $t;
+	}
+
+	/**
+	 * multipart ohne gültige Grenze, zu tief oder zu groß verschachtelt: als Text behandeln (RFC 2045 5.2). Sonst erschiene
+	 * die Mail leer und ihr Inhalt wäre weder für die Suche noch für einen Legal Hold nach Suchwort auffindbar.
+	 */
+	private static function alsText(MimeTeil $t): void {
+		if (str_starts_with($t->typ, 'multipart/') && $t->koerper !== '' && strlen($t->koerper) <= self::MAX_ROHTEXT) {
+			$t->typ = 'text/plain';
+		}
 	}
 
 	/** @return list<string> */

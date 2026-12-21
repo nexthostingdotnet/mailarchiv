@@ -85,7 +85,7 @@ async function kopieren(): Promise<void> {
 }
 
 .rueckleitung__links a {
-	color: var(--color-primary-element-text-dark, var(--color-primary-element));
+	color: var(--color-main-text);
 	text-decoration: underline;
 }
 </style>

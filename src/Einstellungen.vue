@@ -73,7 +73,7 @@ import type { Stand, Verwaltung } from './verwaltung/typen.ts'
 
 import { loadState } from '@nextcloud/initial-state'
 import { t } from '@nextcloud/l10n'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import NcSettingsSection from '@nextcloud/vue/components/NcSettingsSection'
@@ -100,7 +100,14 @@ const REITER = [
 ] as const
 
 const verwaltung = loadState<Verwaltung>('mailarchiv', 'verwaltung', { admin: false, plus: {}, app_url: '' })
-const aktiv = ref<string>(new URLSearchParams(window.location.search).get('reiter') ?? 'uebersicht')
+const gewuenscht = new URLSearchParams(window.location.search).get('reiter')
+const aktiv = ref<string>(REITER.some(r => r.id === gewuenscht) ? gewuenscht as string : 'uebersicht')
+// Reiter in die Adresse schreiben: Neuladen und Lesezeichen bleiben auf dem Bereich
+watch(aktiv, (id) => {
+	const u = new URL(window.location.href)
+	u.searchParams.set('reiter', id)
+	window.history.replaceState(window.history.state, '', u)
+})
 const reiterKnoepfe = ref<HTMLButtonElement[]>([])
 const stand = ref<Stand | null>(null)
 // Plus-Rechte: zuerst aus dem Seitenzustand, danach aus jeder Übersicht (Teststart, Schlüssel oder Planwechsel ohne Neuladen)
@@ -159,7 +166,7 @@ onMounted(() => {
 
 .verwaltung__reiterknopf {
 	margin: 0;
-	padding: 8px 12px;
+	padding: 8px;
 	min-height: var(--default-clickable-area);
 	border: none;
 	border-bottom: 3px solid transparent;

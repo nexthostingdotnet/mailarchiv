@@ -15,6 +15,7 @@
 			<li v-for="p in pruefer" :key="p.id">
 				<strong>{{ p.name }}</strong>
 				<span>{{ p.aktiv ? t('mailarchiv', 'valid until {datum}', { datum: datum(p.gueltig_bis) }) : (p.gesperrt ? t('mailarchiv', 'blocked') : t('mailarchiv', 'expired')) }}</span>
+				<span class="zugaenge__klein" data-test="umfang">{{ umfangText(p.filter) }}</span>
 				<span v-if="p.darf_export" class="zugaenge__klein">{{ t('mailarchiv', 'may export') }}</span>
 				<span v-if="p.filter?.dateien" class="zugaenge__klein">{{ t('mailarchiv', 'incl. file archive') }}</span>
 				<span class="zugaenge__klein">{{ t('mailarchiv', 'last access: {zeit}', { zeit: datumZeit(p.letzter_zugriff) }) }}</span>
@@ -71,6 +72,7 @@
 			<li v-for="e in einsichten" :key="e.id">
 				<strong>#{{ e.id }} {{ e.antragsteller_name || e.antragsteller }}</strong>
 				<span>{{ e.grund }}</span>
+				<span class="zugaenge__klein">{{ umfangText(e.filter) }}</span>
 				<span class="zugaenge__klein">{{ zustandText(e.zustand) }}<template v-if="e.gueltig_bis"> – {{ datum(e.gueltig_bis) }}</template></span>
 				<template v-if="e.zustand === 'beantragt'">
 					<NcButton :disabled="!plus.revision" @click="entscheiden(e.id, true)">
@@ -90,7 +92,7 @@ import type { Einsicht } from '../api.ts'
 import type { PlusSchalter } from './typen.ts'
 
 import { showError } from '@nextcloud/dialogs'
-import { t } from '@nextcloud/l10n'
+import { n, t } from '@nextcloud/l10n'
 import { onMounted, reactive, ref } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
@@ -102,6 +104,15 @@ import { datum, datumZeit, fehlerText } from '../texte.ts'
 
 defineProps<{ plus: PlusSchalter }>()
 
+/** Umfang eines Zugangs; delegierte Verwalter sehen statt fremder Adressen „verborgen“ */
+interface Umfang {
+	dateien?: boolean
+	adressen?: string[]
+	postfaecher?: number[]
+	von?: number
+	bis?: number
+}
+
 interface Pruefer {
 	id: number
 	name: string
@@ -110,13 +121,31 @@ interface Pruefer {
 	gesperrt: boolean
 	aktiv: boolean
 	letzter_zugriff: number | null
-	filter?: { dateien?: boolean }
+	filter?: Umfang
 }
 
 const pruefer = ref<Pruefer[]>([])
 const einsichten = ref<Einsicht[]>([])
 const form = reactive({ name: '', tage: '30', adressen: '', von: '', bis: '', darfExport: false, dateien: false })
 const neuerZugang = ref<{ link: string, passwort: string } | null>(null)
+
+/** Worauf der Zugang begrenzt ist. Ohne Grenze steht das ausdrücklich da: wer freigibt, soll es sehen. */
+function umfangText(f?: Umfang): string {
+	const teile: string[] = []
+	if (f?.adressen?.length) {
+		teile.push(t('mailarchiv', 'only {adressen}', { adressen: f.adressen.join(', ') }, undefined, { escape: false, sanitize: false }))
+	}
+	if (f?.postfaecher?.length) {
+		teile.push(n('mailarchiv', '%n mailbox', '%n mailboxes', f.postfaecher.length))
+	}
+	if (f?.von) {
+		teile.push(t('mailarchiv', 'mails from {datum}', { datum: datum(f.von) }))
+	}
+	if (f?.bis) {
+		teile.push(t('mailarchiv', 'mails until {datum}', { datum: datum(f.bis) }))
+	}
+	return teile.length ? teile.join(' · ') : t('mailarchiv', 'all mails of all mailboxes')
+}
 
 function zustandText(z: string): string {
 	return ({
@@ -205,6 +234,18 @@ onMounted(laden)
 	min-height: 44px;
 	display: flex;
 	align-items: center;
+	gap: 8px;
+	font-weight: bold;
+}
+
+/* display: flex nimmt dem summary sein Dreieck, ohne Pfeil sieht es aus wie einfacher Text */
+.zugaenge__aufklapp summary::before {
+	content: '▸';
+	color: var(--color-text-maxcontrast);
+}
+
+.zugaenge__aufklapp[open] summary::before {
+	content: '▾';
 }
 
 .zugaenge__formular {

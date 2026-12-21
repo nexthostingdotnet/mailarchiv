@@ -10,13 +10,15 @@ namespace OCA\MailArchiv\Mime;
 /**
  * Zeichensätze und kodierte Kopfzeilen (RFC 2047/2231) nach UTF-8. Unbekanntes wird als Windows-1252 gelesen,
  * Ungültiges ersetzt – nie eine Ausnahme, weil kaputte Mails trotzdem archiviert und angezeigt werden müssen.
+ * Nullbytes fallen weg: PostgreSQL schneidet Werte daran ab. Der Betreff der Zeile wiche dann für immer von der Datei ab,
+ * und die Mail gälte beim Löschen als in der Datenbank verändert. Das Original bleibt unangetastet.
  */
 final class Zeichensatz {
 	public static function utf8(string $s, ?string $charset): string {
 		$cs = strtolower(trim((string)$charset, " \t\"'"));
 		if ($cs === '' || $cs === 'us-ascii' || $cs === 'utf-8' || $cs === 'utf8') {
 			if (mb_check_encoding($s, 'UTF-8')) {
-				return $s;
+				return str_replace("\0", '', $s);
 			}
 			$cs = 'windows-1252';
 		}
@@ -35,7 +37,7 @@ final class Zeichensatz {
 			$i = @iconv($cs, 'UTF-8//IGNORE', $s);
 			$aus = is_string($i) ? $i : mb_convert_encoding($s, 'UTF-8', 'Windows-1252');
 		}
-		return mb_scrub($aus, 'UTF-8');
+		return str_replace("\0", '', mb_scrub($aus, 'UTF-8'));
 	}
 
 	/** Kopfzeile mit „encoded words“ dekodieren. */

@@ -40,6 +40,7 @@ class Funktionen implements FunktionenQuelle {
 			'pruefexport' => $this->l->t('Audit export'),
 			'revision' => $this->l->t('Access across mailboxes with dual control'),
 			'anker' => $this->l->t('External timestamp anchor'),
+			'zeitstempel' => $this->l->t('Independent timestamps (RFC 3161) for every daily seal'),
 			'vorlagen' => $this->l->t('Templates and procedure documentation'),
 			// Zusatzbaustein (eigene Stufen 50/250/1.000 GB), nicht in Plus enthalten; Kontingent über dateiarchiv_<GB>
 			'dateiarchiv' => $this->l->t('File archive add-on (receipts, contracts, e-invoices)'),

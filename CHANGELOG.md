@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.9.0 – 2026-12-21
+
+- Plus: every daily seal also gets an independent timestamp under RFC 3161. Only the hash of the seal is sent (with a nonce), never any content. The app checks each answer before storing it: signature, chain to the root certificate, certificate purpose “timestamping”, hash, nonce and time.
+- The Integrity page shows the timestamp per day with time and serial number; the integrity check verifies the stored timestamps again.
+- Default authority is timestamp.nexthosting.net (electronic timestamps, not qualified under eIDAS). Administrators can enter their own timestamp authority with its root certificate, for example a qualified trust service provider, or switch timestamps off.
+- Missing timestamps of the last seven days are fetched again automatically, at most eight requests a day.
+- The audit export and the file archive export contain the timestamps (.tsr), the stamped hashes, the root certificates and a short guide for checking them with `openssl ts -verify`.
+- The integrity check also notices a deleted or replaced timestamp, and names the seals affected. Timestamps stay valid after the certificate of the authority has expired: what counts is the time of the timestamp.
+- Audit export button in the archive (Plus) for administrators and during revision access. The export contains the log of who opened a mail, so people who only read their own mailbox no longer get it.
+
+### Security
+
+- Auditor access: a limit to certain email addresses was ignored, the auditor could read all mails of all mailboxes. The limit now works. Accesses created before this version keep the wider scope: please block them and create new ones. The list now shows the scope of every access and every revision request.
+
+### Fixed
+
+- Daily seals were never created on servers with a maintenance window (`maintenance_window_start`). A missed seal is now made up the next day.
+- Without Plus, saving the settings page failed with "Needs Plus (timestamp anchor)".
+- "Retrieve now" reported success when the mail server had rejected the login. Error messages in the mailbox dialog are now scrolled into view, and many internal codes now have readable texts.
+- Links to the Gmail and Microsoft guides were unreadable. Areas that can be opened show an arrow again.
+- "Delete after days" is only shown for journal mailboxes. It never had an effect on others.
+- Saved searches lost their date range.
+- Mails without a valid multipart boundary looked empty and could not be found; their content is now shown and indexed as text. For mails already archived, run `occ mailarchiv:index --neu` once. Null bytes in a subject no longer cause false alarms on PostgreSQL.
+- Importing an .mbox file with extremely long lines no longer uses up the memory.
+- The back button returns from a mail to the list. Reloading the administration stays on the selected area. Auditor access: long subjects no longer break the page, and on phones an opened mail replaces the list.
+- Blocked address ranges for mail servers extended (IPv4-compatible IPv6, local NAT64, site-local).
+
 ## 0.8.2 – 2026-12-21
 
 - App store description: connecting Gmail / Google Workspace and Outlook in Microsoft 365 or Outlook.com is now described at the top, with links to the step-by-step guides, and what is free (IMAP with password) and what is Plus (sign-in with Google or Microsoft).

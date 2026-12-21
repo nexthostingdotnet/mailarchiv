@@ -30,15 +30,17 @@ class Serveradresse {
 		['198.18.0.0', 15],      // Messnetze
 		['198.51.100.0', 24],    // Dokumentation
 		['203.0.113.0', 24],     // Dokumentation
+		['192.88.99.0', 24],     // 6to4-Relay (veraltet)
 		['224.0.0.0', 4],        // Multicast
 		['240.0.0.0', 4],        // reserviert, samt 255.255.255.255
-		['::', 128],
-		['::1', 128],
+		['::', 96],              // ::, ::1 und die veralteten IPv4-kompatiblen Adressen ::a.b.c.d
+		['64:ff9b:1::', 48],     // NAT64 für lokale Netze (Ziel-IPv4 nicht sicher ablesbar)
 		['100::', 64],           // Verwerfen
 		['2001::', 32],          // Teredo (Ziel-IPv4 nicht prüfbar)
 		['2001:db8::', 32],      // Dokumentation
 		['fc00::', 7],
 		['fe80::', 10],
+		['fec0::', 10],          // Site-Local (veraltet)
 		['ff00::', 8],           // Multicast
 	];
 

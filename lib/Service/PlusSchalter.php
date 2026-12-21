@@ -14,7 +14,7 @@ use OCA\MailArchiv\Lizenz\Lizenz;
  * Anfangszustand, danach bei jeder Übersicht, damit ein Teststart ohne Neuladen wirkt (Prüfbericht 20.12., W06).
  */
 final class PlusSchalter {
-	public const MERKMALE = ['postfaecher', 'konto_anmeldung', 'google_dienstkonto', 'journal', 'anhang_volltext', 'fristen', 'halt', 'pruefer', 'pruefexport', 'revision', 'anker', 'vorlagen'];
+	public const MERKMALE = ['postfaecher', 'konto_anmeldung', 'google_dienstkonto', 'journal', 'anhang_volltext', 'fristen', 'halt', 'pruefer', 'pruefexport', 'revision', 'anker', 'zeitstempel', 'vorlagen'];
 
 	/** @return array<string, bool> */
 	public static function alle(Lizenz $lizenz): array {

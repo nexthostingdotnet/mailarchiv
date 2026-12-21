@@ -34,7 +34,7 @@
 		"_%n file checked_::_%n files checked_": {
 			"plural": true,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:196"
+				"src/verwaltung/Integritaet.vue:215"
 			]
 		},
 		"_%n file checked, no deviations._::_%n files checked, no deviations._": {
@@ -77,7 +77,7 @@
 		"_%n log entry checked_::_%n log entries checked_": {
 			"plural": true,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:197"
+				"src/verwaltung/Integritaet.vue:216"
 			]
 		},
 		"_%n mail deleted so far. Start again for the rest._::_%n mails deleted so far. Start again for the rest._": {
@@ -102,7 +102,7 @@
 			"plural": true,
 			"fundstellen": [
 				"src/App.vue:163",
-				"src/PrueferApp.vue:134",
+				"src/PrueferApp.vue:137",
 				"src/verwaltung/Aufbewahrung.vue:180",
 				"src/verwaltung/Aufbewahrung.vue:216"
 			]
@@ -110,7 +110,13 @@
 		"_%n mailbox connected._::_%n mailboxes connected._": {
 			"plural": true,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:429"
+				"src/verwaltung/Postfaecher.vue:435"
+			]
+		},
+		"_%n mailbox_::_%n mailboxes_": {
+			"plural": true,
+			"fundstellen": [
+				"src/verwaltung/Zugaenge.vue:139"
 			]
 		},
 		"_%n message processed_::_%n messages processed_": {
@@ -135,13 +141,13 @@
 		"_%n new mail archived so far, the rest follows in the background._::_%n new mails archived so far, the rest follows in the background._": {
 			"plural": true,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:351"
+				"src/verwaltung/Postfaecher.vue:357"
 			]
 		},
 		"_%n new mail archived._::_%n new mails archived._": {
 			"plural": true,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:350"
+				"src/verwaltung/Postfaecher.vue:356"
 			]
 		},
 		"_%n skipped_::_%n skipped_": {
@@ -213,15 +219,15 @@
 		"(continues in the background)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:198"
+				"src/verwaltung/Integritaet.vue:217"
 			]
 		},
 		"(no subject)": {
 			"plural": false,
 			"fundstellen": [
 				"lib/Search/SuchAnbieter.php:66",
-				"src/App.vue:188",
-				"src/PrueferApp.vue:142",
+				"src/App.vue:197",
+				"src/PrueferApp.vue:145",
 				"src/components/MailAnsicht.vue:13"
 			]
 		},
@@ -234,13 +240,13 @@
 		"(unknown sender)": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:179"
+				"src/App.vue:188"
 			]
 		},
 		"{art} (Plus)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:219"
+				"src/verwaltung/PostfachDialog.vue:230"
 			]
 		},
 		"{belegt} of {gesamt} used": {
@@ -294,7 +300,7 @@
 		"{ok} connected, {fehler} failed (first error in line {zeile}: {code}).": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:427"
+				"src/verwaltung/Postfaecher.vue:433"
 			]
 		},
 		"{person} requested lifting: {grund}": {
@@ -309,16 +315,28 @@
 				"src/verwaltung/auftrag.ts:48"
 			]
 		},
+		"{stelle} (default)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:28"
+			]
+		},
+		"{stelle} issues electronic timestamps, not qualified timestamps under eIDAS. If you need qualified timestamps, enter a timestamp authority of your choice below.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:14"
+			]
+		},
 		"A deletion request for this file is already open.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:147"
+				"src/texte.ts:161"
 			]
 		},
 		"A legal hold is active.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:146"
+				"src/texte.ts:160"
 			]
 		},
 		"A second person decides. Approving deletes the file and its row; the log keeps checksum, size, type and who requested and approved it.": {
@@ -330,7 +348,7 @@
 		"A second person has to decide this.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:137",
+				"src/texte.ts:151",
 				"src/verwaltung/Dateiarchiv.vue:61"
 			]
 		},
@@ -373,13 +391,13 @@
 		"Access is granted by a second person and ends automatically. Everything you open is logged.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:278"
+				"src/App.vue:287"
 			]
 		},
 		"Access requested. A second person has to approve it.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:565"
+				"src/App.vue:599"
 			]
 		},
 		"Accounting vouchers, e.g. invoices (8 years)": {
@@ -406,6 +424,12 @@
 			"fundstellen": [
 				"src/verwaltung/Dateiarchiv.vue:17",
 				"src/verwaltung/ZustandMarke.vue:18"
+			]
+		},
+		"Add a timestamp to every daily seal": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:19"
 			]
 		},
 		"Add connection": {
@@ -444,6 +468,12 @@
 				"src/verwaltung/Dateiarchiv.vue:16"
 			]
 		},
+		"Address (URL) of the timestamp authority": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:37"
+			]
+		},
 		"Addresses": {
 			"plural": false,
 			"fundstellen": [
@@ -453,7 +483,7 @@
 		"Addresses saved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:413"
+				"src/verwaltung/Postfaecher.vue:419"
 			]
 		},
 		"Administration": {
@@ -477,13 +507,19 @@
 		"All mailboxes of your plan are in use. Choose a larger plan or shut down a mailbox.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:107"
+				"src/texte.ts:108"
 			]
 		},
 		"All mails": {
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:13"
+			]
+		},
+		"all mails of all mailboxes": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Zugaenge.vue:147"
 			]
 		},
 		"All sources": {
@@ -511,10 +547,16 @@
 				"lib/Notification/Notifier.php:118"
 			]
 		},
+		"An existing retention class can only be extended. Its period cannot be shortened and its start cannot be changed.": {
+			"plural": false,
+			"fundstellen": [
+				"src/texte.ts:121"
+			]
+		},
 		"Anchor": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:53"
+				"src/verwaltung/Integritaet.vue:54"
 			]
 		},
 		"Anchor #{seq} does not match the log": {
@@ -586,7 +628,7 @@
 		"Approve": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:77"
+				"src/verwaltung/Zugaenge.vue:79"
 			]
 		},
 		"Approve and delete": {
@@ -598,7 +640,7 @@
 		"approved": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:124"
+				"src/verwaltung/Zugaenge.vue:153"
 			]
 		},
 		"Archive administrators always see it. Members of this group can search, open and export files, and upload new ones with the add-on.": {
@@ -613,16 +655,16 @@
 				"src/dateien/DateiArchiv.vue:17"
 			]
 		},
+		"Archive Gmail, Microsoft 365 or any IMAP mailbox automatically in your Nextcloud": {
+			"plural": false,
+			"fundstellen": [
+				"appinfo/info.xml:11"
+			]
+		},
 		"Archive mailboxes completely and searchably for the legal retention periods. Every change is logged and shows up in the integrity check.": {
 			"plural": false,
 			"fundstellen": [
 				"src/Einstellungen.vue:11"
-			]
-		},
-		"Archive mailboxes in your Nextcloud for retention requirements": {
-			"plural": false,
-			"fundstellen": [
-				"appinfo/info.xml:11"
 			]
 		},
 		"Archived": {
@@ -662,7 +704,7 @@
 		"archived mailboxes": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Plus/Funktionen.php:67"
+				"lib/Plus/Funktionen.php:68"
 			]
 		},
 		"Archived mails": {
@@ -674,7 +716,7 @@
 		"Archived mails: %s": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Service/SiegelService.php:95"
+				"lib/Service/SiegelService.php:125"
 			]
 		},
 		"Archived until": {
@@ -718,7 +760,8 @@
 		"Audit export": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Plus/Funktionen.php:40"
+				"lib/Plus/Funktionen.php:40",
+				"src/App.vue:177"
 			]
 		},
 		"auditor access": {
@@ -742,7 +785,7 @@
 		"Auditor access created": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:27"
+				"src/verwaltung/Zugaenge.vue:28"
 			]
 		},
 		"Auditor access sheet": {
@@ -778,7 +821,7 @@
 		"Block": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:22"
+				"src/verwaltung/Zugaenge.vue:23"
 			]
 		},
 		"blocked": {
@@ -802,22 +845,22 @@
 		"By rules / default": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:120"
+				"src/verwaltung/PostfachDialog.vue:121"
 			]
 		},
 		"Bytes: %s": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Service/SiegelService.php:96"
+				"lib/Service/SiegelService.php:126"
 			]
 		},
 		"Cancel": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:523",
-				"src/App.vue:552",
+				"src/App.vue:557",
+				"src/App.vue:586",
 				"src/dateien/DateiArchiv.vue:272",
-				"src/verwaltung/PostfachDialog.vue:349",
+				"src/verwaltung/PostfachDialog.vue:360",
 				"src/verwaltung/Postfaecher.vue:224"
 			]
 		},
@@ -836,7 +879,7 @@
 		"Chain head (SHA-256): %s": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Service/SiegelService.php:94"
+				"lib/Service/SiegelService.php:124"
 			]
 		},
 		"Check all files now": {
@@ -914,7 +957,8 @@
 		"Close": {
 			"plural": false,
 			"fundstellen": [
-				"src/PrueferApp.vue:158"
+				"src/PrueferApp.vue:99",
+				"src/PrueferApp.vue:161"
 			]
 		},
 		"Command line": {
@@ -944,7 +988,7 @@
 		"Connect first mailbox": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:213"
+				"src/App.vue:222"
 			]
 		},
 		"Connect mailbox": {
@@ -963,7 +1007,7 @@
 		"Connect the first mailbox and its mails are archived completely and searchably.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:207"
+				"src/App.vue:216"
 			]
 		},
 		"Connection": {
@@ -976,7 +1020,7 @@
 		"Connection saved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:378"
+				"src/verwaltung/Postfaecher.vue:384"
 			]
 		},
 		"Contract": {
@@ -1012,7 +1056,7 @@
 		"Create access": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:58"
+				"src/verwaltung/Zugaenge.vue:59"
 			]
 		},
 		"Current chain head": {
@@ -1030,7 +1074,7 @@
 		"Daily seal of the mail archive. Keep this message outside the IT system that runs the archive.": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Service/SiegelService.php:90"
+				"lib/Service/SiegelService.php:120"
 			]
 		},
 		"Daily seals": {
@@ -1055,19 +1099,19 @@
 		"Day": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:44"
+				"src/verwaltung/Integritaet.vue:45"
 			]
 		},
 		"Day (UTC): %s": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Service/SiegelService.php:92"
+				"lib/Service/SiegelService.php:122"
 			]
 		},
 		"Days (1–14)": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:280"
+				"src/App.vue:289"
 			]
 		},
 		"Delete": {
@@ -1080,7 +1124,7 @@
 		"Delete after days": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:113"
+				"src/verwaltung/PostfachDialog.vue:114"
 			]
 		},
 		"Delete due mails now": {
@@ -1117,7 +1161,7 @@
 		"Details": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:111"
+				"src/verwaltung/Integritaet.vue:127"
 			]
 		},
 		"Detect automatically": {
@@ -1136,7 +1180,7 @@
 		"Deviations found! Details are in the log.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:195"
+				"src/verwaltung/Integritaet.vue:214"
 			]
 		},
 		"Deviations found. Details below.": {
@@ -1172,7 +1216,7 @@
 		"document templates": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:89"
+				"src/texte.ts:90"
 			]
 		},
 		"Document templates": {
@@ -1196,13 +1240,13 @@
 		"Done, hide": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:32"
+				"src/verwaltung/Zugaenge.vue:33"
 			]
 		},
 		"Download as CSV": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:91"
+				"src/verwaltung/Integritaet.vue:107"
 			]
 		},
 		"Download original": {
@@ -1250,14 +1294,14 @@
 		"Email addresses (comma separated)": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:282",
+				"src/App.vue:291",
 				"src/verwaltung/Aufbewahrung.vue:202"
 			]
 		},
 		"Email addresses in scope (comma separated, optional)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:42"
+				"src/verwaltung/Zugaenge.vue:43"
 			]
 		},
 		"Empty files are not archived.": {
@@ -1283,14 +1327,14 @@
 		"ended": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:545",
-				"src/verwaltung/Zugaenge.vue:126"
+				"src/App.vue:579",
+				"src/verwaltung/Zugaenge.vue:155"
 			]
 		},
 		"Entries": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:47"
+				"src/verwaltung/Integritaet.vue:48"
 			]
 		},
 		"Entry": {
@@ -1327,7 +1371,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/dateien/dateiApi.ts:115",
-				"src/texte.ts:155"
+				"src/texte.ts:169"
 			]
 		},
 		"Every day the chain head is sealed and, if set, sent by email. With Plus it can also be anchored with a signed timestamp.": {
@@ -1351,9 +1395,9 @@
 		"expired": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:546",
+				"src/App.vue:580",
 				"src/verwaltung/Zugaenge.vue:17",
-				"src/verwaltung/Zugaenge.vue:127"
+				"src/verwaltung/Zugaenge.vue:156"
 			]
 		},
 		"Export": {
@@ -1367,7 +1411,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/PrueferApp.vue:67",
-				"src/PrueferApp.vue:120"
+				"src/PrueferApp.vue:123"
 			]
 		},
 		"External timestamp anchor": {
@@ -1434,13 +1478,13 @@
 		"file archive add-on": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:90"
+				"src/texte.ts:91"
 			]
 		},
 		"File archive add-on (receipts, contracts, e-invoices)": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Plus/Funktionen.php:45"
+				"lib/Plus/Funktionen.php:46"
 			]
 		},
 		"File archive: a deletion request waits for your approval": {
@@ -1458,7 +1502,7 @@
 		"Files": {
 			"plural": false,
 			"fundstellen": [
-				"src/PrueferApp.vue:200",
+				"src/PrueferApp.vue:203",
 				"src/verwaltung/Dateiarchiv.vue:146"
 			]
 		},
@@ -1483,12 +1527,13 @@
 		"Filter": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:88"
+				"src/verwaltung/Integritaet.vue:104"
 			]
 		},
 		"First add a connection for this provider below the list.": {
 			"plural": false,
 			"fundstellen": [
+				"src/texte.ts:116",
 				"src/verwaltung/PostfachDialog.vue:57"
 			]
 		},
@@ -1523,8 +1568,8 @@
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:126",
-				"src/App.vue:284",
-				"src/PrueferApp.vue:108",
+				"src/App.vue:293",
+				"src/PrueferApp.vue:111",
 				"src/verwaltung/Aufbewahrung.vue:205"
 			]
 		},
@@ -1544,7 +1589,7 @@
 		"Give link and password to the auditor on two different ways. The password is shown only now.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:28"
+				"src/verwaltung/Zugaenge.vue:29"
 			]
 		},
 		"Google service account": {
@@ -1604,14 +1649,14 @@
 		"Has attachments": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:187"
+				"src/App.vue:196"
 			]
 		},
 		"Hash": {
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/Dateiarchiv.vue:152",
-				"src/verwaltung/Integritaet.vue:56"
+				"src/verwaltung/Integritaet.vue:60"
 			]
 		},
 		"Header lines": {
@@ -1623,7 +1668,7 @@
 		"If the archive log is ever changed afterwards, the chain head will no longer match this value.": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Service/SiegelService.php:98"
+				"lib/Service/SiegelService.php:128"
 			]
 		},
 		"IMAP mailbox (retrieve regularly)": {
@@ -1672,13 +1717,13 @@
 		"incl. file archive": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:19"
+				"src/verwaltung/Zugaenge.vue:20"
 			]
 		},
 		"Include the file archive (period applies to the archiving date)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:52"
+				"src/verwaltung/Zugaenge.vue:53"
 			]
 		},
 		"Incoming": {
@@ -1691,6 +1736,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:136"
+			]
+		},
+		"Independent timestamps (RFC 3161) for every daily seal": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Plus/Funktionen.php:43"
 			]
 		},
 		"Input folder": {
@@ -1774,13 +1825,13 @@
 		"Kind": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:105"
+				"src/verwaltung/Integritaet.vue:121"
 			]
 		},
 		"Kind, e.g. export": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:85"
+				"src/verwaltung/Integritaet.vue:101"
 			]
 		},
 		"Largest file (MB)": {
@@ -1798,7 +1849,7 @@
 		"last access: {zeit}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:20"
+				"src/verwaltung/Zugaenge.vue:21"
 			]
 		},
 		"Last anchor": {
@@ -1840,7 +1891,7 @@
 		"Last log entry: %s": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Service/SiegelService.php:93"
+				"lib/Service/SiegelService.php:123"
 			]
 		},
 		"Last retrieval": {
@@ -1864,7 +1915,7 @@
 		"Leave empty to never delete. Only mails that are verified in the archive are deleted on the mail server.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:114"
+				"src/verwaltung/PostfachDialog.vue:115"
 			]
 		},
 		"legal hold": {
@@ -1896,7 +1947,7 @@
 		"Lifting has already been requested. A second person has to confirm it.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:125"
+				"src/texte.ts:139"
 			]
 		},
 		"Lifting requested. A second person has to confirm it.": {
@@ -1908,13 +1959,13 @@
 		"Limit the access to addresses and/or a period (at least one).": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:281"
+				"src/App.vue:290"
 			]
 		},
 		"Link": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:29"
+				"src/verwaltung/Zugaenge.vue:30"
 			]
 		},
 		"List": {
@@ -1926,17 +1977,17 @@
 		"Load more": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:229",
+				"src/App.vue:238",
 				"src/PrueferApp.vue:94",
-				"src/PrueferApp.vue:148",
+				"src/PrueferApp.vue:151",
 				"src/dateien/DateiArchiv.vue:142"
 			]
 		},
 		"Loading": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:225",
-				"src/App.vue:235",
+				"src/App.vue:234",
+				"src/App.vue:244",
 				"src/Einstellungen.vue:36",
 				"src/dateien/DateiArchiv.vue:138",
 				"src/dateien/DateiArchiv.vue:148",
@@ -1946,7 +1997,7 @@
 		"Log": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:83"
+				"src/verwaltung/Integritaet.vue:99"
 			]
 		},
 		"Log entries": {
@@ -2053,7 +2104,7 @@
 		"Mail archive: daily seal %s": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Service/SiegelService.php:88"
+				"lib/Service/SiegelService.php:118"
 			]
 		},
 		"Mail archive: mailbox \"%s\" cannot be fetched": {
@@ -2089,7 +2140,7 @@
 		"Mail servers in local or private networks are blocked. An administrator can allow them in the settings.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:119"
+				"src/texte.ts:132"
 			]
 		},
 		"Mailbox": {
@@ -2103,7 +2154,7 @@
 		"Mailbox connected, but not shared with you yet": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:194"
+				"src/App.vue:203"
 			]
 		},
 		"Mailbox ID": {
@@ -2115,13 +2166,13 @@
 		"Mailbox saved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:338"
+				"src/verwaltung/PostfachDialog.vue:349"
 			]
 		},
 		"Mailbox saved. Nobody may read its mails yet: add people or groups under “Who may read it”.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:336"
+				"src/verwaltung/PostfachDialog.vue:347"
 			]
 		},
 		"Mailboxes": {
@@ -2141,9 +2192,9 @@
 		"Mails": {
 			"plural": false,
 			"fundstellen": [
-				"src/PrueferApp.vue:199",
+				"src/PrueferApp.vue:202",
 				"src/verwaltung/Aufbewahrung.vue:29",
-				"src/verwaltung/Integritaet.vue:50",
+				"src/verwaltung/Integritaet.vue:51",
 				"src/verwaltung/Postfaecher.vue:44",
 				"src/verwaltung/Uebersicht.vue:60"
 			]
@@ -2151,7 +2202,13 @@
 		"Mails from": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:44"
+				"src/verwaltung/Zugaenge.vue:45"
+			]
+		},
+		"mails from {datum}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Zugaenge.vue:142"
 			]
 		},
 		"Mails under a legal hold are kept. A record without content stays in the log.": {
@@ -2169,31 +2226,37 @@
 		"Mails under a retention period are normally kept. A second person in the administration decides on the request, for example for a GDPR erasure request.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:270"
+				"src/App.vue:279"
 			]
 		},
 		"Mails until": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:48"
+				"src/verwaltung/Zugaenge.vue:49"
+			]
+		},
+		"mails until {datum}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Zugaenge.vue:145"
 			]
 		},
 		"may export": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:18"
+				"src/verwaltung/Zugaenge.vue:19"
 			]
 		},
 		"May export (audit export, Plus)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:55"
+				"src/verwaltung/Zugaenge.vue:56"
 			]
 		},
 		"Members of the revision group can request time-limited access to mails. A second person decides here.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:65"
+				"src/verwaltung/Zugaenge.vue:66"
 			]
 		},
 		"Microsoft 365 and Google connections": {
@@ -2260,7 +2323,7 @@
 		"Name of the search": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:501"
+				"src/App.vue:535"
 			]
 		},
 		"Name, e.g. case number": {
@@ -2272,7 +2335,7 @@
 		"Name, e.g. tax audit 2027": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:40"
+				"src/verwaltung/Zugaenge.vue:41"
 			]
 		},
 		"Name, invoice number, words in the text": {
@@ -2290,7 +2353,7 @@
 		"New auditor access": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:37"
+				"src/verwaltung/Zugaenge.vue:38"
 			]
 		},
 		"New entries are sent to the timestamp service as a hash of the log chain head together with the number and total size of the files (no names, no contents), at most once an hour. The signed answer shows that the files existed unchanged at that time.": {
@@ -2314,7 +2377,7 @@
 		"Newer": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:130"
+				"src/verwaltung/Integritaet.vue:146"
 			]
 		},
 		"Next retrieval: {zeit}": {
@@ -2345,7 +2408,7 @@
 		"No deviations.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:195"
+				"src/verwaltung/Integritaet.vue:214"
 			]
 		},
 		"No file selected": {
@@ -2375,19 +2438,19 @@
 		"No mail selected": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:258"
+				"src/App.vue:267"
 			]
 		},
 		"No mailbox assigned": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:218"
+				"src/App.vue:227"
 			]
 		},
 		"No mailbox connected yet": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:206"
+				"src/App.vue:215"
 			]
 		},
 		"No mailbox is connected yet. Start under “Mailboxes”.": {
@@ -2399,7 +2462,7 @@
 		"No mails found": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:218"
+				"src/App.vue:227"
 			]
 		},
 		"No mails have reached the end of their retention period.": {
@@ -2417,7 +2480,7 @@
 		"No password is stored for this mailbox, or server, port, method or user changed since it was entered. Please enter the password again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:116"
+				"src/texte.ts:129"
 			]
 		},
 		"no period set": {
@@ -2429,7 +2492,7 @@
 		"No requests.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:68"
+				"src/verwaltung/Zugaenge.vue:69"
 			]
 		},
 		"No rule given": {
@@ -2441,7 +2504,7 @@
 		"Nobody is listed under “Who may read it”. The mails are archived, but nobody sees them in the archive until you add people or groups here.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:133"
+				"src/verwaltung/PostfachDialog.vue:134"
 			]
 		},
 		"not active": {
@@ -2471,13 +2534,13 @@
 		"Not found or no access.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:108"
+				"src/texte.ts:109"
 			]
 		},
 		"Not found.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:148"
+				"src/texte.ts:162"
 			]
 		},
 		"Nothing new to anchor.": {
@@ -2489,13 +2552,13 @@
 		"Nothing was deleted yet: the log could not be checked completely in time. Please try again later.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:127"
+				"src/texte.ts:141"
 			]
 		},
 		"Nothing was deleted: the integrity check found a deviation (see Integrity and log). Deletion stays blocked until it is resolved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:126"
+				"src/texte.ts:140"
 			]
 		},
 		"Off by default. Only switch it on if your mail server runs in your own network, because it lets the archive connect to internal addresses.": {
@@ -2507,7 +2570,7 @@
 		"Older": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:133"
+				"src/verwaltung/Integritaet.vue:149"
 			]
 		},
 		"One line per address: Nextcloud user;email address. Journal mails are shown to the person whose address appears in them.": {
@@ -2525,19 +2588,31 @@
 		"One of the two people has to be an administrator.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:124"
+				"src/texte.ts:138"
+			]
+		},
+		"Only .eml, .mbox and .zip files can be imported.": {
+			"plural": false,
+			"fundstellen": [
+				"src/texte.ts:117"
+			]
+		},
+		"only {adressen}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Zugaenge.vue:136"
 			]
 		},
 		"Only administrators can change this.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:121"
+				"src/texte.ts:134"
 			]
 		},
 		"Only administrators decide who may read archived mails.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:130",
+				"src/verwaltung/PostfachDialog.vue:131",
 				"src/verwaltung/Postfaecher.vue:162"
 			]
 		},
@@ -2556,19 +2631,25 @@
 		"Only members of the revision group can request access.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:144"
+				"src/texte.ts:158"
 			]
 		},
 		"Only people listed under “Who may read it” at the mailbox see its mails in the archive. Add yourself or others there.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:195"
+				"src/App.vue:204"
 			]
 		},
 		"Open Flow": {
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/Dateiarchiv.vue:261"
+			]
+		},
+		"Or load it from a file": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:47"
 			]
 		},
 		"Origin": {
@@ -2580,8 +2661,8 @@
 		"Original (.eml)": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:243",
-				"src/PrueferApp.vue:155"
+				"src/App.vue:252",
+				"src/PrueferApp.vue:158"
 			]
 		},
 		"Other document": {
@@ -2614,6 +2695,12 @@
 				"src/verwaltung/Aufbewahrung.vue:69"
 			]
 		},
+		"Own timestamp authority": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:34"
+			]
+		},
 		"Password": {
 			"plural": false,
 			"fundstellen": [
@@ -2621,7 +2708,7 @@
 				"src/verwaltung/PostfachDialog.vue:42",
 				"src/verwaltung/PostfachDialog.vue:80",
 				"src/verwaltung/Postfaecher.vue:182",
-				"src/verwaltung/Zugaenge.vue:30"
+				"src/verwaltung/Zugaenge.vue:31"
 			]
 		},
 		"Password (leave empty to keep)": {
@@ -2633,7 +2720,7 @@
 		"Password confirmation was cancelled.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:101"
+				"src/texte.ts:102"
 			]
 		},
 		"Path in your files, e.g. /Archive/2019.mbox": {
@@ -2673,70 +2760,106 @@
 				"src/verwaltung/Aufbewahrung.vue:23"
 			]
 		},
+		"PHP on this server lacks the OpenSSL functions needed": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:112"
+			]
+		},
+		"Please add the root certificate of the timestamp authority as PEM.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:150"
+			]
+		},
 		"Please check your input.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:151"
+				"src/texte.ts:165"
+			]
+		},
+		"Please choose a mailbox that is not shut down.": {
+			"plural": false,
+			"fundstellen": [
+				"src/texte.ts:120"
+			]
+		},
+		"Please enter a name and a period between 1 and 600 months.": {
+			"plural": false,
+			"fundstellen": [
+				"src/texte.ts:122"
 			]
 		},
 		"Please enter a name and a reason.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:150"
+				"src/texte.ts:164"
 			]
 		},
 		"Please enter a name.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:133"
+				"src/texte.ts:147"
 			]
 		},
 		"Please enter a reason.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:135"
+				"src/texte.ts:149"
+			]
+		},
+		"Please enter a valid address starting with https:// or http://.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:149"
 			]
 		},
 		"Please enter a valid email address.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:132"
+				"src/texte.ts:146"
 			]
 		},
 		"Please enter a valid server name.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:118"
+				"src/texte.ts:131"
+			]
+		},
+		"Please enter the password.": {
+			"plural": false,
+			"fundstellen": [
+				"src/texte.ts:135"
 			]
 		},
 		"Please enter the user name for the mail server.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:134"
+				"src/texte.ts:148"
 			]
 		},
 		"Please enter valid email addresses, separated by commas.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:141"
+				"src/texte.ts:155"
 			]
 		},
 		"Please enter who checked the deletion list.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:136"
+				"src/texte.ts:150"
 			]
 		},
 		"Please limit the scope (addresses, mailboxes or period).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:149"
+				"src/texte.ts:163"
 			]
 		},
 		"Please sign in again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/PrueferApp.vue:256"
+				"src/PrueferApp.vue:259"
 			]
 		},
 		"Port": {
@@ -2766,8 +2889,8 @@
 		"Reason": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:271",
-				"src/App.vue:279",
+				"src/App.vue:280",
+				"src/App.vue:288",
 				"src/verwaltung/Aufbewahrung.vue:201",
 				"src/verwaltung/Dateiarchiv.vue:90"
 			]
@@ -2820,14 +2943,14 @@
 				"src/verwaltung/Aufbewahrung.vue:167",
 				"src/verwaltung/Aufbewahrung.vue:188",
 				"src/verwaltung/Dateiarchiv.vue:67",
-				"src/verwaltung/Zugaenge.vue:80"
+				"src/verwaltung/Zugaenge.vue:82"
 			]
 		},
 		"rejected": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:544",
-				"src/verwaltung/Zugaenge.vue:125"
+				"src/App.vue:578",
+				"src/verwaltung/Zugaenge.vue:154"
 			]
 		},
 		"Remove": {
@@ -2848,10 +2971,16 @@
 				"src/verwaltung/Aufbewahrung.vue:125"
 			]
 		},
+		"Replace root certificate (PEM, optional)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:42"
+			]
+		},
 		"Request": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:554"
+				"src/App.vue:588"
 			]
 		},
 		"Request access": {
@@ -2863,7 +2992,7 @@
 		"Request deletion": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:252",
+				"src/App.vue:261",
 				"src/dateien/DateiDetails.vue:42"
 			]
 		},
@@ -2876,20 +3005,20 @@
 		"Request early deletion": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:267"
+				"src/App.vue:276"
 			]
 		},
 		"Request revision access": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:275"
+				"src/App.vue:284"
 			]
 		},
 		"requested": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:542",
-				"src/verwaltung/Zugaenge.vue:123"
+				"src/App.vue:576",
+				"src/verwaltung/Zugaenge.vue:152"
 			]
 		},
 		"requested by {von} on {datum}": {
@@ -2925,7 +3054,7 @@
 		"Retention class": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:118"
+				"src/verwaltung/PostfachDialog.vue:119"
 			]
 		},
 		"retention classes": {
@@ -2956,6 +3085,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/components/MailAnsicht.vue:32"
+			]
+		},
+		"Retrieval of this mailbox is already running.": {
+			"plural": false,
+			"fundstellen": [
+				"src/texte.ts:113"
 			]
 		},
 		"Retrieval of this mailbox is paused: sign-in with Google or Microsoft is part of Plus. Nothing was deleted. It resumes automatically when Plus is active again.": {
@@ -2992,7 +3127,7 @@
 		"Revision access requests": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:63"
+				"src/verwaltung/Zugaenge.vue:64"
 			]
 		},
 		"Revision group (may request access)": {
@@ -3005,6 +3140,24 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/Allgemein.vue:21"
+			]
+		},
+		"RFC 3161 timestamps": {
+			"plural": false,
+			"fundstellen": [
+				"src/texte.ts:89"
+			]
+		},
+		"Root certificate in use: {name}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:39"
+			]
+		},
+		"Root certificate of the timestamp authority (PEM)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:42"
 			]
 		},
 		"Rule in Flow": {
@@ -3035,7 +3188,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/Dateiarchiv.vue:297",
-				"src/verwaltung/PostfachDialog.vue:351"
+				"src/verwaltung/PostfachDialog.vue:362"
 			]
 		},
 		"Save addresses": {
@@ -3047,7 +3200,7 @@
 		"Save and sign in": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:351"
+				"src/verwaltung/PostfachDialog.vue:362"
 			]
 		},
 		"Save class": {
@@ -3080,6 +3233,12 @@
 				"src/verwaltung/Allgemein.vue:37"
 			]
 		},
+		"Save timestamp settings": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:60"
+			]
+		},
 		"Saved": {
 			"plural": false,
 			"fundstellen": [
@@ -3098,14 +3257,20 @@
 				"src/verwaltung/Integritaet.vue:28"
 			]
 		},
+		"Seals affected: {liste}.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Integritaet.vue:218"
+			]
+		},
 		"Search": {
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:109",
 				"src/App.vue:116",
 				"src/PrueferApp.vue:64",
-				"src/PrueferApp.vue:105",
-				"src/PrueferApp.vue:117"
+				"src/PrueferApp.vue:108",
+				"src/PrueferApp.vue:120"
 			]
 		},
 		"Search files": {
@@ -3130,8 +3295,8 @@
 		"Search results": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:176",
-				"src/PrueferApp.vue:132"
+				"src/App.vue:185",
+				"src/PrueferApp.vue:135"
 			]
 		},
 		"Search words (optional)": {
@@ -3149,7 +3314,7 @@
 		"Send request": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:525",
+				"src/App.vue:559",
 				"src/dateien/DateiArchiv.vue:274"
 			]
 		},
@@ -3169,7 +3334,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:123",
-				"src/PrueferApp.vue:106"
+				"src/PrueferApp.vue:109"
 			]
 		},
 		"Sender domain": {
@@ -3181,7 +3346,13 @@
 		"Separate entries with commas. Write groups as group:name, for example kim, group:pruefung": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:128"
+				"src/verwaltung/PostfachDialog.vue:129"
+			]
+		},
+		"Serial number {nummer}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Integritaet.vue:80"
 			]
 		},
 		"service account {mail}": {
@@ -3205,7 +3376,7 @@
 		"Set up access": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:201"
+				"src/App.vue:210"
 			]
 		},
 		"Settings": {
@@ -3271,14 +3442,14 @@
 		"Sign in with the provider again for this mailbox.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:145"
+				"src/texte.ts:159"
 			]
 		},
 		"Sign out": {
 			"plural": false,
 			"fundstellen": [
 				"src/PrueferApp.vue:70",
-				"src/PrueferApp.vue:123"
+				"src/PrueferApp.vue:126"
 			]
 		},
 		"Sign-in expired or revoked.": {
@@ -3321,7 +3492,8 @@
 		"Something went wrong. Please try again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:103"
+				"src/texte.ts:104",
+				"src/texte.ts:112"
 			]
 		},
 		"Source": {
@@ -3392,7 +3564,7 @@
 		"Templates and procedure documentation": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Plus/Funktionen.php:43"
+				"lib/Plus/Funktionen.php:44"
 			]
 		},
 		"Templates in German, filled with your settings. They are examples, not legal advice.": {
@@ -3411,6 +3583,30 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/PostfachDialog.vue:88"
+			]
+		},
+		"the answer could not be read": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:114"
+			]
+		},
+		"the answer does not belong to the request": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:110"
+			]
+		},
+		"the answer does not lead to the root certificate": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:106"
+			]
+		},
+		"the answer is for a different hash": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:109"
 			]
 		},
 		"The archive is large and Nextcloud uses SQLite. Please switch to MariaDB/MySQL or PostgreSQL.": {
@@ -3434,7 +3630,7 @@
 		"The checksum does not match! The administration has been informed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:485",
+				"src/App.vue:519",
 				"src/dateien/DateiArchiv.vue:299"
 			]
 		},
@@ -3453,13 +3649,19 @@
 		"The checksum matches. The mail is unchanged since archiving.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:483"
+				"src/App.vue:517"
 			]
 		},
 		"The daily check stops when its time is up and continues the next day. Run “occ mailarchiv:pruefen --voll” or give background jobs more time.": {
 			"plural": false,
 			"fundstellen": [
 				"lib/Notification/Notifier.php:93"
+			]
+		},
+		"the daily limit of requests was reached": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:105"
 			]
 		},
 		"The file archive add-on is not active.": {
@@ -3504,7 +3706,7 @@
 		"The file was not found in your files.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:143"
+				"src/texte.ts:157"
 			]
 		},
 		"The files are too large, empty or could not be read. They stay where they are, but they are not in the archive. The file archive page in the administration lists them.": {
@@ -3519,10 +3721,22 @@
 				"src/verwaltung/Aufbewahrung.vue:88"
 			]
 		},
+		"The import stopped several times and was given up. Please split the file or ask your administrator.": {
+			"plural": false,
+			"fundstellen": [
+				"src/texte.ts:119"
+			]
+		},
 		"The import was queued.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Postfaecher.vue:449"
+				"src/verwaltung/Postfaecher.vue:455"
+			]
+		},
+		"The last anchor receipt could not be fetched from Nexthosting. The seal itself is complete; the app tries again for up to seven days.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Integritaet.vue:94"
 			]
 		},
 		"The last check found a deviation": {
@@ -3531,40 +3745,46 @@
 				"src/dateien/DateiDetails.vue:60"
 			]
 		},
-		"The last timestamp could not be fetched from Nexthosting. The seal itself is complete; the app tries again for up to seven days.": {
+		"The last timestamp could not be added: {grund}. The seal itself is complete; the app tries again for up to seven days.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Integritaet.vue:79"
+				"src/verwaltung/ZeitstempelEinstellung.vue:115"
 			]
 		},
 		"The mail server could not be reached.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:110"
+				"src/texte.ts:123"
 			]
 		},
-		"The mail server does not allow password login here.": {
+		"The mail server did not answer in time.": {
 			"plural": false,
 			"fundstellen": [
 				"src/texte.ts:115"
 			]
 		},
+		"The mail server does not allow password login here.": {
+			"plural": false,
+			"fundstellen": [
+				"src/texte.ts:128"
+			]
+		},
 		"The mail server does not offer STARTTLS.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:113"
+				"src/texte.ts:126"
 			]
 		},
 		"The mail server rejected the login.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:114"
+				"src/texte.ts:127"
 			]
 		},
 		"The mail server sent more data than allowed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:130"
+				"src/texte.ts:144"
 			]
 		},
 		"The mailbox {name} has not been retrieved for more than 24 hours because of an error.": {
@@ -3588,7 +3808,7 @@
 		"The password is wrong.": {
 			"plural": false,
 			"fundstellen": [
-				"src/PrueferApp.vue:262"
+				"src/PrueferApp.vue:265"
 			]
 		},
 		"The provider no longer accepts the sign-in (expired or revoked). Nothing is retrieved until someone signs in again: open the mailbox page and choose “Sign in again”. Nothing was deleted.": {
@@ -3606,7 +3826,7 @@
 		"The request was sent to the administration.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:531",
+				"src/App.vue:565",
 				"src/dateien/DateiArchiv.vue:280"
 			]
 		},
@@ -3620,31 +3840,31 @@
 		"The secure connection to the mail server failed (certificate or TLS).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:111"
+				"src/texte.ts:124"
 			]
 		},
 		"The server could not be reached.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:109"
+				"src/texte.ts:110"
 			]
 		},
 		"The server does not answer like a mail server (IMAP).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:129"
+				"src/texte.ts:143"
 			]
 		},
 		"The server name could not be resolved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:120"
+				"src/texte.ts:133"
 			]
 		},
 		"The server, port, security or user name has changed. Please enter the password again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:122"
+				"src/texte.ts:136"
 			]
 		},
 		"The sign-in for mailbox {name} expired or was revoked. Sign in again on the mailboxes page.": {
@@ -3672,10 +3892,28 @@
 				"src/verwaltung/Postfaecher.vue:280"
 			]
 		},
+		"the signature of the answer is not valid": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:108"
+			]
+		},
+		"the signing certificate is not meant for timestamps": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:107"
+			]
+		},
 		"The storage of your file archive plan is used up.": {
 			"plural": false,
 			"fundstellen": [
 				"src/dateien/dateiApi.ts:108"
+			]
+		},
+		"the time in the answer is not plausible": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:111"
 			]
 		},
 		"The timestamp anchor is switched off.": {
@@ -3684,16 +3922,52 @@
 				"src/verwaltung/Dateiarchiv.vue:420"
 			]
 		},
+		"the timestamp authority answered with an error": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:103"
+			]
+		},
+		"the timestamp authority could not be reached": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:101"
+			]
+		},
+		"the timestamp authority is in a local or private network, which is blocked in the settings": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:102"
+			]
+		},
+		"the timestamp authority rejected the request": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:104"
+			]
+		},
 		"The timestamp service already issued an anchor for this position of the log. This happens after restoring an older backup: entries made after that backup are missing here. New entries are anchored again as usual.": {
 			"plural": false,
 			"fundstellen": [
 				"src/dateien/dateiApi.ts:121"
 			]
 		},
+		"The timestamp service of Nexthosting is not available in this version of the app yet. You can enter your own timestamp authority.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:53"
+			]
+		},
 		"The timestamp service refused the anchor ({grund}).": {
 			"plural": false,
 			"fundstellen": [
 				"src/dateien/dateiApi.ts:125"
+			]
+		},
+		"The ZIP file could not be opened. It may be damaged or encrypted.": {
+			"plural": false,
+			"fundstellen": [
+				"src/texte.ts:118"
 			]
 		},
 		"Then": {
@@ -3711,13 +3985,13 @@
 		"This access does not allow exports.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:152"
+				"src/texte.ts:166"
 			]
 		},
 		"This access is blocked after too many wrong passwords.": {
 			"plural": false,
 			"fundstellen": [
-				"src/PrueferApp.vue:259"
+				"src/PrueferApp.vue:262"
 			]
 		},
 		"This access link is not valid": {
@@ -3735,25 +4009,31 @@
 		"This connection is still used by a mailbox.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:142"
+				"src/texte.ts:156"
 			]
 		},
 		"This did not work. The access may have expired.": {
 			"plural": false,
 			"fundstellen": [
-				"src/PrueferApp.vue:267"
+				"src/PrueferApp.vue:270"
+			]
+		},
+		"This file is too large for a root certificate.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:124"
 			]
 		},
 		"this function": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:94"
+				"src/texte.ts:95"
 			]
 		},
 		"This group does not exist.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:140"
+				"src/texte.ts:154"
 			]
 		},
 		"This mail is very large. Only the original file can be downloaded.": {
@@ -3765,25 +4045,31 @@
 		"This mailbox already has archived mails. For another account or another server, add a new mailbox.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:128"
+				"src/texte.ts:142"
+			]
+		},
+		"This mailbox is paused or shut down.": {
+			"plural": false,
+			"fundstellen": [
+				"src/texte.ts:114"
 			]
 		},
 		"This needs Plus ({funktion}).": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:106"
+				"src/texte.ts:107"
 			]
 		},
 		"This port is not allowed. Allowed are 993 and 143.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:117"
+				"src/texte.ts:130"
 			]
 		},
 		"This sign-in type only connects to the provider’s own mail server.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:123"
+				"src/texte.ts:137"
 			]
 		},
 		"Time": {
@@ -3791,7 +4077,13 @@
 			"fundstellen": [
 				"src/verwaltung/Dateiarchiv.vue:84",
 				"src/verwaltung/Dateiarchiv.vue:140",
-				"src/verwaltung/Integritaet.vue:102"
+				"src/verwaltung/Integritaet.vue:118"
+			]
+		},
+		"Timestamp (RFC 3161)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Integritaet.vue:57"
 			]
 		},
 		"timestamp anchor": {
@@ -3804,6 +4096,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/Dateiarchiv.vue:107"
+			]
+		},
+		"Timestamp authority": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:23"
 			]
 		},
 		"Timestamp could not be verified": {
@@ -3819,6 +4117,24 @@
 				"src/dateien/DateiDetails.vue:55"
 			]
 		},
+		"Timestamp from {stelle}, checked ✓": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Integritaet.vue:78"
+			]
+		},
+		"Timestamp settings saved.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:145"
+			]
+		},
+		"Timestamps (RFC 3161)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:9"
+			]
+		},
 		"To": {
 			"plural": false,
 			"fundstellen": [
@@ -3829,8 +4145,8 @@
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:130",
-				"src/App.vue:288",
-				"src/PrueferApp.vue:112",
+				"src/App.vue:297",
+				"src/PrueferApp.vue:115",
 				"src/verwaltung/Aufbewahrung.vue:209"
 			]
 		},
@@ -3843,7 +4159,8 @@
 		"Too many attempts. Please wait a moment.": {
 			"plural": false,
 			"fundstellen": [
-				"src/PrueferApp.vue:265"
+				"src/PrueferApp.vue:268",
+				"src/texte.ts:111"
 			]
 		},
 		"Type": {
@@ -3873,7 +4190,7 @@
 		"Unencrypted connections are not allowed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:112"
+				"src/texte.ts:125"
 			]
 		},
 		"Unknown document type": {
@@ -3885,25 +4202,25 @@
 		"Unknown type.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:131"
+				"src/texte.ts:145"
 			]
 		},
 		"Unknown user or group.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:138"
+				"src/texte.ts:152"
 			]
 		},
 		"Unknown user or invalid address.": {
 			"plural": false,
 			"fundstellen": [
-				"src/texte.ts:139"
+				"src/texte.ts:153"
 			]
 		},
 		"until {datum}": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:543"
+				"src/App.vue:577"
 			]
 		},
 		"up to entry #{seq}": {
@@ -3929,8 +4246,8 @@
 			"fundstellen": [
 				"src/verwaltung/Dateiarchiv.vue:194",
 				"src/verwaltung/Dateiarchiv.vue:212",
-				"src/verwaltung/Integritaet.vue:86",
-				"src/verwaltung/Integritaet.vue:108"
+				"src/verwaltung/Integritaet.vue:102",
+				"src/verwaltung/Integritaet.vue:124"
 			]
 		},
 		"User name": {
@@ -3942,7 +4259,7 @@
 		"Valid for days (up to 90)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/Zugaenge.vue:41"
+				"src/verwaltung/Zugaenge.vue:42"
 			]
 		},
 		"valid until {datum}": {
@@ -3961,7 +4278,7 @@
 		"Verify checksum": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:249",
+				"src/App.vue:258",
 				"src/dateien/DateiDetails.vue:36"
 			]
 		},
@@ -3986,13 +4303,25 @@
 		"Who may read it": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PostfachDialog.vue:127"
+				"src/verwaltung/PostfachDialog.vue:128"
 			]
 		},
 		"Who sees the file archive": {
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/Dateiarchiv.vue:180"
+			]
+		},
+		"With log, audit report and timestamps": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:172"
+			]
+		},
+		"With Plus, every daily seal also gets an RFC 3161 timestamp. Only the hash of the seal is sent, never any content. The app checks every answer against the root certificate of the timestamp authority before it stores it.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/ZeitstempelEinstellung.vue:11"
 			]
 		},
 		"With the Flow app you can archive files by tag, file type or folder: add the action “Store in file archive” under Administration settings → Flow and choose the type.": {
@@ -4035,13 +4364,13 @@
 			"plural": false,
 			"fundstellen": [
 				"lib/Notification/Notifier.php:64",
-				"src/verwaltung/Integritaet.vue:71"
+				"src/verwaltung/Integritaet.vue:75"
 			]
 		},
 		"You do not have access to an archived mailbox yet. Ask an administrator or the person in charge of the mail archive to give you access.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:219"
+				"src/App.vue:228"
 			]
 		},
 		"Your key does not include the file archive add-on.": {
