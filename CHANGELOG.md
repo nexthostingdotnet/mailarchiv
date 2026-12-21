@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.2 – 2026-12-21
+
+- App store description: connecting Gmail / Google Workspace and Outlook in Microsoft 365 or Outlook.com is now described at the top, with links to the step-by-step guides, and what is free (IMAP with password) and what is Plus (sign-in with Google or Microsoft).
+- New store screenshot: a connected mailbox with "Last retrieved" and the dialog with "Sign in with Google" and "Sign in with Microsoft". New text on the store tile.
+- No change to how the app works.
+
 ## 0.8.1 – 2026-12-21
 
 - Archive start page for administrators: if mailboxes are connected but none is shared with you, it now says "Mailbox connected, but not shared with you yet" with a button "Set up access" instead of "No mailbox connected yet". Only the number of mailboxes is sent for this, and only to administrators.
